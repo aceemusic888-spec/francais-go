@@ -221,26 +221,23 @@ function _coSave(id, score, total) {
   try { localStorage.setItem('ff_co', JSON.stringify(d)); } catch(e) {}
   return prev ? Math.max(0, score - prev.s) : score;   // bonnes réponses en plus : pas d'XP en boucle
 }
-function _coView(which) {
-  ['levels','play','result'].forEach(function(v) {
-    var el = document.getElementById('ecoute-' + v + '-view');
-    if (el) el.style.display = (which === v) ? '' : 'none';
-  });
-  var co = document.getElementById('co-view');
-  if (co) co.style.display = (which === 'co') ? '' : 'none';
+function _coView(open) {
+  document.getElementById('co-list').style.display = open ? 'none' : '';
+  document.getElementById('co-view').style.display = open ? '' : 'none';
 }
 function _coFmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s/60) + ':' + ('0' + s%60).slice(-2); }
 
-/* Liste, affichée en haut de l'onglet Écoute */
+/* Liste des documents : onglet « Compréhension orale » */
 function coRenderList() {
-  coStop();
-  var co = document.getElementById('co-view'); if (co) co.style.display = 'none';
   var box = document.getElementById('co-list');
   if (!box) return;
+  coStop();
+  _coView(false);
   var docs = CO_DOCS.filter(function(d) { return CO_READY.indexOf(d.id) !== -1; });
   if (!docs.length) { box.innerHTML = ''; return; }
   var done = _coGet(), html =
-    '<div class="co-h">' + _coL('Comprendre un document','Understand a recording','听懂一段录音') + '</div>' +
+    '<button class="back-btn" onclick="showTab(\'pratique\')">← ' + _coL('Pratiquer','Practice','练习') + '</button>' +
+    '<div class="dlg-header-title">' + _coL('Compréhension orale','Listening comprehension','听力理解') + '</div>' +
     '<div class="dlg-header-sub">' + _coL('Écoute Leo, puis réponds aux questions, comme au TCF et au TEF.',
       'Listen to Leo, then answer the questions, like in the TCF and TEF.','听Leo的录音，然后像TCF和TEF考试一样回答问题。') + '</div>';
   CO_LEVELS.forEach(function(lv) {
@@ -254,8 +251,7 @@ function coRenderList() {
         (r ? '<span class="co-score' + (r.s === r.t ? ' full' : '') + '">' + r.s + '/' + r.t + '</span>' : '<span class="co-go">›</span>') + '</button>';
     });
   });
-  html += '<div class="co-note">' + _coL('Voix de Leo, reproduite par IA.','Leo\'s voice, reproduced with AI.','Leo的声音，由AI合成。') + '</div>' +
-    '<div class="co-h co-h2">' + _coL('Reconnaître une phrase','Recognise a sentence','辨认句子') + '</div>';
+  html += '<div class="co-note">' + _coL('Voix de Leo, reproduite par IA.','Leo\'s voice, reproduced with AI.','Leo的声音，由AI合成。') + '</div>';
   box.innerHTML = html;
 }
 
@@ -300,7 +296,7 @@ function coOpen(id) {
     document.getElementById('co-label').textContent = _coL('Audio indisponible. Vérifie ta connexion et réessaie.','Audio unavailable. Check your connection and try again.','音频不可用，请检查网络后重试。');
   };
   seek.oninput = function() { if (a.duration) a.currentTime = seek.value / 1000 * a.duration; };
-  _coView('co');
+  _coView(true);
   coPlayUI();
   coQuestion();
   window.scrollTo(0, 0);
@@ -374,4 +370,4 @@ function coResult() {
     '<button class="dlg-back-btn2" onclick="coBack()">' + _coL('Tous les documents','All recordings','所有录音') + '</button></div>' +
     '<div class="co-script"><div class="co-h3">' + _coL('Le texte de l\'audio','Transcript','录音文本') + '</div><p lang="fr">' + _esc(d.text) + '</p></div>';
 }
-function coBack() { coStop(); renderEcoute(); window.scrollTo(0, 0); }
+function coBack() { coRenderList(); window.scrollTo(0, 0); }
