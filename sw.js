@@ -39,7 +39,7 @@ self.addEventListener('notificationclick', function(event) {
 });
 
 // ── Cache strategy ────────────────────────────────────────
-const CACHE_NAME = 'frenchgo-v24';
+const CACHE_NAME = 'frenchgo-v25';
 const TTS_CACHE  = 'frenchgo-tts-v1'; // TTS audio — cache séparé, survit aux mises à jour app
 // La coquille de l'app EN PREMIER : sans elle en cache, un démarrage réseau lent
 // n'a aucun repli et l'app reste bloquée sur le splash.
@@ -92,6 +92,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = e.request.url;
   if (BYPASS.some(b => url.includes(b))) return;
+  // Audios de compréhension orale : lus directement depuis le réseau, car les
+  // navigateurs les demandent par morceaux (Range), ce que le cache gère mal.
+  if (url.includes('/audio/')) return;
 
   // ── TTS API — Cache-First dans un cache séparé longue durée ──
   if (url.includes('/api/tts')) {
