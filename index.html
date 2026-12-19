@@ -1279,6 +1279,13 @@
     .co-script { background:var(--card); border:1.5px solid var(--border); border-radius:16px; padding:16px 18px; margin-top:14px; }
     .co-h3 { font-size:15px; font-weight:800; color:var(--text); margin-bottom:6px; }
     .co-script p { font-size:16px; line-height:1.65; color:var(--text); }
+    .co-turn + .co-turn { margin-top:10px; }
+    .co-turn strong { display:block; font-size:13px; line-height:1.4; }
+    .co-M { color:var(--indigo); } .co-F { color:#A03A5B; }
+    .co-tabs { display:flex; gap:6px; background:var(--border); border-radius:14px; padding:4px; margin:2px 0 4px; }
+    .co-tab { flex:1; min-height:44px; border:none; border-radius:11px; background:none; color:var(--text); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+    .co-tab.on { background:var(--card); color:var(--indigo); box-shadow:0 1px 4px rgba(0,0,0,0.10); }
+    .co-tab span { font-weight:600; opacity:0.65; }
 
     /* ── TAB FADE TRANSITION ── */
     @keyframes sectionFadeIn {
@@ -2062,7 +2069,7 @@ window._splashFailsafe = setTimeout(function() {
           <div class="pratique-card-icon" style="font-size:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.6"></rect><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.6"></rect></svg></div>
           <div>
             <div class="pratique-card-title" id="prac-lbl-co">Compréhension orale</div>
-            <div class="pratique-card-sub" id="prac-lbl-co-sub">20 audios de Leo · A1 à B2 · Questions</div>
+            <div class="pratique-card-sub" id="prac-lbl-co-sub">Conversations et messages · A1 à B2 · 32 audios</div>
           </div>
         </div>
       </button>
@@ -22975,7 +22982,7 @@ function updateNav() {
   var coT = document.getElementById('prac-lbl-co');
   var coS = document.getElementById('prac-lbl-co-sub');
   if (coT) coT.textContent = lang==='en'?'Listening comprehension':lang==='zh'?'听力理解':'Compréhension orale';
-  if (coS) coS.textContent = lang==='en'?"20 recordings by Leo · A1 to B2 · Questions":lang==='zh'?'Leo的20段录音 · A1至B2 · 问答':'20 audios de Leo · A1 à B2 · Questions';
+  if (coS) coS.textContent = lang==='en'?'Conversations and messages · A1 to B2 · 32 recordings':lang==='zh'?'对话与留言 · A1至B2 · 32段录音':'Conversations et messages · A1 à B2 · 32 audios';
   // Pratique cards: dictée, constructeur, pendu, matching, duel
   var set2 = function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
   set2('prac-lbl-dictee',     lang==='en'?'Dictation'       :lang==='zh'?'听写'   :'Dictée');
@@ -28800,6 +28807,6 @@ window.addEventListener('unhandledrejection', function(e) {
   else showQuandPret();
 })();
 </script>
-<script src="/comprehension.js?v=1"></script>
+<script src="/comprehension.js?v=2"></script>
 </body>
 </html>

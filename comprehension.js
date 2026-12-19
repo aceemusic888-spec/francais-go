@@ -13,7 +13,10 @@ var CO_READY = [
   'a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05',
   'a2-01', 'a2-02', 'a2-03', 'a2-04', 'a2-05',
   'b1-01', 'b1-02', 'b1-03', 'b1-04', 'b1-05',
-  'b2-01', 'b2-02', 'b2-03', 'b2-04', 'b2-05'
+  'b2-01', 'b2-02', 'b2-03', 'b2-04', 'b2-05',
+  'd-a1-01', 'd-a1-02', 'd-a1-03', 'd-a1-04',
+  'd-a2-01', 'd-a2-02', 'd-a2-03', 'd-a2-04',
+  'd-b1-01', 'd-b1-02', 'd-b2-01', 'd-b2-02'
 ];
 
 var CO_LEVELS = [
@@ -210,7 +213,252 @@ var CO_DOCS = [
     o:["Elle est ouverte à une solution intermédiaire.","Elle refuse de changer sa décision.","Elle reconnaît une hausse des vols.","Elle regrette l'expérience."], e:"« La mairie […] s'est néanmoins dite prête à faire un compromis. »"} ]}
 ];
 
+/* ═════════════ CONVERSATIONS À DEUX VOIX ═════════════
+   who : nom affiché pour chaque voix (M = Leo, F = voix féminine)
+   turns : répliques dans l'ordre                              */
+var CO_CONV = {fr:'Conversation',en:'Conversation',zh:'对话'};
+var CO_DIALOGUES = [
+/* ───────────── A1 ───────────── */
+{ id:'d-a1-01', level:'A1', kind:CO_CONV, title:'Au café', who:{M:'Le client',F:'La serveuse'},
+  turns:[
+   ['M',"Bonjour, madame. Je voudrais un café, s'il vous plaît."],
+   ['F',"Bonjour, monsieur. Un grand ou un petit café ?"],
+   ['M',"Un petit, merci. Et vous avez des croissants ?"],
+   ['F',"Non, désolée, il n'y a plus de croissants. Mais nous avons des tartines avec du beurre et de la confiture."],
+   ['M',"Très bien, alors une tartine, s'il vous plaît."],
+   ['F',"Vous voulez autre chose ?"],
+   ['M',"Non, merci. C'est combien ?"],
+   ['F',"Cinq euros cinquante."],
+   ['M',"Voilà. Merci, madame."],
+   ['F',"Merci à vous, et bonne journée !"]],
+  qs:[
+   {q:"Que boit le client ?", en:'What does the customer drink?', zh:'顾客喝什么？',
+    o:["Un petit café","Un grand café","Un thé","Un jus d'orange"], e:"« Un grand ou un petit café ? — Un petit, merci. »"},
+   {q:"Que mange le client ?", en:'What does the customer eat?', zh:'顾客吃什么？',
+    o:["Une tartine","Un croissant","Un gâteau","Un sandwich"], e:"« … il n'y a plus de croissants. » Le client prend donc une tartine."},
+   {q:"Combien paie le client ?", en:'How much does the customer pay?', zh:'顾客付多少钱？',
+    o:["5,50 €","2,50 €","4,50 €","15,50 €"], e:"« Cinq euros cinquante. »"} ]},
+{ id:'d-a1-02', level:'A1', kind:CO_CONV, title:'Au marché', who:{M:'Le marchand',F:'La cliente'},
+  turns:[
+   ['M',"Bonjour, madame ! Qu'est-ce que vous voulez aujourd'hui ?"],
+   ['F',"Bonjour ! Je voudrais un kilo de tomates, s'il vous plaît."],
+   ['M',"Voilà, un kilo de tomates. Et avec ça ?"],
+   ['F',"Les fraises sont à combien ?"],
+   ['M',"Quatre euros la barquette. Elles sont très bonnes !"],
+   ['F',"D'accord, je prends deux barquettes."],
+   ['M',"Très bien. Vous voulez des pommes ? Elles viennent de Normandie."],
+   ['F',"Non, merci, j'ai déjà des pommes à la maison. Ça fait combien ?"],
+   ['M',"Trois euros pour les tomates et huit euros pour les fraises. Ça fait onze euros."],
+   ['F',"Voilà, onze euros. Merci, au revoir !"]],
+  qs:[
+   {q:"Combien de barquettes de fraises achète la cliente ?", en:'How many punnets of strawberries does the customer buy?', zh:'顾客买几盒草莓？',
+    o:["Deux barquettes","Une barquette","Trois barquettes","Quatre barquettes"], e:"« D'accord, je prends deux barquettes. »"},
+   {q:"Pourquoi n'achète-t-elle pas de pommes ?", en:"Why doesn't she buy any apples?", zh:'她为什么不买苹果？',
+    o:["Elle a déjà des pommes.","Elle n'aime pas les pommes.","Les pommes sont trop chères.","Il n'y a plus de pommes."], e:"« Non, merci, j'ai déjà des pommes à la maison. »"},
+   {q:"Combien paie la cliente ?", en:'How much does the customer pay?', zh:'顾客付多少钱？',
+    o:["11 €","4 €","8 €","12 €"], e:"« Ça fait onze euros. »"} ]},
+{ id:'d-a1-03', level:'A1', kind:CO_CONV, title:'Demander son chemin', who:{M:'Le passant',F:'La voyageuse'},
+  turns:[
+   ['F',"Excusez-moi, monsieur. Je cherche la gare, s'il vous plaît."],
+   ['M',"La gare ? C'est facile. Vous allez tout droit, puis vous tournez à gauche après la banque."],
+   ['F',"Tout droit, puis à gauche après la banque. C'est loin ?"],
+   ['M',"Non, c'est à dix minutes à pied."],
+   ['F',"Il y a un bus ?"],
+   ['M',"Oui, le bus numéro six. L'arrêt est devant la pharmacie. Votre train est à quelle heure ?"],
+   ['F',"À seize heures trente."],
+   ['M',"Il est seize heures. Vous avez le temps !"],
+   ['F',"Merci beaucoup, monsieur."],
+   ['M',"Je vous en prie. Bon voyage !"]],
+  qs:[
+   {q:"Où va la dame ?", en:'Where is the woman going?', zh:'这位女士要去哪里？',
+    o:["À la gare","À la banque","À la pharmacie","À l'hôtel"], e:"« Je cherche la gare, s'il vous plaît. »"},
+   {q:"Combien de temps faut-il à pied ?", en:'How long does it take on foot?', zh:'走路需要多长时间？',
+    o:["10 minutes","6 minutes","16 minutes","30 minutes"], e:"« … c'est à dix minutes à pied. »"},
+   {q:"Où est l'arrêt de bus ?", en:'Where is the bus stop?', zh:'公交车站在哪里？',
+    o:["Devant la pharmacie","Devant la gare","Après la banque","À côté du café"], e:"« L'arrêt est devant la pharmacie. »"} ]},
+{ id:'d-a1-04', level:'A1', kind:CO_CONV, title:'Au cours de danse', who:{M:'Hugo',F:'Sofia'},
+  turns:[
+   ['M',"Salut ! Tu es nouvelle dans le cours de danse ?"],
+   ['F',"Oui, c'est mon premier jour. Je m'appelle Sofia."],
+   ['M',"Enchanté, Sofia. Moi, c'est Hugo. Tu viens d'où ?"],
+   ['F',"Je suis italienne, mais j'habite à Paris depuis six mois."],
+   ['M',"Et qu'est-ce que tu fais dans la vie ?"],
+   ['F',"Je suis infirmière. Et toi ?"],
+   ['M',"Moi, je suis étudiant. J'étudie l'histoire."],
+   ['F',"C'est super ! Le cours est tous les jours ?"],
+   ['M',"Non, c'est le mardi et le jeudi, à dix-neuf heures."],
+   ['F',"Parfait ! Alors, à jeudi !"]],
+  qs:[
+   {q:"D'où vient Sofia ?", en:'Where does Sofia come from?', zh:'Sofia来自哪里？',
+    o:["D'Italie","D'Espagne","De France","Du Brésil"], e:"« Je suis italienne, mais j'habite à Paris depuis six mois. »"},
+   {q:"Quel est le travail de Sofia ?", en:"What is Sofia's job?", zh:'Sofia做什么工作？',
+    o:["Elle est infirmière.","Elle est étudiante.","Elle est professeure.","Elle est danseuse."], e:"« Je suis infirmière. » C'est Hugo qui est étudiant."},
+   {q:"Quand a lieu le cours de danse ?", en:'When is the dance class?', zh:'舞蹈课是什么时候？',
+    o:["Le mardi et le jeudi","Le lundi et le jeudi","Le mardi et le samedi","Tous les jours"], e:"« … c'est le mardi et le jeudi, à dix-neuf heures. »"} ]},
+/* ───────────── A2 ───────────── */
+{ id:'d-a2-01', level:'A2', kind:CO_CONV, title:"À l'hôtel", who:{M:'Le client',F:'La réceptionniste'},
+  turns:[
+   ['F',"Bonjour, monsieur, bienvenue à l'hôtel Bellevue !"],
+   ['M',"Bonjour, madame. J'ai réservé une chambre au nom de Martin, pour deux nuits."],
+   ['F',"Un instant, je vérifie. Oui, une chambre double avec salle de bains, au troisième étage."],
+   ['M',"C'est ça. Est-ce que le petit déjeuner est compris ?"],
+   ['F',"Non, il coûte neuf euros par personne. Il est servi de sept heures à dix heures, dans la salle à côté du jardin."],
+   ['M',"D'accord. Une dernière question : est-ce que la chambre donne sur la rue ? J'ai peur du bruit."],
+   ['F',"Oui, elle donne sur la rue. Mais je peux vous proposer une chambre côté jardin, au même prix. Elle est plus petite, mais beaucoup plus calme."],
+   ['M',"C'est parfait, je la prends. Il y a un ascenseur ? J'ai une grosse valise."],
+   ['F',"Oui, bien sûr, il est au bout du couloir. Voici votre clé. Bon séjour, monsieur !"]],
+  qs:[
+   {q:"Combien de temps le client reste-t-il à l'hôtel ?", en:'How long is the guest staying at the hotel?', zh:'客人在酒店住多久？',
+    o:["Deux nuits","Une nuit","Trois nuits","Une semaine"], e:"« J'ai réservé une chambre au nom de Martin, pour deux nuits. »"},
+   {q:"Que dit la réceptionniste sur le petit déjeuner ?", en:'What does the receptionist say about breakfast?', zh:'关于早餐，前台说了什么？',
+    o:["Il faut le payer en plus.","Il est compris dans le prix.","Il est servi dans la chambre.","Il commence à neuf heures."], e:"« Non, il coûte neuf euros par personne. »"},
+   {q:"Pourquoi le client change-t-il de chambre ?", en:'Why does the guest change rooms?', zh:'客人为什么换房间？',
+    o:["Il veut être au calme.","Il veut une chambre plus grande.","Il veut payer moins cher.","Il veut être près de l'ascenseur."], e:"« J'ai peur du bruit. » La chambre côté jardin est « beaucoup plus calme »."} ]},
+{ id:'d-a2-02', level:'A2', kind:CO_CONV, title:'Au restaurant', who:{M:'Le serveur',F:'La cliente'},
+  turns:[
+   ['M',"Bonsoir, madame. Vous avez choisi ?"],
+   ['F',"Oui. Comme entrée, je vais prendre la soupe de légumes. Et comme plat, le poulet, s'il vous plaît."],
+   ['M',"Je suis désolé, il n'y a plus de poulet ce soir. Mais je vous conseille le poisson, c'est le plat du jour."],
+   ['F',"Qu'est-ce qu'il y a avec le poisson ?"],
+   ['M',"Il est servi avec du riz et des haricots verts."],
+   ['F',"Très bien, je prends le poisson. Mais est-ce que je pourrais avoir des pommes de terre à la place du riz ?"],
+   ['M',"Bien sûr, pas de problème. Et comme boisson ?"],
+   ['F',"Juste une carafe d'eau, merci. Au fait, vous avez des desserts sans lait ?"],
+   ['M',"Oui, nous avons une salade de fruits et un sorbet au citron."],
+   ['F',"Parfait, je prendrai le sorbet. Merci !"]],
+  qs:[
+   {q:"Pourquoi la cliente ne prend-elle pas de poulet ?", en:"Why doesn't the customer have the chicken?", zh:'顾客为什么没点鸡肉？',
+    o:["Il n'y en a plus.","C'est trop cher.","Elle ne mange pas de viande.","Elle n'aime pas le poulet."], e:"« Je suis désolé, il n'y a plus de poulet ce soir. »"},
+   {q:"Qu'est-ce qu'elle va manger avec le poisson ?", en:'What will she have with the fish?', zh:'她会配什么吃鱼？',
+    o:["Des pommes de terre et des haricots verts","Du riz et des haricots verts","Du riz et des pommes de terre","De la soupe et de la salade"], e:"« … est-ce que je pourrais avoir des pommes de terre à la place du riz ? » « À la place de » = le riz est remplacé."},
+   {q:"Quel dessert choisit-elle ?", en:'Which dessert does she choose?', zh:'她选了什么甜点？',
+    o:["Un sorbet au citron","Une salade de fruits","Une glace au café","Une tarte aux pommes"], e:"« Parfait, je prendrai le sorbet. »"} ]},
+{ id:'d-a2-03', level:'A2', kind:CO_CONV, title:'Un cadeau pour ma sœur', who:{M:'Le client',F:'La vendeuse'},
+  turns:[
+   ['F',"Bonjour, je peux vous aider ?"],
+   ['M',"Oui, je cherche un cadeau pour ma sœur. C'est son anniversaire dimanche."],
+   ['F',"Vous avez une idée ? Un pull, une robe, un foulard ?"],
+   ['M',"Plutôt un pull. Elle a toujours froid !"],
+   ['F',"Celui-ci est très doux, il est en laine. Il existe en bleu, en rouge et en gris."],
+   ['M',"J'aime bien le bleu. Vous l'avez en taille moyenne ?"],
+   ['F',"Attendez, je regarde. Non, en bleu, il me reste seulement des petites tailles. Mais en rouge, j'ai la bonne taille."],
+   ['M',"D'accord, je prends le rouge, alors. Il coûte combien ?"],
+   ['F',"Quarante-cinq euros, mais aujourd'hui, il y a une réduction : il est à trente-six euros."],
+   ['M',"Super ! Et si la taille ne va pas, est-ce qu'elle peut l'échanger ?"],
+   ['F',"Bien sûr, pendant un mois, avec le ticket de caisse."]],
+  qs:[
+   {q:"Pourquoi ne prend-il pas le pull bleu ?", en:"Why doesn't he take the blue jumper?", zh:'他为什么不买蓝色的毛衣？',
+    o:["Il n'y a pas la bonne taille.","Il n'aime pas la couleur.","Il est trop cher.","Il n'est pas assez chaud."], e:"« … en bleu, il me reste seulement des petites tailles. »"},
+   {q:"Combien paie le client ?", en:'How much does the customer pay?', zh:'顾客付多少钱？',
+    o:["36 €","26 €","40 €","45 €"], e:"« Quarante-cinq euros, mais aujourd'hui, il y a une réduction : il est à trente-six euros. »"},
+   {q:"Que faut-il pour échanger le pull ?", en:'What is needed to exchange the jumper?', zh:'换毛衣需要什么？',
+    o:["Le ticket de caisse","Une pièce d'identité","Le sac du magasin","Un rendez-vous"], e:"« Bien sûr, pendant un mois, avec le ticket de caisse. »"} ]},
+{ id:'d-a2-04', level:'A2', kind:{fr:'Conversation au téléphone',en:'Phone call',zh:'电话对话'}, title:'On sort ce week-end ?', who:{M:'Antoine',F:'Camille'},
+  turns:[
+   ['M',"Allô, Camille ? C'est Antoine. Tu es libre samedi soir ?"],
+   ['F',"Samedi soir ? Non, je dîne chez mes parents. Pourquoi ?"],
+   ['M',"Il y a un concert de jazz au parc, et c'est gratuit. J'ai pensé à toi."],
+   ['F',"Oh, dommage ! Et dimanche, tu fais quoi ?"],
+   ['M',"Dimanche après-midi, je vais au cinéma avec Paul. On va voir une comédie. Tu veux venir ?"],
+   ['F',"Avec plaisir ! C'est à quelle heure ?"],
+   ['M',"Le film commence à seize heures."],
+   ['F',"D'accord. Je vais prendre le métro, parce que ma voiture est en panne."],
+   ['M',"Mais non, je peux venir te chercher en voiture, c'est sur ma route !"],
+   ['F',"C'est gentil, merci ! Alors, viens à quinze heures, comme ça, on ne sera pas en retard."]],
+  qs:[
+   {q:"Pourquoi Camille ne peut-elle pas aller au concert ?", en:"Why can't Camille go to the concert?", zh:'Camille为什么不能去音乐会？',
+    o:["Elle mange chez ses parents.","Le concert est trop cher.","Elle n'aime pas le jazz.","Elle travaille samedi soir."], e:"« Samedi soir ? Non, je dîne chez mes parents. »"},
+   {q:"Que vont-ils faire dimanche ?", en:'What are they going to do on Sunday?', zh:'他们星期天要做什么？',
+    o:["Voir un film","Écouter du jazz","Se promener au parc","Réparer la voiture"], e:"« Dimanche après-midi, je vais au cinéma avec Paul. »"},
+   {q:"Comment Camille ira-t-elle au cinéma ?", en:'How will Camille get to the cinema?', zh:'Camille怎么去电影院？',
+    o:["Dans la voiture d'Antoine","Dans sa voiture","En métro","À pied"], e:"« … je peux venir te chercher en voiture, c'est sur ma route ! »"} ]},
+/* ───────────── B1 ───────────── */
+{ id:'d-b1-01', level:'B1', kind:CO_CONV, title:"La visite de l'appartement", who:{M:'Le visiteur',F:"L'agente immobilière"},
+  turns:[
+   ['F',"Voilà, c'est ici. L'appartement fait quarante-cinq mètres carrés. Il a été entièrement rénové l'année dernière."],
+   ['M',"C'est lumineux, j'aime bien. Le salon donne sur la cour ?"],
+   ['F',"Oui, c'est très calme. La cuisine est équipée, mais il faudra prévoir une machine à laver."],
+   ['M',"D'accord. Et le quartier, il est comment ? Je n'ai pas de voiture."],
+   ['F',"Aucun problème : le métro est à cinq minutes, et vous avez tous les commerces dans la rue."],
+   ['M',"Et le loyer, c'est bien huit cents euros, charges comprises ?"],
+   ['F',"Huit cents euros, oui, mais sans le chauffage. Comptez environ soixante euros de plus par mois en hiver."],
+   ['M',"Ah, ce n'était pas précisé dans l'annonce. C'est un peu au-dessus de mon budget."],
+   ['F',"Je comprends. Écoutez, le propriétaire cherche quelqu'un de sérieux, qui reste longtemps. Je peux lui demander de baisser un peu le loyer."],
+   ['M',"Ce serait gentil. S'il accepte, je signe tout de suite ! Vous pensez avoir une réponse quand ?"],
+   ['F',"Je l'appelle ce soir, et je vous tiens au courant demain matin."]],
+  qs:[
+   {q:"Que faudra-t-il acheter pour cet appartement ?",
+    o:["Un lave-linge","Un réfrigérateur","Un radiateur","Un four"], e:"« La cuisine est équipée, mais il faudra prévoir une machine à laver. »"},
+   {q:"Quel problème le visiteur découvre-t-il ?",
+    o:["Le chauffage n'est pas compris.","Le quartier est bruyant.","Le métro est trop loin.","Des travaux sont prévus."], e:"« Huit cents euros, oui, mais sans le chauffage. »"},
+   {q:"Que va faire l'agente immobilière ?",
+    o:["Essayer d'obtenir un loyer moins cher","Chercher un autre appartement","Préparer tout de suite le contrat","Corriger l'annonce"], e:"« Je peux lui demander de baisser un peu le loyer. »"} ]},
+{ id:'d-b1-02', level:'B1', kind:{fr:"Entretien d'embauche",en:'Job interview',zh:'求职面试'}, title:'Travailler dans une librairie', who:{M:'Nicolas',F:'La directrice'},
+  turns:[
+   ['F',"Bonjour, Nicolas, asseyez-vous. Alors, pourquoi voulez-vous travailler dans notre librairie ?"],
+   ['M',"Bonjour. D'abord parce que je suis passionné de lecture, mais surtout parce que j'aime conseiller les gens."],
+   ['F',"Vous avez déjà travaillé dans la vente ?"],
+   ['M',"Oui, pendant deux ans, dans un magasin de sport. J'ai appris à écouter les clients et à garder mon calme, même le samedi !"],
+   ['F',"Pourquoi avez-vous quitté cet emploi ?"],
+   ['M',"Le magasin a fermé. Depuis, j'ai suivi une formation pour apprendre à créer des sites internet."],
+   ['F',"C'est intéressant. Justement, le nôtre est un peu vieux. Par contre, il faut travailler un dimanche sur deux. Est-ce que cela vous pose un problème ?"],
+   ['M',"Non, à condition de le savoir à l'avance. Je suis bénévole dans une association, et je dois m'organiser."],
+   ['F',"Bien sûr, le planning est fait un mois avant. Quand pourriez-vous commencer ?"],
+   ['M',"Dès lundi prochain, si vous voulez !"],
+   ['F',"Parfait. Je dois encore rencontrer deux candidats, et je vous appelle jeudi."]],
+  qs:[
+   {q:"Pourquoi Nicolas a-t-il quitté son ancien emploi ?",
+    o:["Le magasin n'existe plus.","Il n'aimait pas la vente.","Il voulait être bénévole.","Il travaillait trop le samedi."], e:"« Le magasin a fermé. »"},
+   {q:"Que pourrait-il apporter à la librairie ?",
+    o:["Son aide pour le site internet","Son expérience de libraire","Ses contacts dans le sport","Ses connaissances en langues"], e:"« … j'ai suivi une formation pour apprendre à créer des sites internet. — Justement, le nôtre est un peu vieux. »"},
+   {q:"À quelle condition accepte-t-il de travailler le dimanche ?",
+    o:["Être prévenu à l'avance","Être mieux payé","Commencer plus tard","Ne pas travailler le samedi"], e:"« Non, à condition de le savoir à l'avance. »"} ]},
+/* ───────────── B2 ───────────── */
+{ id:'d-b2-01', level:'B2', kind:CO_CONV, title:'Quitter la ville ?', who:{M:'Le mari',F:'La femme'},
+  turns:[
+   ['F',"J'ai encore reçu une annonce pour une maison à la campagne. Regarde, il y a même un jardin !"],
+   ['M',"Elle est magnifique, je ne dis pas le contraire. Mais tu te vois vraiment vivre à quarante kilomètres de tout ?"],
+   ['F',"Honnêtement, oui. Je n'en peux plus du bruit, et on travaille tous les deux à distance trois jours par semaine."],
+   ['M',"Trois jours, justement, pas cinq. Les deux autres jours, on passerait trois heures dans les transports. Sans parler du prix de l'essence."],
+   ['F',"Certes, mais on économiserait sur le loyer. Et puis, pense aux enfants : ils pourraient jouer dehors au lieu d'être enfermés."],
+   ['M',"Les enfants, parlons-en ! Léa vient d'entrer au collège, elle s'est enfin fait des amis. Je n'ai pas envie de tout recommencer."],
+   ['F',"C'est vrai que le moment n'est pas idéal, je te l'accorde."],
+   ['M',"Ce que je te propose, c'est de louer quelque chose là-bas pendant l'été. Si, au bout de deux mois, on en rêve encore, on en reparlera sérieusement."],
+   ['F',"Un essai avant de se décider… Ça me paraît raisonnable. Mais promets-moi de jouer le jeu !"],
+   ['M',"Promis. Je m'occuperai même du jardin."]],
+  qs:[
+   {q:"Pourquoi la femme veut-elle déménager ?",
+    o:["Elle ne supporte plus le bruit.","Elle veut se rapprocher de son travail.","Elle souhaite changer de métier.","Elle veut habiter près de ses parents."], e:"« Je n'en peux plus du bruit. » Cette expression signifie qu'elle ne le supporte plus."},
+   {q:"Quel argument le mari donne-t-il à propos de leur fille ?",
+    o:["Elle perdrait ses nouveaux amis.","Elle n'aime pas la nature.","Elle changerait de niveau de classe.","Elle serait trop souvent seule à la maison."], e:"« Léa vient d'entrer au collège, elle s'est enfin fait des amis. Je n'ai pas envie de tout recommencer. »"},
+   {q:"Que décident-ils finalement ?",
+    o:["De faire un essai pendant l'été","D'acheter la maison de l'annonce","D'abandonner définitivement le projet","D'attendre que les enfants soient grands"], e:"« … louer quelque chose là-bas pendant l'été. — Un essai avant de se décider… »"} ]},
+{ id:'d-b2-02', level:'B2', kind:{fr:'Interview',en:'Interview',zh:'采访'}, title:'Un collège sans téléphone', who:{M:'Le journaliste',F:'La directrice'},
+  turns:[
+   ['M',"Vous dirigez un collège où les téléphones sont interdits depuis un an, même pendant la récréation. Quel bilan en tirez-vous ?"],
+   ['F',"Globalement positif, même si je me méfie des conclusions trop rapides. Ce qui m'a le plus frappée, c'est l'ambiance dans la cour : les élèves se parlent à nouveau."],
+   ['M',"Et les résultats scolaires, se sont-ils améliorés ?"],
+   ['F',"On me pose souvent la question, et je vais vous décevoir : il est beaucoup trop tôt pour le dire. En revanche, les professeurs constatent moins de conflits liés aux réseaux sociaux."],
+   ['M',"Certains parents vous reprochent pourtant de couper leurs enfants du monde réel."],
+   ['F',"Je comprends leur inquiétude, d'autant plus que beaucoup veulent pouvoir joindre leur enfant à tout moment. Nous avons donc installé une ligne téléphonique réservée aux familles."],
+   ['M',"N'est-ce pas une façon d'éviter le vrai problème, à savoir l'éducation au numérique ?"],
+   ['F',"Vous avez raison, interdire ne suffit pas. C'est pourquoi nous avons créé un atelier où les élèves apprennent à vérifier une information et à protéger leurs données."],
+   ['M',"Si c'était à refaire, changeriez-vous quelque chose ?"],
+   ['F',"Oui, j'associerais les élèves à la décision dès le départ. Ils l'ont vécue comme une punition, alors qu'ils avaient des idées très pertinentes."]],
+  qs:[
+   {q:"Qu'est-ce qui a le plus marqué la directrice ?",
+    o:["Les élèves discutent davantage entre eux.","Les notes ont beaucoup augmenté.","Les professeurs sont moins fatigués.","Les parents viennent plus souvent."], e:"« Ce qui m'a le plus frappée, c'est l'ambiance dans la cour : les élèves se parlent à nouveau. »"},
+   {q:"Que dit-elle des résultats scolaires ?",
+    o:["On ne peut pas encore conclure.","Ils se sont nettement améliorés.","Ils ont légèrement baissé.","Ils ne l'intéressent pas."], e:"« … il est beaucoup trop tôt pour le dire. »"},
+   {q:"Que ferait-elle différemment ?",
+    o:["Elle consulterait les élèves plus tôt.","Elle autoriserait les téléphones en classe.","Elle demanderait l'avis des professeurs.","Elle supprimerait l'atelier numérique."], e:"« … j'associerais les élèves à la décision dès le départ. »"} ]}
+];
+
+CO_DOCS = CO_DOCS.concat(CO_DIALOGUES);
+
 /* ── Logique ─────────────────────────────────────────────────── */
+var coTab = 'conv';   // 'conv' = conversations, 'solo' = une seule voix
+function coSetTab(t) { coTab = t; coRenderList(); }
 var coState = { doc:null, q:0, score:0, audio:null, plays:0, rate:1 };
 
 function _coL(fr, en, zh) { return lang==='en' ? en : lang==='zh' ? zh : fr; }
@@ -233,13 +481,20 @@ function coRenderList() {
   if (!box) return;
   coStop();
   _coView(false);
-  var docs = CO_DOCS.filter(function(d) { return CO_READY.indexOf(d.id) !== -1; });
-  if (!docs.length) { box.innerHTML = ''; return; }
+  var ready = CO_DOCS.filter(function(d) { return CO_READY.indexOf(d.id) !== -1; });
+  var docs = ready.filter(function(d) { return !!d.turns === (coTab === 'conv'); });
   var done = _coGet(), html =
     '<button class="back-btn" onclick="showTab(\'pratique\')">← ' + _coL('Pratiquer','Practice','练习') + '</button>' +
     '<div class="dlg-header-title">' + _coL('Compréhension orale','Listening comprehension','听力理解') + '</div>' +
     '<div class="dlg-header-sub">' + _coL('Écoute Leo, puis réponds aux questions, comme au TCF et au TEF.',
       'Listen to Leo, then answer the questions, like in the TCF and TEF.','听Leo的录音，然后像TCF和TEF考试一样回答问题。') + '</div>';
+  html += '<div class="co-tabs" role="tablist">' + [
+      ['conv', _coL('Conversations','Conversations','对话')],
+      ['solo', _coL('Une seule voix','One speaker','单人录音')]
+    ].map(function(t) {
+      var n = ready.filter(function(d) { return !!d.turns === (t[0] === 'conv'); }).length;
+      return '<button role="tab" aria-selected="' + (coTab === t[0]) + '" class="co-tab' + (coTab === t[0] ? ' on' : '') + '" onclick="coSetTab(\'' + t[0] + '\')">' + t[1] + ' <span>' + n + '</span></button>';
+    }).join('') + '</div>';
   CO_LEVELS.forEach(function(lv) {
     var items = docs.filter(function(d) { return d.level === lv.level; });
     if (!items.length) return;
@@ -251,7 +506,7 @@ function coRenderList() {
         (r ? '<span class="co-score' + (r.s === r.t ? ' full' : '') + '">' + r.s + '/' + r.t + '</span>' : '<span class="co-go">›</span>') + '</button>';
     });
   });
-  html += '<div class="co-note">' + _coL('Voix de Leo, reproduite par IA.','Leo\'s voice, reproduced with AI.','Leo的声音，由AI合成。') + '</div>';
+  html += '<div class="co-note">' + (coTab === 'conv' ? _coL('Voix de Leo et voix féminine, reproduites par IA.','Leo\'s voice and a female voice, both generated with AI.','Leo的声音和女声均由AI合成。') : _coL('Voix de Leo, reproduite par IA.','Leo\'s voice, reproduced with AI.','Leo的声音，由AI合成。')) + '</div>';
   box.innerHTML = html;
 }
 
@@ -368,6 +623,8 @@ function coResult() {
     '<div class="dlg-result-card co-res"><div class="dlg-result-title">' + s + ' / ' + n + '</div><div class="dlg-result-tips">' + msg + '</div>' +
     '<button class="dlg-retry-btn" onclick="coOpen(\'' + d.id + '\')">' + _coL('Recommencer','Retry','重试') + '</button>' +
     '<button class="dlg-back-btn2" onclick="coBack()">' + _coL('Tous les documents','All recordings','所有录音') + '</button></div>' +
-    '<div class="co-script"><div class="co-h3">' + _coL('Le texte de l\'audio','Transcript','录音文本') + '</div><p lang="fr">' + _esc(d.text) + '</p></div>';
+    '<div class="co-script"><div class="co-h3">' + _coL('Le texte de l\'audio','Transcript','录音文本') + '</div>' +
+    (d.turns ? d.turns.map(function(t) { return '<p class="co-turn" lang="fr"><strong class="co-' + t[0] + '">' + _esc(d.who[t[0]]) + '</strong>' + _esc(t[1]) + '</p>'; }).join('')
+             : '<p lang="fr">' + _esc(d.text) + '</p>') + '</div>';
 }
 function coBack() { coRenderList(); window.scrollTo(0, 0); }
