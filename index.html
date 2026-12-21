@@ -36,7 +36,7 @@
   <meta name="twitter:title" content="FrenchGo — Apprendre le français" />
   <meta name="twitter:description" content="81 leçons interactives, quiz, flashcards et préparation TCF/TEF." />
   <meta name="twitter:image" content="https://francaisgo.netlify.app/icon-512.png" />
-  <meta name="theme-color" content="#4A47A3" />
+  <meta name="theme-color" content="#234A54" />
   <meta name="color-scheme" content="only light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1734,12 +1734,404 @@ body.dark .result-wrong-item .wrong-correct{color:#4ADE80;}
   
     #splash-screen { transition: opacity 0.35s ease !important; }
     #splash-screen.hide { opacity: 0; pointer-events: none; visibility: hidden; }
+    /* FrenchGo 2.0 — presentation layer. Keeps existing app IDs and handlers. */
+    :root {
+      --indigo:#5146C9; --indigo-dark:#29216E; --purple:#5146C9;
+      --green:#237B67; --green-dark:#176653; --amber:#A76314; --red:#AA4344;
+      --bg:#F4F5FA; --card:#FFFFFF; --text:#202139; --muted:#60647D;
+      --border:#E4E5EF; --radius:20px;
+      --fg-brand:#5146C9; --fg-deep:#25205A; --fg-soft:#F0EEFF;
+      --fg-accent:#D7F58A; --fg-shadow:0 10px 32px rgba(37,32,90,.065);
+    }
+    body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; font-size:16px; line-height:1.55; padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+    button, input, select, textarea{font-family:inherit}
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{outline:3px solid #8E85F0;outline-offset:3px}
+    header{padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px!important;gap:12px;min-height:68px;z-index:140!important}
+    .app-logo{gap:9px!important;align-items:center}
+    #header-logo{display:flex!important;width:36px!important;height:36px!important;flex:0 0 36px;border-radius:12px;overflow:hidden;background:var(--fg-soft);align-items:center;justify-content:center}
+    #header-logo img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:12px!important}
+    .app-logo-text{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:21px!important;font-weight:800!important;letter-spacing:-.8px!important;color:var(--fg-deep)!important}
+    .app-logo-sub{font-size:10px!important;letter-spacing:.07em!important;font-weight:700!important}
+    .header-right{gap:8px!important}
+    .lang-btn{min-height:36px;min-width:36px; font-size:12px!important; border-radius:11px!important;color:var(--text)!important;font-weight:800!important}
+    .xp-badge{background:#FFFAE9!important;border-color:#F0E5C1!important;color:#77500B!important;font-size:12px!important;padding:7px 10px!important;border-radius:11px!important}
+    #header-avatar-btn{width:38px!important;height:38px!important;background:var(--fg-soft)!important;border-color:transparent!important}
+    nav{background:var(--card);padding-top:6px;box-shadow:0 -4px 24px rgba(30,26,70,.055);gap:1px}
+    nav button{flex:1 1 0;min-width:0;gap:4px;padding:8px 2px 9px;border-top:0!important;position:relative;min-height:62px}
+    nav button.active{color:var(--fg-brand)}
+    nav button.active .nav-icon{background:var(--fg-soft);border-radius:11px;color:var(--fg-brand)}
+    .nav-icon{height:30px;width:42px;display:grid;place-items:center}
+    .nav-icon svg{height:21px!important;width:21px!important}
+    .nav-label{font-size:10.5px!important;font-weight:700!important;line-height:1.3}
+    main{max-width:760px;padding:20px 16px 36px}
+    .section-title{font-size:17px!important;color:var(--text);font-weight:800;text-transform:none;letter-spacing:-.3px;line-height:1.4;margin:22px 0 11px}
+    .card,.stat-box,.goal-card,.pratique-card,.lesson-card,.result-inner{border:1px solid var(--border)!important;border-radius:18px!important;box-shadow:var(--fg-shadow)!important}
+    .card{padding:20px; margin-bottom:13px}
+    .fg-home-grid{display:grid;grid-template-columns:1fr;gap:0;align-items:start}
+    .fg-home-primary,.fg-home-secondary{min-width:0}
+    .fg-welcome{background:var(--fg-deep);background-image:radial-gradient(ellipse at 95% -10%,#7362D8 0%,transparent 55%),linear-gradient(125deg,#28225F,#4438A6 90%);border-radius:24px;padding:24px;color:#fff;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:20px;box-shadow:0 15px 40px rgba(55,43,140,.19)}
+    .fg-welcome:before,.fg-welcome:after{content:'';position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(255,255,255,.13);width:240px;height:240px;border-radius:50%;right:-95px;top:-80px}
+    .fg-welcome:after{width:315px;height:315px;right:-135px;top:-115px}
+    .fg-hero-overline{font-size:13px;color:#DCD8FF;font-weight:700;margin-bottom:6px}
+    .fg-welcome h2{font-size:clamp(25px,4.2vw,38px);font-weight:800;letter-spacing:-1.1px;line-height:1.13;color:#fff;margin:0 0 9px;overflow-wrap:anywhere}
+    .fg-welcome p{font-size:14px;color:#E2E0FF;line-height:1.55;margin-bottom:18px;max-width:34ch}
+    .fg-hero-btn{border:0;border-radius:12px;background:var(--fg-accent);color:#242D13;font-weight:800;font-size:14px;cursor:pointer;padding:13px 15px;min-height:46px;max-width:100%;text-align:left;transition:background .15s,transform .15s}
+    .fg-hero-btn:hover{background:#E4FFAC;transform:translateY(-1px)}
+    .fg-daily{min-width:98px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .fg-ring{--progress:0%;width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--fg-accent) var(--progress),rgba(255,255,255,.19) 0%);display:grid;place-items:center;box-shadow:0 2px 12px #1A144744}
+    .fg-ring-inner{width:83px;height:83px;background:#403487;border-radius:50%;display:grid;place-content:center}
+    .fg-ring-num{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+    .fg-ring-sub{font-size:11px;color:#E2E0FF;font-weight:600;line-height:1.4}
+    .fg-daily-label{font-size:12px;font-weight:700;color:#E2E0FF}
+    .fg-metrics{display:flex;gap:0;margin-bottom:20px;padding:14px 0;background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--fg-shadow)}
+    .fg-metric{flex:1;text-align:center;min-width:0;padding:1px 5px}
+    .fg-metric+.fg-metric{border-left:1px solid var(--border)}
+    .fg-metric-value{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.8px;color:var(--text);font-variant-numeric:tabular-nums}
+    .fg-metric-label{font-size:12px;line-height:1.35;color:var(--muted);font-weight:600;margin-top:3px}
+    #home-continue-title{margin-top:0}
+    #home-continue>div{border:1px solid var(--border)!important;border-radius:18px!important;padding:18px!important;box-shadow:var(--fg-shadow)!important;margin:0 0 16px!important;min-height:88px}
+    #home-continue>div>div:first-child:not(:only-child){border-radius:13px!important;width:48px!important;height:48px!important}
+    #home-continue>div>div:nth-child(2)>div:nth-child(2){font-size:16px!important;white-space:normal!important;overflow-wrap:anywhere}
+    #home-continue>div>div:nth-child(2)>div:first-child{font-size:12px!important}
+    #home-first-card{padding:18px!important;margin-bottom:18px!important}
+    #home-first-card h3{font-size:17px!important;font-weight:800}
+    #home-first-card p{font-size:14px!important}
+    #home-first-card .level-tag{align-self:flex-start}
+    .fg-exam{display:flex;align-items:center;text-align:left;gap:14px;width:100%;border:1px solid #CFE3DC;border-radius:18px;background:#EAF6EF;padding:18px;margin:0 0 16px;color:#173E32;cursor:pointer}
+    .fg-exam-icon{flex:0 0 48px;width:48px;height:48px;border-radius:13px;background:#D5EDE1;display:grid;place-items:center;font-size:24px}
+    .fg-exam-copy{min-width:0;flex:1}
+    .fg-exam-copy #delf-home-label{font-size:12px;font-weight:700;color:#446D61;line-height:1.4}
+    .fg-exam-copy strong{display:block;font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.3px}
+    .fg-exam-copy #delf-home-sub{font-size:13px;color:#446D61;line-height:1.4}
+    .fg-exam:hover{border-color:#78AA98}
+    .goal-card{margin:0 0 16px!important;padding:19px!important}
+    .goal-head-lbl{font-size:16px!important;text-transform:none;letter-spacing:-.25px;font-weight:800;color:var(--text)}
+    .goal-chip{font-size:12px;padding:7px 9px;min-height:36px;background:var(--fg-soft);border:0;color:var(--fg-brand)}
+    .goal-row-head{align-items:flex-start;gap:7px}
+    .goal-row-lbl{font-size:13px;font-weight:650;line-height:1.4}
+    .goal-row-head>span:last-child{font-size:12px!important;text-align:right;line-height:1.4;flex-shrink:0}
+    .goal-meter,.goal-meter-fill{height:8px;border-radius:99px}
+    .goal-meter{background:#EFEFF6}
+    .goal-rows{gap:15px}
+    .goal-legend{gap:9px;line-height:1.35}
+    .goal-legend span{font-size:11.5px}
+    .goal-note{font-size:12.5px;line-height:1.6}
+    #home-daily-wrap>div{background:#FFF4DD!important;border:1px solid #F2DFB2!important;color:#694311;margin:0 0 16px!important;box-shadow:none!important;border-radius:18px!important;padding:17px!important}
+    #home-daily-wrap>div>div:first-child>div{color:#694311!important}
+    #home-daily-wrap>div>div:first-child>div:first-child{font-size:12px!important;text-transform:none!important;letter-spacing:0!important}
+    #home-daily-wrap>div>div:first-child>div:last-child{font-size:13px!important}
+    #home-unlocked>div{background:var(--fg-deep)!important;border-radius:18px!important;padding:18px!important;margin:0 0 16px!important}
+    #home-unlocked>div>div{font-size:14px!important}
+    #home-unlocked>div>div:first-child{font-size:17px!important}
+    #home-unlocked>div>div:last-child{background:var(--fg-accent)!important;color:#242D13!important;padding:12px!important}
+    #home-goal-tip>div{background:var(--fg-soft)!important;flex-wrap:wrap}
+    #home-goal-tip>div>div{min-width:150px!important}
+    #home-goal-tip>div>span:last-child{white-space:normal!important}
+    #home-level-prog>div>div:nth-child(2){gap:10px!important}
+    #home-level-prog>div>div:nth-child(2)>div{box-shadow:var(--fg-shadow)!important;border:1px solid var(--border);padding:15px!important;border-radius:15px!important}
+    #home-level-prog>div>div:nth-child(2)>div>div:first-child{gap:4px;flex-wrap:wrap}
+    #home-level-prog>div>div:nth-child(2)>div>div:first-child span{font-size:12px!important}
+    #home-quick-review-wrap .quick-review-btn{border-radius:16px!important;background:var(--fg-soft)!important;border:1px solid #E1DCF8!important;color:var(--fg-deep)!important;padding:16px!important;margin-bottom:14px!important;width:100%;box-shadow:none!important}
+    #home-quick-review-wrap .qr-title,#home-quick-review-wrap .qr-sub,#home-quick-review-wrap .qr-arrow{color:var(--fg-deep)!important}
+    .streak-home-start,.streak-home-card{border:1px solid var(--border);border-radius:16px;box-shadow:none;margin:0 0 16px;padding:16px}
+    /* Library, skill tiles and training screens */
+    .level-filter-btn{font-size:13px!important;min-height:42px;padding:9px 14px!important;border-width:1px}
+    #level-filter-bar{top:68px;padding-top:10px}
+    .lesson-search-wrap,.vocab-search-wrap{margin-bottom:13px}
+    .lesson-search-input,.vocab-search,.global-search-input{min-height:48px;font-size:15px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+    .map-view-toggle .map-toggle-btn{min-height:44px;font-size:14px!important}
+    .lesson-card{padding:16px!important;margin-bottom:10px!important;min-height:82px}
+    .lesson-card:hover,.pratique-card:hover{border-color:#BEB8FA!important;box-shadow:0 8px 24px rgba(45,34,120,.1)!important}
+    .lc-row{gap:13px}
+    .lc-icon{width:48px;height:48px;border-radius:13px;font-size:23px;background:var(--fg-soft)}
+    .lc-title{font-size:16px;font-weight:800;line-height:1.3}
+    .lc-desc{font-size:13px;white-space:normal;overflow:visible}
+    .lc-pct{font-size:13px}
+    .lc-bar,.lc-bar-fill{height:6px;border-radius:99px}
+    #pratique-grid{padding:0 0 16px!important;gap:12px!important}
+    .pratique-card{background:var(--card)!important;padding:19px!important;gap:5px;min-height:126px}
+    .pratique-card-icon{height:46px;width:46px;border-radius:13px;display:grid;place-items:center;background:var(--fg-soft);margin-bottom:8px}
+    .pc-green .pratique-card-icon,.pc-teal .pratique-card-icon{background:#E6F5ED}
+    .pc-blue .pratique-card-icon,.pc-red .pratique-card-icon{background:#E5F0FF}
+    .pc-amber .pratique-card-icon,.pc-orange .pratique-card-icon{background:#FFF1D8}
+    .pc-pink .pratique-card-icon,.pc-rose .pratique-card-icon{background:#FCEAF1}
+    .pratique-card-title{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+    .pratique-card-sub{font-size:13px;line-height:1.45}
+    #delf-teaser{background:var(--fg-deep)!important;box-shadow:var(--fg-shadow)!important;margin:0 0 18px!important}
+    .back-btn{min-height:44px;font-size:14px;font-weight:750;border:1px solid var(--border);border-radius:12px;box-shadow:none}
+    #lesson-view,#quiz-view,#result-view{max-width:760px;margin:0 auto}
+    .lesson-content{font-size:16px;line-height:1.8}
+    .lesson-content h2,.lesson-content h3{letter-spacing:-.5px;line-height:1.4}
+    .lesson-content h2{font-size:25px}
+    .lesson-content h3{font-size:20px}
+    .lesson-content table{max-width:100%;overflow-wrap:anywhere}
+    .lesson-content td,.lesson-content th{font-size:14px;line-height:1.5}
+    .lesson-content .card{box-shadow:none!important}
+    .quiz-option{min-height:58px;font-size:16px;border:1.5px solid var(--border);border-radius:15px;box-shadow:none;padding:15px 17px}
+    .quiz-option:hover:not(:disabled){background:var(--fg-soft);border-color:#B5A9F6}
+    .quiz-option.correct{background:#E1F7E9!important;border-color:#409873!important;color:#1A5036!important}
+    .quiz-option.wrong{background:#FDECEC!important;border-color:#CB7373!important;color:#842F38!important}
+    .quiz-question{font-size:20px;line-height:1.55;font-weight:750;letter-spacing:-.2px}
+    .start-quiz-btn,.btn-primary,.next-btn,.exercise-check-btn,.vocab-train-btn{background:var(--fg-brand)!important;min-height:49px;border-radius:13px!important;font-size:16px!important;font-weight:800!important}
+    .stat-grid{gap:12px}
+    .stat-box{padding:19px!important}
+    .stat-num{font:800 30px/1.2 'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:-1px}
+    .stat-lbl{font-size:13px!important;line-height:1.35}
+    .settings-row{min-height:52px}
+    .settings-row-label{font-size:15px!important}
+    .modal-box{border-radius:22px}
+    #onboarding,#splash-screen{background:linear-gradient(145deg,#28225F,#5146C9)!important}
+    .ob-title,.ob-wordmark,.spl-app-name{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:800!important}
+    @media(min-width:1024px){
+      body{padding-left:246px!important}
+      header{padding:12px 32px!important;justify-content:flex-end;min-height:70px}
+      header .app-logo{position:fixed;left:23px;top:17px;width:208px;gap:10px!important;z-index:150}
+      nav{width:246px!important;padding:94px 15px 20px!important;background:#FFFFFF!important;gap:8px!important}
+      nav button{padding:12px 13px!important;min-height:52px;border-radius:13px!important;flex:0 0 auto}
+      nav button.active{background:var(--fg-soft)!important;color:var(--fg-brand)!important}
+      nav button.active .nav-icon{background:none}
+      .nav-icon{width:26px;height:26px}
+      .nav-label{font-size:14px!important;font-weight:750!important}
+      main{width:100%;max-width:1200px!important;margin:0 auto!important;padding:28px 32px 60px!important}
+      #tab-home .fg-home-grid{grid-template-columns:minmax(0,1.22fr) minmax(0,.88fr);gap:22px}
+      .fg-welcome{min-height:228px;padding:32px 36px;margin-bottom:20px}
+      .fg-welcome h2{font-size:clamp(31px,3vw,44px)}
+      .fg-welcome p{font-size:16px;max-width:50ch}
+      .fg-daily{min-width:155px}
+      .fg-ring{width:136px;height:136px}
+      .fg-ring-inner{width:114px;height:114px}
+      .fg-ring-num{font-size:34px}
+      .fg-ring-sub{font-size:13px}
+      .fg-daily-label{font-size:14px}
+      .fg-metric-value{font-size:26px}
+      .fg-metric-label{font-size:13px}
+      .fg-metrics{padding:19px 0}
+      #pratique-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      #tab-settings,#tab-vocab,#tab-conjugaison,#tab-dialogues,#tab-ecoute{max-width:860px;margin:0 auto}
+      #list-beginner,#list-intermediate,#list-advanced,#list-tcf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      #list-beginner .lesson-card,#list-intermediate .lesson-card,#list-advanced .lesson-card,#list-tcf .lesson-card{margin-bottom:0!important}
+    }
+    @media(max-width:380px){
+      header{padding-left:12px!important;padding-right:12px!important;gap:5px}
+      .header-right{gap:5px!important}.app-logo-text{font-size:18px!important}.app-logo-sub{font-size:8px!important}
+      #header-logo{width:30px!important;height:30px!important;flex-basis:30px!important}.xp-badge{padding:7px!important}
+      main{padding-left:12px;padding-right:12px}
+      .fg-welcome{padding:20px 17px;gap:9px}
+      .fg-ring{width:82px;height:82px}.fg-ring-inner{width:68px;height:68px}.fg-ring-num{font-size:21px}
+      .fg-daily{min-width:83px}.fg-daily-label{font-size:11px}
+      .fg-hero-btn{font-size:13px;padding:11px}
+      .goal-card{padding:15px!important}.goal-row-lbl{font-size:12px}
+      .nav-label{font-size:9.5px!important}
+    }
+    @media(prefers-reduced-motion:reduce){.fg-hero-btn,.lesson-card,.pratique-card{transition:none!important}}
+
+
+    #badge-toast:not(.show){opacity:0;visibility:hidden;transform:translate(-50%,-160%)}
+    #badge-toast.show{opacity:1;visibility:visible}
+    #header-logo{background:var(--fg-deep)}
+    #header-logo svg{width:100%;height:100%}
+    #tab-pratique .daily-challenge-card:not(.done){background:#FFF4DD!important;border:1px solid #F2DFB2!important;color:#694311!important}
+    #tab-pratique .daily-challenge-card:not(.done) *{color:#694311!important}
+    .fg-welcome[aria-live] p{overflow-wrap:anywhere}
+
+    /* FrenchGo — Atelier: original editorial art direction. */
+    :root{
+      --indigo:#234A54;--indigo-dark:#193743;--purple:#234A54;--green:#287060;--green-dark:#205C51;
+      --amber:#946117;--red:#A63A32;--bg:#FAF7EF;--card:#FFFDF7;--text:#213B46;--muted:#586965;--border:#E3DCD0;--radius:15px;
+      --fg-brand:#224B57;--fg-deep:#173947;--fg-soft:#E6EEEA;--fg-accent:#B74334;--fg-shadow:0 6px 24px rgba(36,51,48,.045);
+      --paper:#FAF7EF;--ink:#193743;--red-ink:#AC3A2C;--serif:'Source Serif 4',Georgia,serif;
+    }
+    body{background:var(--paper);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+    header{background:#FFFCF6!important;border-bottom:1px solid #E1D9CA!important;min-height:70px!important}
+    #header-logo{width:44px!important;height:44px!important;flex-basis:44px!important;background:#F6EAD5!important;border:1px solid #E5D6BC;border-radius:12px!important}
+    #header-logo img{object-fit:cover!important;border-radius:11px!important}
+    .app-logo-text{font-family:var(--serif)!important;color:var(--ink)!important;font-size:25px!important;font-weight:700!important;letter-spacing:-.8px!important;line-height:1.04}
+    .app-logo-sub{color:#7F6650!important;letter-spacing:.11em!important;font-size:9px!important;margin-top:3px}
+    .lang-btn{color:var(--ink)!important;border-color:#E4DCCE!important;background:#FFFDF7!important}
+    #header-avatar-btn{background:#EBEFE8!important;color:var(--ink)!important}
+    .xp-badge{background:#F4E9CD!important;border-color:#E6D7B3!important;color:#68471A!important}
+    nav{background:#FFFCF6!important;border-color:#E3DACE!important}
+    nav button.active{color:var(--ink)!important}
+    nav button.active .nav-icon{background:#E3EBE6;color:var(--ink)}
+    .nav-label{font-weight:700!important}
+    .fg-preview-notice{background:#EEE8DA;color:#62584B;border-bottom:1px solid #E5DDCF;font-size:11.5px!important;padding:7px 12px!important}
+    main{padding-top:22px}
+    .section-title{font-family:var(--serif);font-size:23px!important;letter-spacing:-.35px;line-height:1.27;font-weight:650;color:var(--ink);margin:22px 0 12px}
+    .card,.stat-box,.goal-card,.pratique-card,.lesson-card,.result-inner{background:var(--card);border-radius:14px!important;box-shadow:none!important;border-color:var(--border)!important}
+    .fg-art{display:block;flex-shrink:0;aspect-ratio:1;background-color:#F5E9D1;background-image:url('/art/atelier.webp');background-repeat:no-repeat;background-size:300% 200%;background-position:0 0;overflow:hidden}
+    .fg-art-lesson{background-position:0 0!important}
+    .fg-art-listen{background-position:50% 0!important}
+    .fg-art-speak{background-position:100% 0!important}
+    .fg-art-memory{background-position:0 100%!important}
+    .fg-art-grammar{background-position:50% 100%!important}
+    .fg-art-exam{background-position:100% 100%!important}
+    .fg-art-bakery,.fg-art-train,.fg-art-airport,.fg-art-market,.fg-art-office,.fg-art-family{background-image:url('/art/quotidien.webp')!important}
+    .fg-art-bakery{background-position:0 0!important}
+    .fg-art-train{background-position:50% 0!important}
+    .fg-art-airport{background-position:100% 0!important}
+    .fg-art-market{background-position:0 100%!important}
+    .fg-art-office{background-position:50% 100%!important}
+    .fg-art-family{background-position:100% 100%!important}
+    .fg-welcome{background:#FFF9ED;background-image:none;display:grid;grid-template-columns: minmax(0,1.02fr) minmax(0,1fr);gap:0;isolation:isolate;border:1px solid #DED2BB;border-radius:18px;padding:0!important;box-shadow:0 10px 24px rgba(56,57,38,.07);align-items:stretch;color:var(--ink);margin-bottom:18px;min-height:270px;overflow:hidden}
+    .fg-welcome::before,.fg-welcome::after{display:none}
+    .fg-welcome>div:first-child{padding:30px 28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0}
+    .fg-hero-overline{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#9C4435;line-height:1.5;margin:0 0 9px}
+    .fg-welcome h2{font-family:var(--serif);color:var(--ink);font-size:clamp(39px,5.1vw,66px);font-weight:650;letter-spacing:-.045em;line-height:1.02;margin:0 0 13px}
+    .fg-welcome p{font-size:16px;line-height:1.56;color:#52635D;max-width:31ch;margin:0 0 21px}
+    .fg-hero-btn{background:var(--red-ink);color:#fff;border-radius:10px;font-size:14px;min-height:48px;box-shadow:0 3px 0 #7F2B22;font-weight:750;padding:13px 19px;transition:background .15s,transform .15s,box-shadow .15s}
+    .fg-hero-btn:hover{color:white;background:#923326;transform:translateY(-1px)}
+    .fg-hero-btn:active{transform:translateY(2px);box-shadow:none}
+    .fg-hero-visual{min-width:0;min-height:220px;position:relative;overflow:hidden;background:#DBC5A0}
+    .fg-hero-visual>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;display:block}
+    .fg-hero-visual .fg-daily{position:absolute;bottom:15px;right:15px;display:flex;align-items:center;gap:8px;min-width:0;background:#FFF9EA;padding:10px 13px 10px 10px;border:1px solid #EFE1C7;border-radius:12px;box-shadow:0 4px 18px #172E3440;flex-direction:row;text-align:left;color:var(--ink)}
+    .fg-ring{width:56px;height:56px;background:conic-gradient(#287060 var(--progress),#E4DCC9 0%);box-shadow:none;flex-shrink:0}
+    .fg-ring-inner{width:46px;height:46px;background:#FFF9EA}
+    .fg-ring-num{color:var(--ink);font-size:18px;letter-spacing:-.6px}
+    .fg-ring-sub{color:#667267;font-size:9px;font-weight:700}
+    .fg-daily-label{color:var(--ink);font-size:12px;line-height:1.2;font-weight:750;max-width:86px}
+    .fg-metrics{border-radius:12px;background:#F1EBDD;border:1px solid #E5DCCA;box-shadow:none;padding:15px 0;margin-bottom:22px}
+    .fg-metric-value{font-family:var(--serif);font-size:28px;letter-spacing:-.5px;font-weight:700;color:var(--ink)}
+    .fg-metric-label{font-size:12px;color:#686658;font-weight:650}
+    .fg-metric+.fg-metric{border-color:#DCD2C0}
+    #home-continue>div{border-radius:14px!important;background:var(--card)!important;padding:13px!important;box-shadow:none!important;min-height:96px;gap:14px!important}
+    #home-continue>div>div:first-child:not(:only-child){border-radius:9px!important;width:80px!important;height:80px!important;font-size:0!important;background-color:#F4EAD6!important}
+    #home-continue>div>div:nth-child(2)>div:first-child{color:#A63A32!important;font-size:12px!important;letter-spacing:.035em;text-transform:none;font-weight:750}
+    #home-continue>div>div:nth-child(2)>div:nth-child(2){font-size:17px!important;color:var(--ink)!important}
+    #home-continue>div>div:nth-child(2)>div:last-child{font-size:12px!important}
+    #home-daily-wrap>div{background:#F8ECD7!important;border:1px solid #E2D2B6!important;border-radius:14px!important;min-height:93px!important;padding:14px 15px!important;gap:10px}
+    #home-daily-wrap>div>div:last-child{width:66px;height:66px;border-radius:9px;background-image:url('/art/atelier.webp');background-size:300% 200%;background-position:0 100%;font-size:0!important;overflow:hidden}
+    #home-daily-wrap>div>div:first-child>div:nth-child(2){font-family:var(--serif)!important;font-weight:650!important;font-size:24px!important;line-height:1.2}
+    .fg-exam{background:#234A54!important;border-color:#234A54!important;color:#FFFDF7!important;border-radius:14px!important;padding:12px!important;gap:13px;min-height:132px}
+    .fg-exam-icon{order:2;flex:0 0 106px;width:106px;height:106px;border-radius:9px;background-image:url('/art/atelier.webp');background-size:300% 200%;background-position:100% 100%;font-size:0!important;display:block}
+    .fg-exam-copy{padding:9px 0 9px 7px}
+    .fg-exam-copy #delf-home-label{display:block;color:#EADCC3!important;font-size:12px;font-weight:700}
+    .fg-exam-copy strong{font-family:var(--serif);font-size:26px;font-weight:650;line-height:1.23;color:#FFFEF9;letter-spacing:-.4px;margin:4px 0}
+    .fg-exam-copy #delf-home-sub{color:#DBE8DE!important;font-size:13px}
+    #home-quick-review-wrap .quick-review-btn{background:#EEF0E6!important;border-color:#D7DFD1!important;color:var(--ink)!important;border-radius:13px!important}
+    #home-quick-review-wrap .qr-title,#home-quick-review-wrap .qr-sub,#home-quick-review-wrap .qr-arrow{color:var(--ink)!important}
+    .goal-card{padding:21px!important;border-top:4px solid #234A54!important}
+    .goal-head-lbl{font-family:var(--serif);font-size:22px!important;font-weight:650!important;letter-spacing:-.4px}
+    .goal-chip{background:#E3EBE3!important;color:var(--ink)!important;border-radius:7px;font-size:12px}
+    .goal-meter{background:#E9E6DE}
+    .goal-row-head>span:last-child{font-size:12px!important}
+    #home-level-prog>div>div:nth-child(2)>div{box-shadow:none!important;border-radius:10px!important}
+    .streak-home-start,.streak-home-card{background:#FFF9EF;border-radius:10px}
+    #home-unlocked>div{background:#234A54!important;border-radius:14px!important}
+    #home-unlocked>div>div:last-child{background:#F4E9CC!important;color:var(--ink)!important}
+    .level-tag,.done-badge{border-radius:5px!important}
+    .lc-icon{width:67px;height:67px;border-radius:8px!important;display:block!important;box-shadow:none!important;font-size:0!important}
+    .lc-row{gap:14px}
+    .lc-title{font-size:16px;font-weight:750;color:var(--ink)!important}
+    .lc-desc{font-size:13px;line-height:1.5;color:var(--muted)}
+    .lc-cefr{color:#9C4435!important;font-weight:750}
+    .lesson-card{padding:11px!important;border-radius:12px!important;transition:border-color .15s,transform .15s}
+    .lesson-card:hover,.pratique-card:hover{border-color:#9CB2A6!important;transform:translateY(-1px);box-shadow:0 4px 12px rgba(38,59,46,.08)!important}
+    #home-first-card{padding:17px!important}
+    .level-filter-btn.active{background:#234A54!important}
+    .map-view-toggle .map-toggle-btn.active{background:#234A54!important;color:white}
+    .level-filter-btn{border-radius:8px!important}
+    .map-view-toggle .map-toggle-btn{border-radius:9px!important}
+    .map-view-toggle{gap:8px}
+    #pratique-grid{gap:13px!important}
+    .pratique-card{padding:12px!important;border:1px solid var(--border)!important;border-radius:14px!important;min-height:148px;box-shadow:none!important;overflow:hidden}
+    .pratique-card-icon{width:100%;height:auto;aspect-ratio:1.45;border-radius:9px!important;display:block!important;overflow:hidden;background-color:#F3E7CE!important;background-image:url('/art/atelier.webp')!important;background-repeat:no-repeat!important;background-size:300% 200%!important;background-position:0 0;margin:0!important;flex-shrink:0;aspect-ratio:1!important;max-width:105px}
+    .pratique-card-icon svg{display:none!important}
+    .pratique-card>div:not(.pratique-card-icon):first-child{width:100%;align-items:center;gap:15px!important}
+    .pratique-card-title{font-size:16px;font-weight:800;letter-spacing:-.2px;margin-top:7px}
+    .pratique-card-sub{font-size:13px;line-height:1.4;margin-top:2px}
+    .pratique-card.pc-purple .pratique-card-icon,.pratique-card.pc-amber .pratique-card-icon,.pratique-card.pc-indigo[onclick*="matching"] .pratique-card-icon{background-position:0 100%!important}
+    .pratique-card.pc-teal .pratique-card-icon,.pratique-card.pc-rose .pratique-card-icon{background-position:100% 0!important}
+    .pratique-card.pc-green .pratique-card-icon,.pratique-card.pc-pink .pratique-card-icon,.pratique-card.pc-orange .pratique-card-icon{background-position:50% 100%!important}
+    .pratique-card.pc-red .pratique-card-icon,.pratique-card.pc-indigo[onclick*="comprehension"] .pratique-card-icon{background-position:50% 0!important}
+    .pratique-card.pc-blue .pratique-card-icon{background-position:0 0!important}
+    #delf-teaser{background:#234A54!important;border-radius:14px!important;box-shadow:none!important}
+    #delf-teaser>div:first-child>div:last-child{width:105px;height:105px;background-image:url('/art/atelier.webp');background-size:300% 200%;background-position:100% 100%;border-radius:8px;font-size:0!important}
+    #tab-pratique #daily-challenge-card:not(.done){background:#F8ECD7!important;color:#67461C!important;border:1px solid #E2D2B6!important}
+    .dlg-scene-card{box-shadow:none;border:1px solid var(--border);border-radius:12px;padding:12px;gap:15px}
+    .dlg-scene-card:hover{border-color:#9CB2A6;box-shadow:var(--fg-shadow)}
+    .dlg-scene-emoji{width:84px;height:84px;border-radius:8px;font-size:0!important}
+    .dlg-scene-name{font-family:var(--serif);font-size:20px;font-weight:650;line-height:1.2}
+    .dlg-scene-desc{font-size:13px;line-height:1.35}
+    .dlg-scene-level{background:#234A54}
+    .dlg-scene-badge.fg-art{width:155px;height:155px;border-radius:12px;margin:12px auto;font-size:0!important}
+    .dlg-scene-title,.dlg-header-title{font-family:var(--serif);font-size:25px;font-weight:650;letter-spacing:-.5px}
+    .fg-lesson-cover{display:flex;align-items:center;gap:16px;background:#F6EAD4;border-radius:12px;padding:13px;margin:0 0 20px;min-height:110px}
+    .fg-lesson-cover .fg-art{width:100px;height:100px;border-radius:8px}
+    .fg-lesson-cover h2{flex:1;min-width:0;margin:0!important;color:var(--ink)!important;font-family:var(--serif)!important;font-size:clamp(23px,3vw,34px)!important;font-weight:650;line-height:1.22!important;border:0!important;padding:0!important}
+    .lesson-content h3{font-family:var(--serif);font-size:21px}
+    .back-btn{border:1px solid var(--border)!important;border-radius:10px!important;background:#FFFDF7;color:var(--ink)!important}
+    .start-quiz-btn,.btn-primary,.next-btn,.exercise-check-btn,.vocab-train-btn{background:#234A54!important;border-radius:10px!important;min-height:49px;box-shadow:0 2px 0 #173947!important}
+    .quiz-option{border-radius:10px!important;background:#FFFDF7}
+    .quiz-option:hover:not(:disabled){background:#EBF0E7;border-color:#A5B9AC}
+    .quiz-question{font-family:var(--serif);font-weight:650;font-size:22px}
+    .card.stat-box{border-radius:12px}
+    .stat-num{font-family:var(--serif)!important;color:var(--ink)!important}
+    #splash-screen,#onboarding{background:#234A54!important}
+    .ob-title,.ob-wordmark,.spl-app-name{font-family:var(--serif)!important}
+    @media(min-width:1024px){
+      header .app-logo{left:20px!important;top:14px!important}
+      nav{background:#FFFCF6!important;border-color:#E1D9CA!important;padding-top:100px!important}
+      nav button.active{background:#E5ECE5!important;color:var(--ink)!important;border-left:3px solid #AC3A2C!important;border-radius:8px!important}
+      nav button{border-left:3px solid transparent!important;padding:11px 12px!important;border-radius:8px!important}
+      .fg-welcome{min-height:310px;grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr)}
+      .fg-welcome>div:first-child{padding:33px 36px}
+      .fg-welcome h2{font-size:clamp(43px,4.4vw,70px)}
+      .fg-welcome p{font-size:17px}
+      .fg-hero-visual .fg-daily{bottom:20px;right:20px}
+      .fg-ring{width:64px;height:64px}.fg-ring-inner{width:52px;height:52px}.fg-ring-num{font-size:20px}
+      .fg-daily-label{font-size:13px}
+      .fg-metrics{padding:17px 0}
+      .fg-metric-value{font-size:32px}
+      #pratique-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      .pratique-card{min-height:188px}
+      .pratique-card-icon{max-width:115px}
+      .pratique-card>div:not(.pratique-card-icon):first-child .pratique-card-icon{max-width:135px}
+      .dlg-scenes-grid,#dlg-scenes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .dlg-section-header{grid-column:1/-1}
+    }
+    @media(max-width:620px){
+      .fg-welcome{grid-template-columns:1fr;min-height:unset}
+      .fg-welcome>div:first-child{padding:19px 21px 23px;order:2}
+      .fg-hero-visual{min-height:0;aspect-ratio:2.1;order:1}
+      .fg-hero-visual>img{object-position:center 45%}
+      .fg-hero-visual .fg-daily{right:10px;bottom:10px;padding:6px 9px 6px 6px;gap:6px}
+      .fg-ring{width:45px;height:45px}.fg-ring-inner{width:36px;height:36px}.fg-ring-num{font-size:14px}.fg-ring-sub{font-size:8px}
+      .fg-daily-label{font-size:11px;max-width:70px}
+      .fg-hero-overline{font-size:10px;letter-spacing:.1em;margin-bottom:5px}
+      .fg-welcome h2{font-size:42px;margin-bottom:8px}
+      .fg-welcome p{font-size:14px;line-height:1.45;margin-bottom:14px}
+      .fg-hero-btn{min-height:44px;padding:11px 15px}
+      .fg-metric-value{font-size:25px}
+      .fg-metric-label{font-size:11.5px}
+      .fg-metrics{padding:12px 0;margin-bottom:20px}
+      .fg-exam-icon{flex-basis:92px;width:92px;height:92px}
+      .fg-exam-copy strong{font-size:23px}
+      .fg-lesson-cover{gap:11px;padding:10px;min-height:86px}
+      .fg-lesson-cover .fg-art{width:76px;height:76px}
+      .fg-lesson-cover h2{font-size:22px!important}
+      .section-title{font-size:22px!important}
+      .pratique-card-icon{max-width:95px}
+      #delf-teaser>div:first-child>div:last-child{width:78px;height:78px}
+    }
+    @media(max-width:380px){
+      #header-logo{width:35px!important;height:35px!important;flex-basis:35px!important}
+      .app-logo-text{font-size:21px!important}
+      .fg-welcome>div:first-child{padding:17px}
+      .fg-welcome h2{font-size:37px}
+      .fg-exam-copy strong{font-size:21px}
+      .fg-exam-icon{flex-basis:76px;width:76px;height:76px}
+      .lc-icon{width:56px;height:56px}
+      .dlg-scene-emoji{width:66px;height:66px}
+    }
+
   </style>
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+  <link rel="stylesheet" href="/art/lesson-visuals.css">
+  <script src="/art/lesson-visuals.js"></script>
 </head>
 <body>
 
@@ -1896,7 +2288,8 @@ window._splashFailsafe = setTimeout(function() {
 <main>
   <!-- HOME -->
   <div id="tab-home" class="section active">
-    <div class="goal-card" id="goal-card"></div>
+    <div id="fg-welcome" class="fg-welcome" aria-live="polite"></div>
+    <div id="fg-metrics" class="fg-metrics" aria-live="polite"></div>
     <div class="hero-hidden" style="display:none">
       <span id="home-welcome"></span><span id="home-title"></span><span id="home-sub"></span>
       <span id="hero-done-count"></span><span id="hero-xp-stat"></span><span id="hero-streak-num"></span>
@@ -1904,24 +2297,22 @@ window._splashFailsafe = setTimeout(function() {
       <span id="hero-prog-fill"></span><span id="hero-road-car"></span>
       <span id="hero-prog-pct"></span><span id="hero-road-goal"></span><span id="home-mascot"></span>
     </div>
-    <!-- TCF/DELF banner inside HOME tab -->
-    <div onclick="window.open('https://francaisgo.netlify.app/tests','_blank')" style="margin:12px 16px 4px;background:#0F766E;border-radius:16px;padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 18px rgba(13,148,136,0.30);-webkit-tap-highlight-color:transparent;">
-      <div>
-        <div style="font-size:11px;font-weight:800;color:rgba(255,255,255,0.7);letter-spacing:.5px;text-transform:uppercase;" id="delf-home-label">Préparation aux examens</div>
-        <div style="font-size:17px;font-weight:900;color:white;margin-top:1px;">TCF · TEF · DELF</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:2px;" id="delf-home-sub">Tests · Stratégies · Oral · Écrit →</div>
-      </div>
-      
-    </div>
-    <div class="section-title" id="home-continue-title"></div>
-    <div id="home-continue"></div>
-    <div id="home-daily-wrap"></div>
-    <div id="home-unlocked"></div>
-    <div id="streak-card-wrap"></div>
-    <div id="home-goal-tip"></div>
-    <div id="home-level-prog"></div>
-    <div id="home-quick-review-wrap"></div>
-    <div class="section-title" id="home-start-title"></div>
+
+    <div class="fg-home-grid">
+      <div class="fg-home-primary">
+        <div class="section-title" id="home-continue-title"></div>
+        <div id="home-continue"></div>
+        <div id="home-daily-wrap"></div>
+        <button type="button" class="fg-exam" onclick="window.open('https://francaisgo.netlify.app/tests','_blank')">
+          <span class="fg-exam-icon" aria-hidden="true">🎓</span>
+          <span class="fg-exam-copy">
+            <span id="delf-home-label">Préparation aux examens</span>
+            <strong>TCF · TEF · DELF</strong>
+            <span id="delf-home-sub">Tests · Stratégies · Oral · Écrit</span>
+          </span>
+        </button>
+        <div id="home-quick-review-wrap"></div>
+        <div class="section-title" id="home-start-title"></div>
     <div class="card lesson-card" id="home-first-card" onclick="openLesson(0)">
       <span class="level-tag beginner" id="home-first-tag"></span>
       <span class="done-icon" id="done-home-0"></span>
@@ -1929,6 +2320,15 @@ window._splashFailsafe = setTimeout(function() {
       <p id="home-first-desc"></p>
       <div class="progress-bar"><div class="progress-fill" id="fill-home-0" style="width:0%"></div></div>
       <div class="progress-label" id="label-home-0"></div>
+    </div>
+        <div id="home-unlocked"></div>
+      </div>
+      <div class="fg-home-secondary">
+        <div class="goal-card" id="goal-card"></div>
+        <div id="home-level-prog"></div>
+        <div id="streak-card-wrap"></div>
+        <div id="home-goal-tip"></div>
+      </div>
     </div>
   </div>
 
@@ -2868,7 +3268,7 @@ function getLogoSVG() {
 function initMascot() {
   // Header logo
   const headerLogo = document.getElementById('header-logo');
-  if (headerLogo) headerLogo.innerHTML = getLogoSVG();
+  if (headerLogo) headerLogo.innerHTML = '<img src="/art/renard.webp" alt="" width="44" height="44">';
   // Home hero mascot (SVG, bottom-right of hero-card)
   const homeMascot = document.getElementById('home-mascot');
   if (homeMascot) homeMascot.innerHTML = getMascotSVG('happy', 100);
@@ -23234,8 +23634,35 @@ function renderGoalCard() {
     + '<p class="goal-note">' + phrase + '</p>';
 }
 
+function renderFrenchGoOverview() {
+  var hero = document.getElementById('fg-welcome');
+  var metrics = document.getElementById('fg-metrics');
+  if (!hero || !metrics) return;
+  var L = {
+    fr: {eyebrow:'Votre parcours de français', title:'Bonjour !', body:'Un pas de plus vers votre objectif. Prêt à pratiquer ?', start:'Continuer mon apprentissage', goal:'Objectif du jour', lessons:'Leçons terminées', streak:'Jours de suite', xp:'XP cumulés'},
+    en: {eyebrow:'Your French journey', title:'Bonjour!', body:'One step closer to your goal. Ready to practise?', start:'Continue learning', goal:'Daily goal', lessons:'Lessons completed', streak:'Day streak', xp:'Total XP'},
+    zh: {eyebrow:'你的法语学习之旅', title:'Bonjour！', body:'离目标又近一步。准备好练习了吗？', start:'继续学习', goal:'今日目标', lessons:'已完成课程', streak:'连续学习天数', xp:'累计经验值'}
+  }[lang] || {};
+  var dxp = Math.max(0, getDailyXP() || 0), goal = Math.max(1, getDailyGoal() || 40);
+  var progress = Math.min(100, Math.round(dxp / goal * 100));
+  var available = LESSONS.filter(function(l){ return !isPremium(l.id) || isUnlocked(); });
+  var target = available.find(function(l){ return state[l.id] && state[l.id].score > 0 && !state[l.id].completed; }) ||
+    available.find(function(l){ return !(state[l.id] && state[l.id].completed); });
+  var action = target ? 'openLesson('+target.id+')' : "showTab('lessons')";
+  hero.innerHTML = '<div><div class="fg-hero-overline">'+L.eyebrow+'</div><h2>'+L.title+'</h2><p>'+L.body+'</p>'
+    + '<button type="button" class="fg-hero-btn" onclick="'+action+'">'+L.start+'</button></div>'
+    + '<div class="fg-hero-visual"><img src="/art/paris-cafe.webp" alt="" width="1536" height="1024" fetchpriority="high"><div class="fg-daily"><div class="fg-ring" style="--progress:'+progress+'%" role="progressbar" aria-valuenow="'+progress+'" aria-valuemin="0" aria-valuemax="100" aria-label="'+L.goal+'">'
+    + '<div class="fg-ring-inner"><span class="fg-ring-num">'+dxp+'</span><span class="fg-ring-sub">/ '+goal+' XP</span></div></div><div class="fg-daily-label">'+L.goal+'</div></div></div>';
+  var done = LESSONS.filter(function(l){return state[l.id] && state[l.id].completed;}).length;
+  var series = Math.max(0, parseInt(localStorage.getItem('ff_streak') || '0', 10) || 0);
+  metrics.innerHTML = [[done+' / '+LESSONS.length,L.lessons],[series,L.streak],[getXP(),L.xp]].map(function(m){
+    return '<div class="fg-metric"><div class="fg-metric-value">'+m[0]+'</div><div class="fg-metric-label">'+m[1]+'</div></div>';
+  }).join('');
+}
+
 function renderHome() {
   try {
+  renderFrenchGoOverview();
   renderGoalCard();
 
   // Daily challenge mini-card on homepage
@@ -23459,7 +23886,7 @@ function renderHome() {
         ? '<div style="background:var(--border);border-radius:99px;height:3px;margin-top:6px;overflow:hidden;"><div style="background:'+lvlColor+';height:3px;width:'+tpct+'%;border-radius:99px;transition:width 0.5s;"></div></div>'
         : '<div style="font-size:11px;color:var(--muted);margin-top:3px;">'+(lang==='en'?'New lesson':lang==='zh'?'新课程':'Nouvelle leçon')+'</div>';
       cont.innerHTML = '<div onclick="openLesson('+target.id+')" style="cursor:pointer;background:var(--card);border-radius:14px;padding:15px 16px;margin-bottom:4px;border:1px solid var(--border);box-shadow:none;display:flex;align-items:center;gap:13px;">'
-        +'<div style="width:42px;height:42px;border-radius:11px;background:'+lvlColor+'22;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📖</div>'
+        +'<div class="fg-art '+fgArtFor(target.title,target.level)+'" aria-hidden="true"></div>'
         +'<div style="flex:1;min-width:0;">'
         +'<div style="font-size:11.5px;font-weight:800;color:'+lvlColor+';margin-bottom:2px;letter-spacing:0.2px;">'+ctaLbl+' →</div>'
         +'<div style="font-size:14px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+tTitle+'</div>'
@@ -23482,6 +23909,33 @@ function renderHome() {
 /* ══════════════════════════════════════
    LESSONS LIST
 ══════════════════════════════════════ */
+function fgArtFor(title, level, fallback) {
+  var name = String(title || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if (/^les aliments$/.test(name)) return 'fg-art-visual-food';
+  if (/^les vetements$/.test(name)) return 'fg-art-visual-clothes';
+  if (/^les animaux$/.test(name)) return 'fg-art-visual-animals';
+  if (/^le corps humain$/.test(name)) return 'fg-art-visual-body';
+  if (/^les emotions$/.test(name)) return 'fg-art-visual-emotions';
+  if (/^la meteo et les saisons$/.test(name)) return 'fg-art-visual-weather';
+  if (/^les sports et loisirs$/.test(name)) return 'fg-art-visual-sports';
+  if (/^la maison$/.test(name)) return 'fg-art-visual-house';
+  if (/^les metiers$/.test(name)) return 'fg-art-visual-jobs';
+  if (/^la ville et les transports$/.test(name)) return 'fg-art-visual-transport';
+  if (/^completer la phrase.*les prepositions$/.test(name)) return 'fg-art-visual-prepositions';
+  if (/(tcf|tef|delf|canada|immigration|nclc|simulation|examen)/.test(name) || level === 'tcf') return 'fg-art-exam';
+  if (/(prononciation|phonetique|ecoute|comprehension orale|dictee|alphabet)/.test(name)) return 'fg-art-listen';
+  if (/(gare|transport|metro|train|ville)/.test(name)) return 'fg-art-train';
+  if (/(aeroport|avion|voyage|lucas arrive)/.test(name)) return 'fg-art-airport';
+  if (/(boulanger|aliment|pain|petit.dejeuner)/.test(name)) return 'fg-art-bakery';
+  if (/(marche|achat|shopping|vetement|magasin)/.test(name)) return 'fg-art-market';
+  if (/(famille|maison|appart|fete|proprietaire|logement)/.test(name)) return 'fg-art-family';
+  if (/(travail|metier|bureau|affaire|profession|telephone|email|courriel|banque|poste)/.test(name)) return 'fg-art-office';
+  if (/(dialogue|salut|question|restaurant|conversation|oral|gout|emotion|registre)/.test(name)) return 'fg-art-speak';
+  if (/(vocabulaire|nombre|couleur|animal|faux amis|expression idiomatique)/.test(name)) return 'fg-art-memory';
+  if (/(verbe|adjectif|article|pronom|grammaire|conjug|pass[eé]|imparfait|conditionnel|subjonctif|imperatif|futur|negation|connecteur|accord|temps|comparaison|discours|gerondif|voix passive|participe|adverbe|preposition)/.test(name)) return 'fg-art-grammar';
+  return fallback || (level === 'advanced' || level === 'intermediate' ? 'fg-art-grammar' : 'fg-art-lesson');
+}
+
 function lessonCardHTML(l, pct) {
   const s = state[l.id] || {};
   const isPrem = isPremium(l.id) && !isUnlocked();
@@ -23515,7 +23969,7 @@ function lessonCardHTML(l, pct) {
   return '<div class="card lesson-card lv-' + l.level + (done ? ' is-done' : '') + (isPrem ? ' locked' : '')
        + '" onclick="openLesson(' + l.id + ')">'
        + '<div class="lc-row">'
-       + (cardEmoji ? '<span class="lc-icon" aria-hidden="true">' + cardEmoji + '</span>' : '<span class="lc-icon"></span>')
+       + '<span class="lc-icon fg-art '+fgArtFor(l.title,l.level)+'" aria-hidden="true"></span>'
        + '<span class="lc-main">'
        + '<span class="lc-title">' + titleText + '</span>'
        + '<span class="lc-desc">' + sousTitre + '</span>'
@@ -23609,6 +24063,18 @@ function renderLessonPage() {
     ).join('');
   }
   set('lesson-body', lessonPages[idx]);
+  var fgBody = document.getElementById('lesson-body');
+  var fgTitle = fgBody && fgBody.querySelector('h2');
+  if (fgTitle && fgTitle.parentNode === fgBody) {
+    var fgCover = document.createElement('div');
+    fgCover.className = 'fg-lesson-cover';
+    var fgPicture = document.createElement('span');
+    fgPicture.className = 'fg-art ' + fgArtFor(l.title,l.level);
+    fgPicture.setAttribute('aria-hidden','true');
+    fgBody.insertBefore(fgCover,fgTitle);
+    fgCover.appendChild(fgPicture);
+    fgCover.appendChild(fgTitle);
+  }
   // Culture note card
   if (l.culture) {
     var _cultureText = lang==='en' ? (l.culture_en||l.culture) : l.culture;
@@ -23617,6 +24083,13 @@ function renderLessonPage() {
     if (_bodyEl) _bodyEl.innerHTML += _cultureCard;
   }
   addVocabSpeakBtns(document.getElementById('lesson-body'));
+  // Visual supplements are optional; the lesson and its quiz always remain usable.
+  if (window.FGLessonVisuals) {
+    try {
+      window.FGLessonVisuals.mount({container:document.getElementById('lesson-body'),lesson:l,page:idx,
+        language:lang,speak:function(word){speak(word,'fr-FR');}});
+    } catch (visualError) { console.warn('Lesson visual unavailable', visualError); }
+  }
   // prev/next buttons
   const prevBtn = document.getElementById('btn-prev-page');
   const nextBtn = document.getElementById('btn-next-page');
@@ -25195,6 +25668,8 @@ function openPrivacy() {
    PAYWALL
 ══════════════════════════════════════ */
 function openPaywall() {
+  // Installations Android TWA : accès intégral, aucun écran d’achat.
+  if (isStandaloneApp()) return;
   const modal = document.getElementById('paywall-modal');
   if (!modal) return;
   modal.classList.add('show');
@@ -26972,7 +27447,7 @@ function renderDialogues() {
       : '';
     var episodeHtml = scene.story ? '<span class="dlg-scene-episode">Ép.'+scene.episode+'</span>' : '';
     card.innerHTML =
-      '<div class="dlg-scene-emoji">'+scene.emoji+'</div>'+
+      '<div class="dlg-scene-emoji fg-art '+fgArtFor(scene.nameKey.fr,'','fg-art-speak')+'" aria-hidden="true"></div>'+
       '<div class="dlg-scene-info">'+
         '<div class="dlg-scene-name">'+name+'</div>'+
         '<div class="dlg-scene-desc">'+desc+'</div>'+
@@ -27013,7 +27488,7 @@ function dlgStartScene(idx) {
 
   var badge = document.getElementById('dlg-scene-badge');
   var title = document.getElementById('dlg-scene-title');
-  if (badge) badge.textContent = scene.emoji;
+  if (badge) { badge.textContent = ''; badge.className = 'dlg-scene-badge fg-art '+fgArtFor(scene.nameKey.fr,'','fg-art-speak'); badge.setAttribute('aria-hidden','true'); }
   if (title) title.textContent = scene.nameKey[lang] || scene.nameKey.fr;
 
   document.getElementById('dlg-chat-area').innerHTML = '';

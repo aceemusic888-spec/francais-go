@@ -39,7 +39,7 @@ self.addEventListener('notificationclick', function(event) {
 });
 
 // ── Cache strategy ────────────────────────────────────────
-const CACHE_NAME = 'frenchgo-v26';
+const CACHE_NAME = 'frenchgo-v29';
 const TTS_CACHE  = 'frenchgo-tts-v1'; // TTS audio — cache séparé, survit aux mises à jour app
 // La coquille de l'app EN PREMIER : sans elle en cache, un démarrage réseau lent
 // n'a aucun repli et l'app reste bloquée sur le splash.
@@ -49,7 +49,19 @@ const ASSETS = [
   '/icon-192.png',
   '/icon-512.png',
   '/mascot.png',
-  '/mascot-hero.png'
+  '/mascot-hero.png',
+  '/art/paris-cafe.webp',
+  '/art/atelier.webp',
+  '/art/quotidien.webp',
+  '/art/renard.webp',
+  '/art/lesson-visuals.js',
+  '/art/lesson-visuals.css',
+  '/art/vocab-food.webp',
+  '/art/vocab-clothes.webp',
+  '/art/vocab-animals.webp',
+  '/art/vocab-places.webp',
+  '/art/vocab-feelings.webp',
+  '/art/vocab-body.webp'
 ];
 
 const BYPASS = [
