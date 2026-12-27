@@ -2469,7 +2469,7 @@ window._splashFailsafe = setTimeout(function() {
           <div class="pratique-card-icon" style="font-size:36px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"></path><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.6"></rect><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.6"></rect></svg></div>
           <div>
             <div class="pratique-card-title" id="prac-lbl-co">Compréhension orale</div>
-            <div class="pratique-card-sub" id="prac-lbl-co-sub">Conversations et messages · A1 à B2 · 32 audios</div>
+            <div class="pratique-card-sub" id="prac-lbl-co-sub">Conversations et messages · A1 à B2 · 33 audios</div>
           </div>
         </div>
       </button>
@@ -23382,7 +23382,7 @@ function updateNav() {
   var coT = document.getElementById('prac-lbl-co');
   var coS = document.getElementById('prac-lbl-co-sub');
   if (coT) coT.textContent = lang==='en'?'Listening comprehension':lang==='zh'?'听力理解':'Compréhension orale';
-  if (coS) coS.textContent = lang==='en'?'Conversations and messages · A1 to B2 · 32 recordings':lang==='zh'?'对话与留言 · A1至B2 · 32段录音':'Conversations et messages · A1 à B2 · 32 audios';
+  if (coS) coS.textContent = lang==='en'?'Conversations and messages · A1 to B2 · 33 recordings':lang==='zh'?'对话与留言 · A1至B2 · 33段录音':'Conversations et messages · A1 à B2 · 33 audios';
   // Pratique cards: dictée, constructeur, pendu, matching, duel
   var set2 = function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
   set2('prac-lbl-dictee',     lang==='en'?'Dictation'       :lang==='zh'?'听写'   :'Dictée');
@@ -29282,6 +29282,6 @@ window.addEventListener('unhandledrejection', function(e) {
   else showQuandPret();
 })();
 </script>
-<script src="/comprehension.js?v=2"></script>
+<script src="/comprehension.js?v=3"></script>
 </body>
 </html>

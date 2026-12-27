@@ -15,7 +15,7 @@ var CO_READY = [
   'b1-01', 'b1-02', 'b1-03', 'b1-04', 'b1-05',
   'b2-01', 'b2-02', 'b2-03', 'b2-04', 'b2-05',
   'd-a1-01', 'd-a1-02', 'd-a1-03', 'd-a1-04',
-  'd-a2-01', 'd-a2-02', 'd-a2-03', 'd-a2-04',
+  'd-a2-01', 'd-a2-02', 'd-a2-03', 'd-a2-04', 'd-a2-05',
   'd-b1-01', 'd-b1-02', 'd-b2-01', 'd-b2-02'
 ];
 
@@ -372,6 +372,27 @@ var CO_DIALOGUES = [
     o:["Voir un film","Écouter du jazz","Se promener au parc","Réparer la voiture"], e:"« Dimanche après-midi, je vais au cinéma avec Paul. »"},
    {q:"Comment Camille ira-t-elle au cinéma ?", en:'How will Camille get to the cinema?', zh:'Camille怎么去电影院？',
     o:["Dans la voiture d'Antoine","Dans sa voiture","En métro","À pied"], e:"« … je peux venir te chercher en voiture, c'est sur ma route ! »"} ]},
+{ id:'d-a2-05', level:'A2', kind:CO_CONV, title:"À l'aéroport", who:{M:'Le voyageur',F:"L'agente"},
+  turns:[
+   ['F',"Bonjour, monsieur. Votre passeport, s'il vous plaît. Vous allez où ?"],
+   ['M',"Bonjour. Je vais à Montréal. Voici mon passeport."],
+   ['F',"Merci. Vous avez des bagages à enregistrer ?"],
+   ['M',"Oui, j'ai une valise. Et je garde mon sac à dos avec moi."],
+   ['F',"Posez la valise ici, s'il vous plaît. Ah, elle est trop lourde. Elle pèse vingt-cinq kilos, et le maximum, c'est vingt-trois."],
+   ['M',"D'accord. Je vais mettre mes livres dans mon sac à dos."],
+   ['F',"Parfait. Vous préférez une place côté hublot ou côté couloir ?"],
+   ['M',"Côté hublot, s'il vous plaît. Est-ce que le vol est à l'heure ?"],
+   ['F',"Non, il a trente minutes de retard. L'embarquement commence à quinze heures, porte douze."],
+   ['M',"Très bien. Où est-ce que je dois aller maintenant ?"],
+   ['F',"Passez d'abord le contrôle de sécurité, tout droit, puis tournez à gauche. Voici votre carte d'embarquement. Bon voyage !"],
+   ['M',"Merci beaucoup. Au revoir !"]],
+  qs:[
+   {q:"Quel est le problème avec la valise ?", en:'What is the problem with the suitcase?', zh:'行李箱有什么问题？',
+    o:["Elle est trop lourde.","Elle est trop grande.","Elle est cassée.","Elle est perdue."], e:"« Ah, elle est trop lourde. Elle pèse vingt-cinq kilos, et le maximum, c'est vingt-trois. »"},
+   {q:"Que fait le voyageur avec ses livres ?", en:'What does the traveller do with his books?', zh:'旅客怎么处理他的书？',
+    o:["Il les met dans son sac à dos.","Il les laisse à l'agente.","Il les met dans sa valise.","Il les donne à un ami."], e:"« Je vais mettre mes livres dans mon sac à dos. »"},
+   {q:"Que dit l'agente sur le vol ?", en:'What does the agent say about the flight?', zh:'关于航班，工作人员说了什么？',
+    o:["Il est en retard.","Il est annulé.","Il est à l'heure.","Il part de la porte deux."], e:"« Non, il a trente minutes de retard. »"} ]},
 /* ───────────── B1 ───────────── */
 { id:'d-b1-01', level:'B1', kind:CO_CONV, title:"La visite de l'appartement", who:{M:'Le visiteur',F:"L'agente immobilière"},
   turns:[
