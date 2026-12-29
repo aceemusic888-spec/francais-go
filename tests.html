@@ -675,7 +675,7 @@ function retryTest() {
 function goHome() {
   // Si on est déjà sur la liste → retour vers le site principal
   var onList = document.getElementById('list-view').style.display !== 'none';
-  if (onList) { window.location.href = 'https://francaisgo.netlify.app'; return; }
+  if (onList) { window.location.href = '/'; return; }
   clearInterval(timerInt);
   document.getElementById('list-view').style.display = 'block';
   document.getElementById('quiz-view').style.display = 'none';
