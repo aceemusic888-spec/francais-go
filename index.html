@@ -22408,7 +22408,7 @@ function _saveWeeklyXP(){
     var user=firebase&&firebase.auth&&firebase.auth().currentUser;
     if(!db||!user) return;
     var xp=getXP();
-    var uname=user.displayName||user.email||'Anonyme';
+    var uname=(user.displayName||'').trim().split(/[\s@]+/)[0]||'Anonyme'; // jamais l'email : visible par les autres
     db.collection('leaderboard').doc(_weekKey())
       .collection('users').doc(user.uid)
       .set({xp:xp,name:uname,ts:Date.now()},{merge:true})
@@ -22447,7 +22447,7 @@ function renderLeaderboard(){
           var isMe=r.id===user.uid;
           return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);'+(isMe?'font-weight:900;':'')+'">'
             +'<span style="font-size:16px;width:24px;text-align:center;">'+(medals[i]||(i+1)+'.')+'</span>'
-            +'<span style="flex:1;font-size:14px;color:'+(isMe?'var(--indigo)':'var(--text)')+';">'+_esc(r.name||'—')+'</span>'
+            +'<span style="flex:1;font-size:14px;color:'+(isMe?'var(--indigo)':'var(--text)')+';">'+_esc(/@/.test(r.name||'')?'Anonyme':(r.name||'—'))+'</span>'
             +'<span style="font-size:14px;font-weight:800;color:var(--indigo);">'+(Number(r.xp)||0)+' XP</span>'
             +'</div>';
         }).join('');
