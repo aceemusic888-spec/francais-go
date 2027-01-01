@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   js/ui-pages.js — Onglets « Formations » et « Mon prof »
+   js/ui-pages.js — Onglets « Formations » et « À propos »
    Pour modifier les programmes ou les avis : changer les listes ci-dessous.
 ═══════════════════════════════════════════════════════════════ */
 
@@ -9,19 +9,71 @@ const CONTACT_EMAIL = 'frenchgo@teachers.org';
 const FORMATIONS = [
   {
     draft: true,
-    title: { fr: "TCF Canada : préparer l'expression orale", en: 'TCF Canada: prepare for the speaking test', zh: 'TCF Canada：口语考试备考' },
-    intro: { fr: "Un petit groupe pour s'entraîner aux trois tâches de l'oral, avec des corrections personnelles.",
-             en: 'A small group to practise the three speaking tasks, with personal feedback.',
-             zh: '小班练习口语考试的三项任务，并获得个人点评。' },
+    title: {
+      fr: "Du A2 au B1 : parler avec des phrases complètes",
+      en: "From A2 to B1: speak in full sentences",
+      zh: "从A2到B1：用完整的句子表达"
+    },
+    intro: {
+      fr: "Pour les élèves qui connaissent les bases, mais qui bloquent quand il faut parler.",
+      en: "For students who know the basics but get stuck when they have to speak.",
+      zh: "适合已掌握基础、但开口时容易卡住的学生。"
+    },
     facts: {
-      fr: [['Niveau', 'B1'], ['Durée', '6 semaines'], ['Groupe', '5 personnes maximum'], ['Prix', 'à définir']],
-      en: [['Level', 'B1'], ['Length', '6 weeks'], ['Group', '5 people maximum'], ['Price', 'to be decided']],
-      zh: [['级别', 'B1'], ['时长', '6周'], ['人数', '最多5人'], ['价格', '待定']]
+      fr: [["Niveau de départ", "A2"], ["Durée", "10 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "à définir"]],
+      en: [["Starting level", "A2"], ["Length", "10 weeks"], ["Group", "5 people maximum"], ["Price", "to be decided"]],
+      zh: [["入学级别", "A2"], ["时长", "10周"], ["人数", "最多5人"], ["价格", "待定"]]
     },
     points: {
-      fr: ['Un cours en groupe chaque semaine', 'Une correction individuelle chaque semaine', "Un examen blanc à la fin"],
-      en: ['One group class every week', 'One individual correction every week', 'A mock exam at the end'],
-      zh: ['每周一次小组课', '每周一次个人批改', '结课时进行模拟考试']
+      fr: ["Raconter au passé, décrire, donner un avis simple", "Un cours en groupe et une correction individuelle chaque semaine", "Un bilan oral au début et à la fin"],
+      en: ["Talk about the past, describe, give a simple opinion", "One group class and one individual correction every week", "A speaking check at the start and at the end"],
+      zh: ["讲述过去、描述事物、表达简单的看法", "每周一次小组课和一次个人批改", "开课和结课时各进行一次口语评估"]
+    }
+  },
+  {
+    draft: true,
+    title: {
+      fr: "Du B1 au B2 : préparer l'oral du TCF Canada",
+      en: "From B1 to B2: prepare for the TCF Canada speaking test",
+      zh: "从B1到B2：备考 TCF Canada 口语"
+    },
+    intro: {
+      fr: "Pour les élèves qui se débrouillent à l'oral et qui visent le niveau B2 à l'examen.",
+      en: "For students who can hold a conversation and are aiming for B2 in the exam.",
+      zh: "适合能够进行日常交流、并以考试B2为目标的学生。"
+    },
+    facts: {
+      fr: [["Niveau de départ", "B1"], ["Durée", "8 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "à définir"]],
+      en: [["Starting level", "B1"], ["Length", "8 weeks"], ["Group", "5 people maximum"], ["Price", "to be decided"]],
+      zh: [["入学级别", "B1"], ["时长", "8周"], ["人数", "最多5人"], ["价格", "待定"]]
+    },
+    points: {
+      fr: ["Les trois tâches de l'oral, avec une méthode pour chacune", "Un cours en groupe et une correction individuelle chaque semaine", "Un examen blanc à la fin"],
+      en: ["The three speaking tasks, with a method for each one", "One group class and one individual correction every week", "A mock exam at the end"],
+      zh: ["口语考试的三项任务，每项都有对应的方法", "每周一次小组课和一次个人批改", "结课时进行模拟考试"]
+    }
+  },
+  {
+    draft: true,
+    title: {
+      fr: "B2 et plus : gagner en précision pour l'examen",
+      en: "B2 and above: get more precise for the exam",
+      zh: "B2及以上：为考试提升表达的准确性"
+    },
+    intro: {
+      fr: "Pour les élèves déjà à l'aise, qui veulent des réponses mieux construites à l'oral et à l'écrit.",
+      en: "For students who are already comfortable and want better structured answers in speaking and writing.",
+      zh: "适合已能自如表达、希望口语和写作更有条理的学生。"
+    },
+    facts: {
+      fr: [["Niveau de départ", "B2"], ["Durée", "6 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "à définir"]],
+      en: [["Starting level", "B2"], ["Length", "6 weeks"], ["Group", "5 people maximum"], ["Price", "to be decided"]],
+      zh: [["入学级别", "B2"], ["时长", "6周"], ["人数", "最多5人"], ["价格", "待定"]]
+    },
+    points: {
+      fr: ["Argumenter, nuancer, utiliser un registre formel", "Un cours en groupe et une correction individuelle chaque semaine", "Deux examens blancs"],
+      en: ["Build an argument, add nuance, use formal French", "One group class and one individual correction every week", "Two mock exams"],
+      zh: ["论证观点、表达细微差别、使用正式语体", "每周一次小组课和一次个人批改", "两次模拟考试"]
     }
   }
 ];
@@ -31,35 +83,35 @@ const AVIS = [];
 
 const PAGES_TXT = {
   fr: {
-    navF: 'Formations', navA: 'Mon prof',
+    navF: 'Formations', navA: 'À propos',
     fTitle: 'Programmes de formation', fSub: 'Des programmes en direct avec moi, pour avancer vers un objectif précis.',
     ask: 'Demander des informations', mail: 'Écris-moi à', subject: 'Formation : ',
     soon: 'Les prochains programmes sont en préparation.', draft: 'Brouillon, visible seulement sur la version d’essai',
-    aTitle: 'Bonjour, moi c’est Leo', aSub: 'Professeur de français, à Paris',
+    aTitle: 'Bonjour, moi c’est Hicham', aSub: 'Entrepreneur spécialisé dans les langues, entre Paris et Genève',
     bio: ['J’ai commencé en présentiel, en France, en enseignant le français à des personnes immigrées dans un programme de la ville.',
-          'Je travaille aujourd’hui à mon compte, surtout en ligne. J’ai accompagné plus de 250 élèves, du grand débutant au niveau C1.',
+          'Je suis aujourd’hui entrepreneur, spécialisé dans les langues. J’ai accompagné plus de 250 élèves, surtout en ligne, du grand débutant au niveau C2.',
           'Je crée moi-même mes supports de cours. FrenchGo vient de là : des leçons et des exercices pour continuer à pratiquer entre deux cours, et préparer le TCF ou le TEF.'],
     write: 'M’écrire', rTitle: 'Ce que disent mes élèves', rEmpty: 'Les avis s’afficheront ici. Ce cadre est visible seulement sur la version d’essai.'
   },
   en: {
-    navF: 'Courses', navA: 'Your teacher',
+    navF: 'Courses', navA: 'About',
     fTitle: 'Training programmes', fSub: 'Live programmes with me, to work towards a specific goal.',
     ask: 'Ask for information', mail: 'Write to me at', subject: 'Course: ',
     soon: 'The next programmes are being prepared.', draft: 'Draft, only visible on the test version',
-    aTitle: 'Bonjour, I’m Leo', aSub: 'French teacher in Paris',
+    aTitle: 'Bonjour, I’m Hicham', aSub: 'Language entrepreneur, based in Paris and Geneva',
     bio: ['I started out teaching French in person, in France, to immigrants in a city programme.',
-          'I now work for myself, mostly online. I have taught more than 250 students, from complete beginners to C1.',
+          'Today I am an entrepreneur specialising in languages. I have taught more than 250 students, mostly online, from complete beginners to C2.',
           'I create my own teaching materials. That is where FrenchGo comes from: lessons and exercises to keep practising between classes and prepare for the TCF or TEF.'],
     write: 'Write to me', rTitle: 'What my students say', rEmpty: 'Reviews will appear here. This box is only visible on the test version.'
   },
   zh: {
-    navF: '培训课程', navA: '你的老师',
+    navF: '培训课程', navA: '关于我',
     fTitle: '培训课程', fSub: '由我直播授课，帮助你实现明确的目标。',
     ask: '咨询详情', mail: '邮件联系：', subject: 'Formation : ',
     soon: '新课程正在准备中。', draft: '草稿，仅在测试版中显示',
-    aTitle: 'Bonjour，我是 Leo', aSub: '巴黎的法语老师',
+    aTitle: 'Bonjour，我是 Hicham', aSub: '语言领域创业者，常驻巴黎和日内瓦',
     bio: ['我最初在法国线下教学，在一个市政项目中为移民教授法语。',
-          '现在我独立工作，主要在线授课。我教过250多名学生，从零基础到C1。',
+          '如今我是一名专注于语言领域的创业者。我教过250多名学生，主要是在线授课，从零基础到C2。',
           '我自己编写教材。FrenchGo 由此而来：用课程和练习帮助你在课间继续练习，并准备 TCF 或 TEF 考试。'],
     write: '写邮件给我', rTitle: '学生评价', rEmpty: '评价将显示在这里。此框仅在测试版中显示。'
   }
