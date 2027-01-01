@@ -2,10 +2,8 @@
    js/config.js — Configuration, i18n, Thème, Helpers globaux
 ═══════════════════════════════════════════════════════════════ */
 
-const FREE_LESSONS = [75, 76, 77, 78, 79, 80, 0, 1, 2, 3, 4, 5, 6, 11, 12, 35, 65, 68, 81, 85];
-const UNLOCK_CODE_HASH = '9b603d420459bde57879ed37f77899dd9ebfe468709a5153a5558bde5bf3e8cf';
-const GUMROAD_URL = 'https://aceemusic6.gumroad.com/l/klcdld';
-
+/* Leçons du trophée « Maître » (anciennes leçons gratuites ; toutes les leçons sont maintenant gratuites) */
+const ESSENTIAL_LESSONS = [75, 76, 77, 78, 79, 80, 0, 1, 2, 3, 4, 5, 6, 11, 12, 35, 65, 68, 81, 85];
 let lang = localStorage.getItem('ff_lang') || 'fr';
 let darkMode = localStorage.getItem('ff_dark') === '1';
 let currentTab = 'home';
@@ -19,18 +17,6 @@ function isStandaloneApp() {
   var isTWA = document.referrer && document.referrer.includes('android-app://');
   var isFullscreen = window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches;
   return standalone || isTWA || isFullscreen;
-}
-
-function isUnlocked() {
-  return isStandaloneApp() || localStorage.getItem('ff_unlocked') === '1';
-}
-
-function isPremium(id) {
-  return !FREE_LESSONS.includes(id);
-}
-
-function isAccessible(id) {
-  return !isPremium(id) || isUnlocked();
 }
 
 /* ── Helpers texte ──────────────────────────────────────────── */
@@ -77,7 +63,7 @@ const T = {
       ['📖', 'Apprenti', 'Compléter 5 leçons', 'progression'],
       ['📚', 'Studieux', 'Compléter 10 leçons', 'progression'],
       ['🎓', 'Expert', 'Compléter 25 leçons', 'progression'],
-      ['👑', 'Maître', 'Finir les leçons gratuites', 'progression'],
+      ['👑', 'Maître', 'Finir les 20 leçons essentielles', 'progression'],
       ['⭐', 'Première étoile', 'Obtenir 100% dans un quiz', 'performance'],
       ['🌟', 'Perfectionniste', 'Obtenir 100% dans 3 quiz', 'performance'],
       ['💫', 'Sans faute', 'Obtenir 100% dans 5 quiz', 'performance'],
@@ -121,7 +107,7 @@ const T = {
       ['📖', 'Apprentice', 'Complete 5 lessons', 'progression'],
       ['📚', 'Studious', 'Complete 10 lessons', 'progression'],
       ['🎓', 'Expert', 'Complete 25 lessons', 'progression'],
-      ['👑', 'Master', 'Finish all free lessons', 'progression'],
+      ['👑', 'Master', 'Finish the 20 essential lessons', 'progression'],
       ['⭐', 'First Star', 'Get 100% on 1 quiz', 'performance'],
       ['🌟', 'Perfectionist', 'Get 100% on 3 quizzes', 'performance'],
       ['💫', 'Flawless', 'Get 100% on 5 quizzes', 'performance'],
@@ -165,7 +151,7 @@ const T = {
       ['📖', '学徒', '完成5节课', 'progression'],
       ['📚', '勤奋好学', '完成10节课', 'progression'],
       ['🎓', '专家', '完成25节课', 'progression'],
-      ['👑', '大师', '完成全部免费课', 'progression'],
+      ['👑', '大师', '完成20节核心课程', 'progression'],
       ['⭐', '第一颗星', '测验获得100%', 'performance'],
       ['🌟', '完美主义', '3次测验100%', 'performance'],
       ['💫', '无懈可击', '5次测验100%', 'performance'],

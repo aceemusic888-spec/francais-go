@@ -39,7 +39,7 @@ self.addEventListener('notificationclick', function(event) {
 });
 
 // ── Cache strategy ────────────────────────────────────────
-const CACHE_NAME = 'frenchgo-v36';
+const CACHE_NAME = 'frenchgo-v41';
 const TTS_CACHE  = 'frenchgo-tts-v1'; // TTS audio — cache séparé, survit aux mises à jour app
 // La coquille de l'app EN PREMIER : sans elle en cache, un démarrage réseau lent
 // n'a aucun repli et l'app reste bloquée sur le splash.
@@ -48,18 +48,19 @@ const ASSETS = [
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
-  '/styles/frenchgo.css?v=2',
-  '/js/config.js?v=1',
+  '/styles/frenchgo.css?v=5',
+  '/js/config.js?v=2',
   '/js/audio-tts.js?v=2',
-  '/js/storage-firebase.js?v=3',
+  '/js/storage-firebase.js?v=4',
   '/js/data-lessons.js?v=3',
   '/js/data-vocab.js?v=1',
   '/js/data-practice.js?v=1',
-  '/js/ui-home-lessons.js?v=3',
-  '/js/ui-practice.js?v=3',
-  '/js/ui-progress-settings.js?v=4',
+  '/js/ui-home-lessons.js?v=5',
+  '/js/ui-practice.js?v=4',
+  '/js/ui-progress-settings.js?v=5',
   '/comprehension.js?v=3',
-  '/js/boot.js?v=1',
+  '/js/ui-pages.js?v=5',
+  '/js/boot.js?v=3',
   '/art/paris-cafe.webp',
   '/art/atelier.webp',
   '/art/quotidien.webp',
