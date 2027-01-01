@@ -1143,7 +1143,6 @@ body.dark .map-node.completed { background: #1F6E5C; }
 nav button[hidden] { display: none !important; }
 /* Cachés sur téléphone et tablette ; visibles sur ordinateur, même dans une fenêtre étroite */
 @media (max-width: 699px), (max-width: 1023px) and (pointer: coarse) { .nav-wide { display: none !important; } }
-@media (min-width: 1024px) {
 .pg-about { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
 .pg-about .pg-sub { margin: 0; }
 .pg-about .pg-title { font-family: var(--font-serif); font-size: clamp(28px, 4vw, 38px); }

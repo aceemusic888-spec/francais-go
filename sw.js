@@ -39,7 +39,7 @@ self.addEventListener('notificationclick', function(event) {
 });
 
 // ── Cache strategy ────────────────────────────────────────
-const CACHE_NAME = 'frenchgo-v42';
+const CACHE_NAME = 'frenchgo-v42b';
 const TTS_CACHE  = 'frenchgo-tts-v1'; // TTS audio — cache séparé, survit aux mises à jour app
 // La coquille de l'app EN PREMIER : sans elle en cache, un démarrage réseau lent
 // n'a aucun repli et l'app reste bloquée sur le splash.
@@ -48,7 +48,7 @@ const ASSETS = [
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
-  '/styles/frenchgo.css?v=6',
+  '/styles/frenchgo.css?v=6b',
   '/js/config.js?v=2',
   '/js/audio-tts.js?v=2',
   '/js/storage-firebase.js?v=4',
