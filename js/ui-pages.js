@@ -123,7 +123,7 @@ function _isLiveSite() { return /(^|\.)frenchgoprep\.com$|^francaisgo\.netlify\.
 function _formationsVisibles() { return FORMATIONS.filter(f => !f.draft || !_isLiveSite()); }
 
 /* Passer à true pour publier la page « À propos » sur frenchgoprep.com */
-const ABOUT_EN_LIGNE = false;
+const ABOUT_EN_LIGNE = true;
 function _showAbout() { return !isStandaloneApp() && (ABOUT_EN_LIGNE || !_isLiveSite()); }
 
 /* Rien à vendre dans l'application installée (règles du Play Store à vérifier d'abord) */
@@ -160,7 +160,8 @@ function renderAbout() {
   } else if (!_isLiveSite()) {
     avis = '<h2 class="pg-h2">' + x.rTitle + '</h2><p class="pg-draft">' + x.rEmpty + '</p>';
   }
-  box.innerHTML = '<h1 class="pg-title">' + x.aTitle + '</h1><p class="pg-sub">' + x.aSub + '</p>'
+  box.innerHTML = '<div class="pg-about"><img src="/art/hicham.webp" width="400" height="400" alt="Hicham" class="pg-photo">'
+    + '<div><h1 class="pg-title">' + x.aTitle + '</h1><p class="pg-sub">' + x.aSub + '</p></div></div>'
     + '<div class="card pg-bio">' + x.bio.map(p => '<p>' + p + '</p>').join('') + _mailBtn(x.write)
     + '<p class="pg-mail">' + x.mail + ' ' + CONTACT_EMAIL + '</p></div>' + avis;
 }
