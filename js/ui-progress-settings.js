@@ -52,7 +52,7 @@ function showStreakMilestone(n) {
     3:   { fire: '🔥',   msg: lang === 'en' ? '3 days in a row — great start!' : lang === 'zh' ? '连续3天——好的开始！' : '3 jours de suite — beau départ !' },
     7:   { fire: '🔥🔥', msg: lang === 'en' ? 'A full week! You are unstoppable.' : lang === 'zh' ? '整整一周！势不可挡！' : 'Une semaine entière ! Tu es inarrêtable.' },
     14:  { fire: '🔥🔥🔥', msg: lang === 'en' ? '14 days! Your French is on fire.' : lang === 'zh' ? '14天！法语突飞猛进！' : '14 jours ! Ton français brûle !' },
-    30:  { fire: '🏆🔥', msg: lang === 'en' ? '30 days streak! You are a legend.' : lang === 'zh' ? '30天！你是传奇！' : '30 jours de suite ! Tu es une légende.' },
+    30:  { fire: '🏆🔥', msg: lang === 'en' ? '30-day streak! You are a legend.' : lang === 'zh' ? '30天！你是传奇！' : '30 jours de suite ! Tu es une légende.' },
     60:  { fire: '💎🔥', msg: lang === 'en' ? '60 days — truly dedicated!' : lang === 'zh' ? '60天——真的太厉害了！' : '60 jours — une persévérance rare !' },
     100: { fire: '👑🔥', msg: lang === 'en' ? '100 DAYS! Absolute champion!' : lang === 'zh' ? '100天！绝对冠军！' : '100 JOURS ! Champion absolu !' }
   };

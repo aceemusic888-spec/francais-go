@@ -255,7 +255,7 @@ function renderHome() {
       var done = localStorage.getItem('ff_daily_done') === _dailyKey();
       var tagLbl = lang === 'en' ? 'Daily Challenge' : lang === 'zh' ? '每日挑战' : 'Défi du jour';
       var wordLbl = done ? (lang === 'en' ? '✅ Done! Come back tomorrow' : lang === 'zh' ? '✅ 完成！明天再来' : '✅ Complété ! Reviens demain') : word.fr;
-      var subLbl = done ? '' : (lang === 'en' ? 'Tap to test · +20 XP' : lang === 'zh' ? '点击测试 · +20 XP' : 'Tap pour tester · +20 XP');
+      var subLbl = done ? '' : (lang === 'en' ? 'Tap to test · +20 XP' : lang === 'zh' ? '点击测试 · +20 XP' : 'Touche pour tester · +20 XP');
       var streak = parseInt(localStorage.getItem('ff_streak') || '0', 10);
       wrap.innerHTML = '<div onclick="' + (done ? '' : 'startDailyChallenge()') + '" style="cursor:' + (done ? 'default' : 'pointer') + ';display:flex;align-items:center;justify-content:space-between;">'
         + '<div><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;">' + tagLbl + ' · ' + streak + '</div>'

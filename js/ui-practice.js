@@ -511,7 +511,7 @@ function renderDailyChallenge() {
   var set = (id, v) => { var e = document.getElementById(id); if (e) e.textContent = v; };
   set('daily-lbl-tag', lang === 'en' ? 'Daily Challenge' : lang === 'zh' ? '每日挑战' : 'Défi du jour');
   set('daily-lbl-word', done ? (lang === 'en' ? '✅ Challenge completed!' : lang === 'zh' ? '✅ 挑战完成！' : '✅ Défi complété !') : word.fr);
-  set('daily-lbl-sub', done ? (lang === 'en' ? 'Come back tomorrow!' : lang === 'zh' ? '明天再来！' : 'Reviens demain !') : (lang === 'en' ? 'Tap to test — +20 XP' : lang === 'zh' ? '点击测试 · +20 XP' : 'Tap pour tester · +20 XP'));
+  set('daily-lbl-sub', done ? (lang === 'en' ? 'Come back tomorrow!' : lang === 'zh' ? '明天再来！' : 'Reviens demain !') : (lang === 'en' ? 'Tap to test — +20 XP' : lang === 'zh' ? '点击测试 · +20 XP' : 'Touche pour tester · +20 XP'));
   set('daily-badge', localStorage.getItem('ff_streak') || '0');
   if (card) card.onclick = done ? null : startDailyChallenge;
 }

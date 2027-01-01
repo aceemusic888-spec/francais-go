@@ -7840,7 +7840,7 @@ const LESSONS = [
   {
     id:72, level:'advanced',
     title:'La négation avancée',title_en:'Advanced Negation',
-    desc:'Ne…que, ne…aucun, ne…nulle part et bien plus.',desc_en:'Ne…que, ne…aucun, ne…nowhere and more.',
+    desc:'Ne…que, ne…aucun, ne…nulle part et bien plus.',desc_en:'Ne…que, ne…aucun, ne…nulle part and more.',
     content:`<h2>🚫 La négation avancée</h2>
 <p>Au-delà du simple <em>ne…pas</em>, le français possède de nombreuses structures négatives nuancées.</p>
 <h3>Les structures négatives</h3>
