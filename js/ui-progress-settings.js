@@ -732,7 +732,8 @@ function _obRenderQuestion() {
   _obQuizAnswered = false;
   if (progEl) progEl.innerHTML = _OB_QUIZ.map((_, i) => '<div class="ob-quiz-dot' + (i < _obQuizIdx ? ' done' : i === _obQuizIdx ? ' current' : '') + '"></div>').join('');
   qEl.textContent = lang === 'zh' ? q.q_zh : lang === 'en' ? q.q_en : q.q_fr;
-  optsEl.innerHTML = q.opts_fr.map((o, i) => '<button class="ob-quiz-opt" onclick="_obAnswerQ(' + i + ')" id="ob-opt-' + i + '">' + _esc(o) + '</button>').join('');
+  // Ordre mélangé : dans les données, la bonne réponse est toujours la première
+  optsEl.innerHTML = _shuffle(q.opts_fr.map((_, i) => i)).map(i => '<button class="ob-quiz-opt" onclick="_obAnswerQ(' + i + ')" id="ob-opt-' + i + '">' + _esc(q.opts_fr[i]) + '</button>').join('');
 }
 function _obAnswerQ(i) {
   if (_obQuizAnswered) return;

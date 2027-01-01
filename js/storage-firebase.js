@@ -466,6 +466,7 @@ function saveToCloud() {
     state: JSON.parse(localStorage.getItem('ff_state') || '{}'),
     streak: parseInt(localStorage.getItem('ff_streak') || '0', 10),
     streakMax: parseInt(localStorage.getItem('ff_streak_max') || '0', 10),
+    xpBonus: getBonusXP(),
     streakDate: localStorage.getItem('ff_last_active') || '',
     lastActive: Date.now(),
     badges: JSON.parse(localStorage.getItem('ff_badges') || '[]'),
@@ -495,7 +496,7 @@ function _mergeStreak(a, aDate, b, bDate) {
 
 function _resetCloudDoc(uid) {
   return window._fbDb.collection('users').doc(uid).set({
-    state: {}, streak: 0, streakMax: 0, streakDate: '', badges: [],
+    state: {}, xpBonus: 0, streak: 0, streakMax: 0, streakDate: '', badges: [],
     srs: {}, favs: [], dailyGoal: '40', dailyLessonsGoal: '1',
     goal: '', updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }, { merge: true });
@@ -523,6 +524,7 @@ function loadFromCloud(uid) {
     localStorage.setItem('ff_state', JSON.stringify(merged));
     state = merged;
 
+    if ((d.xpBonus || 0) > getBonusXP()) localStorage.setItem('ff_xp_bonus', String(d.xpBonus));
     const ls = parseInt(localStorage.getItem('ff_streak') || '0', 10);
     const lsMax = parseInt(localStorage.getItem('ff_streak_max') || '0', 10);
     var localDate = localStorage.getItem('ff_last_active') || '';

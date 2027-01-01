@@ -13,17 +13,26 @@ function _getVoices(cb) {
   var v = window.speechSynthesis.getVoices();
   if (v.length > 0) { _cachedVoices = v; cb(v); return; }
   if (_cachedVoices.length > 0) { cb(_cachedVoices); return; }
-  window.speechSynthesis.onvoiceschanged = function() {
-    _cachedVoices = window.speechSynthesis.getVoices();
+  var repondu = false;
+  function repondre() {
+    if (repondu) return;
+    repondu = true;
     window.speechSynthesis.onvoiceschanged = null;
+    _cachedVoices = window.speechSynthesis.getVoices();
     cb(_cachedVoices);
-  };
-  setTimeout(function() { cb(window.speechSynthesis.getVoices()); }, 600);
+  }
+  window.speechSynthesis.onvoiceschanged = repondre;
+  setTimeout(repondre, 1500);
 }
+// Les voix se chargent lentement : on les demande dès l'ouverture
+if (window.speechSynthesis) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
 
 function _pickVoice(voices, langCode) {
-  return voices.find(v => v.lang === langCode) ||
-         voices.find(v => v.lang.startsWith(langCode.split('-')[0])) ||
+  // Android écrit « fr_FR », les autres « fr-FR »
+  var code = v => String(v.lang || '').replace('_', '-').toLowerCase();
+  var voulu = langCode.toLowerCase();
+  return voices.find(v => code(v) === voulu) ||
+         voices.find(v => code(v).split('-')[0] === voulu.split('-')[0]) ||
          null;
 }
 
@@ -142,16 +151,19 @@ function speakLocal(text, forceLang, onEnd) {
     var voice = _pickVoice(voices, langCode);
     if (voice) {
       u.voice = voice;
-    } else if (!window._voiceWarnShown && (langCode.startsWith('fr') || langCode.startsWith('zh'))) {
-      window._voiceWarnShown = true;
-      var wl = langCode.startsWith('fr')
-        ? (lang === 'en' ? 'French' : lang === 'zh' ? '法语' : 'française')
-        : (lang === 'en' ? 'Chinese' : lang === 'zh' ? '中文' : 'chinoise');
-      if (typeof showStreakToast === 'function') {
-        showStreakToast(lang === 'en' ? wl + ' voice missing — Android Settings › TTS'
-          : lang === 'zh' ? '未安装' + wl + '语音包 — 设置 › 文字转语音'
-          : 'Voix ' + wl + ' manquante — Paramètres › Synthèse vocale');
+    } else if (voices.length && (langCode.startsWith('fr') || langCode.startsWith('zh'))) {
+      // Aucune voix dans cette langue : mieux vaut se taire que lire avec un accent anglais ou chinois
+      if (!window._voiceWarnAt || Date.now() - window._voiceWarnAt > 8000) {
+        window._voiceWarnAt = Date.now();
+        var fr = langCode.startsWith('fr');
+        if (typeof showStreakToast === 'function') {
+          showStreakToast(lang === 'en' ? (fr ? 'French' : 'Chinese') + ' audio unavailable right now — try again later'
+            : lang === 'zh' ? (fr ? '法语' : '中文') + '语音暂时不可用，请稍后再试'
+            : 'Voix ' + (fr ? 'française' : 'chinoise') + ' indisponible pour le moment — réessaie plus tard');
+        }
       }
+      if (onEnd) onEnd();
+      return;
     }
     if (onEnd) u.onend = onEnd;
     window.speechSynthesis.speak(u);

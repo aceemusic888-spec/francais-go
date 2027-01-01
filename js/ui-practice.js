@@ -749,7 +749,9 @@ function dlgShowTurn() {
 
   var choicesArea = document.getElementById('dlg-choices-area');
   choicesArea.innerHTML = '';
-  turn.choices.forEach((choice, ci) => {
+  // Ordre mélangé : dans les données, la meilleure réponse est toujours la première
+  _shuffle(turn.choices.map((_, i) => i)).forEach(ci => {
+    var choice = turn.choices[ci];
     var btn = document.createElement('button');
     btn.className = 'dlg-choice-btn';
     var chHint = (lang !== 'fr' && choice.text[lang]) ? '<span class="dlg-choice-hint">' + _esc(choice.text[lang]) + '</span>' : '';
