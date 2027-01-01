@@ -45,7 +45,7 @@ const TITLES_ZH = {
   36:{title:'听力理解——备考策略',desc:'听力部分成功的技巧'},
   37:{title:'阅读理解——备考策略',desc:'高效阅读，准确答题'},
   38:{title:'书面表达——写作方法',desc:'信件、观点和评分写作'},
-  39:{title:'口语表达——独白与对话',desc:'流利表达口头部分'},
+  39:{title:'口语表达——三项任务',desc:'流利表达口头部分'},
   40:{title:'加拿大生活——机构与社会',desc:'了解加拿大移民和考试所需知识'},
   41:{title:'TCF主题词汇——社会与环境',desc:'TCF/TEF文本中的常见主题'},
   42:{title:'TCF/TEF进阶语法',desc:'让你脱颖而出的语法结构'},
@@ -1059,7 +1059,7 @@ const CONTENT_ZH = {
 <tr><td>🎧 听力理解（CO）</td><td>听对话并回答选择题</td></tr>
 <tr><td>📖 阅读理解（CE）</td><td>阅读文章并回答选择题</td></tr>
 <tr><td>✍️ 书面表达（EE）</td><td>撰写文章（信件、观点、描述）</td></tr>
-<tr><td>🗣️ 口语表达（EO）</td><td>口头表达（独白+模拟对话）</td></tr>
+<tr><td>🗣️ 口语表达（EO）</td><td>与考官面对面进行口头表达</td></tr>
 </table>
 <h3>CEFR等级与CLB对应</h3>
 <table class="vocab-table">
@@ -1168,13 +1168,13 @@ const CONTENT_ZH = {
 <div class="tip-box"><strong>💡 实用建议：</strong><br>• 严格遵守字数要求<br>• 最后检查性别和数的一致性<br>• 使用多样化词汇，避免重复<br>• 用逻辑连接词组织文章结构</div>
 <div class="example-box">典型题目："您读到一篇文章说电动汽车是交通的未来。请给报纸写一封信表达您的观点。"</div>`,
   39:`<h2>🗣️ 口语表达——通过口试</h2>
-<p>口语由考官评分，包括独白和模拟对话。</p>
+<p>你将与考官一对一进行12分钟的考试，共三项任务，顺序固定。</p>
 <h3>考试形式</h3>
 <table class="vocab-table">
 <tr><td>TCF加拿大口语</td><td>3项任务——约12分钟</td></tr>
-<tr><td>任务1</td><td>独白：描述图片或对话题作出反应</td></tr>
-<tr><td>任务2</td><td>模拟对话：回应模拟对话者</td></tr>
-<tr><td>任务3</td><td>表达观点：就某话题捍卫立场</td></tr>
+<tr><td>任务1（2分钟）</td><td>引导式面谈，无准备时间：介绍自己并回答考官的问题</td></tr>
+<tr><td>任务2（5分30秒，含2分钟准备）</td><td>互动练习：在日常情境中向考官提问，获取信息</td></tr>
+<tr><td>任务3（4分30秒）</td><td>表达观点，无准备时间：回答一个问题并捍卫你的立场</td></tr>
 </table>
 <h3>评分标准</h3>
 <table class="vocab-table">
@@ -1190,11 +1190,12 @@ const CONTENT_ZH = {
 <tr><td>Permettez-moi de réfléchir…</td><td>让我想一想……</td></tr>
 <tr><td>Pour ma part, je pense que…</td><td>就我而言，我认为……</td></tr>
 </table>
-<h3>描述图片的表达</h3>
+<h3>提问的表达（任务2）</h3>
 <table class="vocab-table">
-<tr><td>Sur cette image, on voit…</td><td>在这张图中，我们可以看到……</td></tr>
-<tr><td>Au premier plan / À l'arrière-plan</td><td>在前景/背景中</td></tr>
-<tr><td>Il s'agit probablement de…</td><td>这可能是……</td></tr>
+<tr><td>Bonjour, je vous appelle au sujet de…</td><td>您好，我来电是想咨询……</td></tr>
+<tr><td>Pourriez-vous me dire… ?</td><td>您能告诉我……吗？</td></tr>
+<tr><td>J'aimerais savoir si…</td><td>我想知道是否……</td></tr>
+<tr><td>Et en ce qui concerne le prix ?</td><td>那么价格方面呢？</td></tr>
 </table>
 <div class="tip-box"><strong>💡 关键技巧：</strong>不认识某个词？改述它！考官很欣赏这种能力。例如：如果不知道"bicyclette"，可以说"le véhicule à deux roues"（两轮交通工具）。</div>
 <div class="example-box">表达观点的结构：<br>1. 陈述立场："À mon avis…"<br>2. 给出论点："En effet, …"<br>3. 举例："Par exemple, …"<br>4. 结论："C'est pourquoi je suis convaincu(e) que…"</div>`,
@@ -2277,7 +2278,7 @@ const QUIZ_ZH = {
   36:['TCF加拿大听力理解有多少道题？','听力考试前最佳策略是什么？','"pourtant"和"cependant"等连词表示……','TCF答错是否会扣分？','推荐哪个资源练习听力？'],
   37:['"扫读（scanning）"技巧是指什么？',"'Bien que'表达的是……",'推断题的正确答案……','哪个连词表示结果？','阅读理解中每题大约花多少时间？'],
   38:['TCF加拿大书面表达有几项任务？','正式信件的开头问候语是什么？','"D\'une part… d\'autre part…"用于……','任务2（长篇文章）需要写多少词？','书面表达中哪项标准不被评估？'],
-  39:['TCF加拿大口语表达有几项任务？','口语表达中哪项标准不被评估？','描述图片时哪个表达有用？','不认识某个词时应该怎么办？','口语表达任务3要求……'],
+  39:['TCF加拿大口语表达有几项任务？','口语表达中哪项标准不被评估？','任务2中你需要做什么？','不认识某个词时应该怎么办？','口语表达任务3要求……'],
   40:['加拿大有多少个省？','"CRS"在快速通道中代表什么？','哪项法律保护魁北克的法语？','"Un dépanneur"在魁北克是指……','CSQ是移民哪个省份所需的？'],
   41:['"全球变暖"用法语怎么说？','"Le télétravail"的意思是……','备考TCF/TEF推荐哪个魁北克媒体？','"L\'empreinte carbone"是指……','"Le pouvoir d\'achat"与什么有关？'],
   42:['"Bien qu\'il fasse froid"使用了哪种语气？','哪个句子用条件式过去时表达遗憾？','被动语态如何构成？','哪个关系代词翻译为"of which"或"whose"？','"Il a dit qu\'il viendrait le lendemain."使用了哪种时态？'],
@@ -2450,12 +2451,11 @@ in 60 minutes, about 92 seconds per question. Here you get 30 questions in 45 mi
   36: `<h2>👂 Listening comprehension strategies</h2><p>Key strategies to succeed in the TCF/TEF listening section.</p><h3>Before listening</h3><table class="vocab-table"><tr><td>Read the questions first</td><td>Know what information to listen for</td></tr><tr><td>Identify key words</td><td>Names, numbers, places</td></tr></table><h3>While listening</h3><table class="vocab-table"><tr><td>Focus on the first sentence</td><td>It usually states the topic</td></tr><tr><td>Don't panic at unknown words</td><td>Use context to guess meaning</td></tr></table><h3>Connectors to listen for</h3><table class="vocab-table"><tr><td>mais</td><td>but</td></tr><tr><td>donc / alors</td><td>so / therefore</td></tr><tr><td>parce que / car</td><td>because</td></tr><tr><td>cependant / pourtant</td><td>however / yet</td></tr></table>`,
   37: `<h2>📖 Reading comprehension strategies</h2><p>How to read efficiently and answer accurately in TCF/TEF.</p><h3>Reading approach</h3><table class="vocab-table"><tr><td>Skim first</td><td>Read title, subtitles, first sentences</td></tr><tr><td>Read questions before the text</td><td>Helps you locate answers faster</td></tr><tr><td>Scan for keywords</td><td>Numbers, proper nouns, capitalised words</td></tr></table><h3>Inferring meaning</h3><table class="vocab-table"><tr><td>Use word families</td><td>gouverner → gouvernement → gouvernemental</td></tr><tr><td>Use cognates</td><td>French/English similar words: possible, important…</td></tr><tr><td>Use context</td><td>Surrounding sentences reveal meaning</td></tr></table>`,
   38: `<h2>✍️ Written expression</h2><p>Structure your writing clearly to score well in TCF/TEF.</p><h3>Task types</h3><table class="vocab-table"><tr><td>Letter / email</td><td>Formal or informal depending on context</td></tr><tr><td>Opinion article</td><td>State a position and defend it with arguments</td></tr><tr><td>Summary</td><td>Condense information from a source text</td></tr></table><h3>Useful connectors</h3><table class="vocab-table"><tr><td>Tout d'abord / Premièrement</td><td>First of all / Firstly</td></tr><tr><td>De plus / En outre</td><td>Furthermore / Moreover</td></tr><tr><td>En revanche / Cependant</td><td>On the other hand / However</td></tr><tr><td>En conclusion / Pour conclure</td><td>In conclusion / To conclude</td></tr></table>`,
-  39: `<h2>🎤 Oral expression</h2><p>How to excel in the TCF/TEF speaking section.</p><h3>Types of tasks</h3><table class="vocab-table"><tr><td>Monologue</td><td>Describe a picture or give your opinion on a topic</td></tr><tr><td>Interaction</td><td>Role-play a situation with the examiner</td></tr></table><h3>Useful phrases</h3><table class="vocab-table"><tr><td>À mon avis…</td><td>In my opinion…</td></tr><tr><td>Je pense que… / Je crois que…</td><td>I think that…</td></tr><tr><td>D'un côté… de l'autre côté…</td><td>On one hand… on the other hand…</td></tr><tr><td>Pour résumer…</td><td>To summarise…</td></tr></table>`,
   40: `<h2>🍁 Life in Canada</h2><p>Key vocabulary about Canadian institutions for immigration and TCF/TEF preparation.</p><h3>Key institutions</h3><table class="vocab-table"><tr><td>Immigration, Réfugiés et Citoyenneté Canada (IRCC)</td><td>Federal immigration authority</td></tr><tr><td>Express Entry</td><td>Points-based immigration system</td></tr><tr><td>Résidence permanente</td><td>Permanent residence</td></tr><tr><td>La citoyenneté</td><td>Citizenship</td></tr></table><h3>Social vocabulary</h3><table class="vocab-table"><tr><td>le REER</td><td>RRSP (retirement savings plan)</td></tr><tr><td>le CLSC</td><td>Community health centre (Québec)</td></tr><tr><td>les impôts</td><td>taxes</td></tr></table>`,
   41: `<h2>📚 TCF vocabulary: society and environment</h2><p>Common themes found in TCF/TEF texts.</p><h3>Society</h3><table class="vocab-table"><tr><td>l'égalité / la diversité</td><td>equality / diversity</td></tr><tr><td>l'immigration / l'intégration</td><td>immigration / integration</td></tr><tr><td>le chômage / l'emploi</td><td>unemployment / employment</td></tr><tr><td>les droits / les devoirs</td><td>rights / duties</td></tr></table><h3>Environment</h3><table class="vocab-table"><tr><td>le réchauffement climatique</td><td>global warming</td></tr><tr><td>les énergies renouvelables</td><td>renewable energies</td></tr><tr><td>la pollution / les déchets</td><td>pollution / waste</td></tr><tr><td>le développement durable</td><td>sustainable development</td></tr></table>`,
   42: `<h2>🎓 Advanced TCF/TEF grammar</h2><p>Grammar structures that will help you stand out in TCF/TEF.</p><h3>Expressing cause and consequence</h3><table class="vocab-table"><tr><td>puisque / étant donné que</td><td>since / given that</td></tr><tr><td>par conséquent / c'est pourquoi</td><td>consequently / that's why</td></tr><tr><td>grâce à / à cause de</td><td>thanks to / because of</td></tr></table><h3>Expressing concession</h3><table class="vocab-table"><tr><td>bien que + subjonctif</td><td>although</td></tr><tr><td>même si + indicatif</td><td>even if</td></tr><tr><td>malgré + nom</td><td>despite + noun</td></tr></table>`,
   43: `<h2>🗣️ Register: formal vs informal</h2><p>French varies significantly between spoken/informal and written/formal registers.</p><h3>Key differences</h3><table class="vocab-table"><tr><th>Informal (spoken)</th><th>Formal (written)</th></tr><tr><td>T'as vu ?</td><td>As-tu vu ? / Avez-vous vu ?</td></tr><tr><td>J'sais pas.</td><td>Je ne sais pas.</td></tr><tr><td>C'est pas vrai !</td><td>Ce n'est pas vrai !</td></tr><tr><td>Y'a un problème.</td><td>Il y a un problème.</td></tr></table><h3>Formal vocabulary</h3><table class="vocab-table"><tr><td>obtenir (instead of avoir)</td><td>to obtain / get</td></tr><tr><td>nécessiter (instead of avoir besoin de)</td><td>to require</td></tr><tr><td>afin de (instead of pour)</td><td>in order to</td></tr></table>`,
-  44: `<h2>📝 TCF/TEF practice tips</h2><p>Test yourself with TCF/TEF-style questions across all skills.</p><h3>Test format reminders</h3><table class="vocab-table"><tr><td>Listening</td><td>Multiple choice, true/false, matching</td></tr><tr><td>Reading</td><td>Multiple choice, gap-fill, text analysis</td></tr><tr><td>Writing</td><td>Two tasks: message + opinion text</td></tr><tr><td>Speaking</td><td>Monologue + interaction with examiner</td></tr></table><h3>Exam tips</h3><table class="vocab-table"><tr><td>Manage your time</td><td>Don't spend too long on one question</td></tr><tr><td>Answer all questions</td><td>No penalty for wrong answers</td></tr><tr><td>Check your writing</td><td>Spelling, accents, agreement — 5 min at the end</td></tr></table>`,
+  44: `<h2>📝 TCF/TEF practice tips</h2><p>Test yourself with TCF/TEF-style questions across all skills.</p><h3>Test format reminders</h3><table class="vocab-table"><tr><td>Listening</td><td>Multiple choice, true/false, matching</td></tr><tr><td>Reading</td><td>Multiple choice, gap-fill, text analysis</td></tr><tr><td>Writing</td><td>TCF Canada: three tasks. TEF Canada: two tasks</td></tr><tr><td>Speaking</td><td>TCF Canada: three tasks with an examiner. TEF Canada: two role plays</td></tr></table><h3>Exam tips</h3><table class="vocab-table"><tr><td>Manage your time</td><td>Don't spend too long on one question</td></tr><tr><td>Answer all questions</td><td>No penalty for wrong answers</td></tr><tr><td>Check your writing</td><td>Spelling, accents, agreement — 5 min at the end</td></tr></table>`,
   55: `<h2>🍁 Immigration vocabulary — Express Entry</h2><p>Key French vocabulary for Canadian federal immigration applications.</p><h3>Express Entry system</h3><table class="vocab-table"><tr><td>Entrée express</td><td>Express Entry (points-based immigration)</td></tr><tr><td>le score CRS</td><td>Comprehensive Ranking System score</td></tr><tr><td>l'invitation à présenter une demande</td><td>Invitation to Apply (ITA)</td></tr><tr><td>la résidence permanente</td><td>Permanent Residence (PR)</td></tr></table><h3>Document vocabulary</h3><table class="vocab-table"><tr><td>le passeport / le visa</td><td>passport / visa</td></tr><tr><td>le casier judiciaire</td><td>criminal record check</td></tr><tr><td>la preuve de fonds</td><td>proof of funds</td></tr><tr><td>l'évaluation des diplômes</td><td>educational credential assessment (ECA)</td></tr></table>`,
   56: `<h2>🗣️ Phonetics and pronunciation</h2><p>Master French pronunciation rules to sound more natural.</p><h3>Liaison</h3><p>When a word ending in a normally silent consonant is followed by a vowel, the consonant is pronounced:</p><table class="vocab-table"><tr><td>les_enfants → [ley-zon-fon]</td><td>the children</td></tr><tr><td>vous_avez → [voo-za-vay]</td><td>you have</td></tr></table><h3>Elision</h3><table class="vocab-table"><tr><td>le + ami → l'ami</td><td>the friend</td></tr><tr><td>je + ai → j'ai</td><td>I have</td></tr></table><h3>Key pronunciation tips</h3><table class="vocab-table"><tr><td>Final consonants are usually silent</td><td>chat [sha], grand [gron]</td></tr><tr><td>The letter H is always silent</td><td>hôtel [oh-tel]</td></tr><tr><td>U ≠ OU</td><td>tu [tü] vs tout [too]</td></tr></table>`,
   57: `<h2>📋 Formal letters</h2><p>How to write official French correspondence.</p><h3>Structure</h3><table class="vocab-table"><tr><td>Your name and address (top left)</td><td>Nom, Prénom + adresse</td></tr><tr><td>Recipient (top right)</td><td>Nom + adresse du destinataire</td></tr><tr><td>Place and date</td><td>Paris, le 9 juin 2026</td></tr><tr><td>Subject line</td><td>Objet : demande de …</td></tr></table><h3>Opening and closing formulas</h3><table class="vocab-table"><tr><td>Madame, Monsieur,</td><td>Dear Sir/Madam,</td></tr><tr><td>Je me permets de vous contacter…</td><td>I am writing to contact you…</td></tr><tr><td>Dans l'attente de votre réponse,</td><td>Awaiting your reply,</td></tr><tr><td>Veuillez agréer…mes salutations distinguées.</td><td>Yours faithfully,</td></tr></table>`,
@@ -4425,7 +4425,7 @@ const LESSONS = [
 <tr><td>🎧 Compréhension orale (CO)</td><td>Écouter des dialogues et répondre à des QCM</td></tr>
 <tr><td>📖 Compréhension écrite (CE)</td><td>Lire des textes et répondre à des QCM</td></tr>
 <tr><td>✍️ Expression écrite (EE)</td><td>Rédiger un texte (lettre, opinion, description)</td></tr>
-<tr><td>🗣️ Expression orale (EO)</td><td>S'exprimer à l'oral (monologue + dialogue simulé)</td></tr>
+<tr><td>🗣️ Expression orale (EO)</td><td>S'exprimer à l'oral face à un examinateur</td></tr>
 </table>
 <h3>Les niveaux CECRL</h3>
 <table class="vocab-table">
@@ -4460,7 +4460,7 @@ const LESSONS = [
 <tr><td>🎧 Listening (CO)</td><td>Listen to dialogues and answer multiple choice questions</td></tr>
 <tr><td>📖 Reading (CE)</td><td>Read texts and answer multiple choice questions</td></tr>
 <tr><td>✍️ Writing (EE)</td><td>Write a text (letter, opinion, description)</td></tr>
-<tr><td>🗣️ Speaking (EO)</td><td>Speak (monologue + simulated dialogue)</td></tr>
+<tr><td>🗣️ Speaking (EO)</td><td>Speak with an examiner</td></tr>
 </table>
 <h3>CEFR levels</h3>
 <table class="vocab-table">
@@ -4740,16 +4740,16 @@ const LESSONS = [
   /* ─── 39 ─── */
   {
     id:39, level:'tcf',
-    title:'Expression orale — Monologue et dialogue', title_en:'Speaking — Monologue and Dialogue',
+    title:'Expression orale — Les trois tâches', title_en:'Speaking — The Three Tasks',
     desc:'S\'exprimer avec aisance à l\'oral', desc_en:'Speaking fluently in the oral section',
     content:`<h2>🗣️ Expression orale — Réussir l'épreuve</h2>
-<p>L'expression orale est notée par un examinateur. Elle comprend un monologue et un dialogue simulé.</p>
+<p>Vous êtes seul face à un examinateur pendant 12 minutes. L'épreuve comprend trois tâches, toujours dans le même ordre.</p>
 <h3>Format de l'épreuve</h3>
 <table class="vocab-table">
 <tr><td>TCF Canada EO</td><td>3 tâches — environ 12 minutes</td></tr>
-<tr><td>Tâche 1</td><td>Monologue : décrire une image ou réagir à un sujet</td></tr>
-<tr><td>Tâche 2</td><td>Dialogue simulé : répondre à un interlocuteur simulé</td></tr>
-<tr><td>Tâche 3</td><td>Point de vue : défendre une position sur un sujet</td></tr>
+<tr><td>Tâche 1 (2 min)</td><td>Entretien dirigé, sans préparation : vous parlez de vous et répondez aux questions de l'examinateur</td></tr>
+<tr><td>Tâche 2 (5 min 30, dont 2 min de préparation)</td><td>Exercice en interaction : vous posez des questions à l'examinateur pour obtenir des informations dans une situation du quotidien</td></tr>
+<tr><td>Tâche 3 (4 min 30)</td><td>Point de vue, sans préparation : vous répondez à une question et défendez votre position</td></tr>
 </table>
 <h3>Critères de notation</h3>
 <table class="vocab-table">
@@ -4767,23 +4767,23 @@ const LESSONS = [
 <tr><td>Pour ma part, je pense que…</td><td>For my part, I think that…</td></tr>
 <tr><td>Si je comprends bien la question…</td><td>If I understand the question correctly…</td></tr>
 </table>
-<h3>Pour décrire une image</h3>
+<h3>Pour poser des questions (tâche 2)</h3>
 <table class="vocab-table">
-<tr><td>Sur cette image / photo, on voit…</td><td>In this image/photo, we can see…</td></tr>
-<tr><td>Au premier plan / À l'arrière-plan</td><td>In the foreground / In the background</td></tr>
-<tr><td>Il s'agit probablement de…</td><td>This is probably…</td></tr>
-<tr><td>On peut supposer que…</td><td>We can assume that…</td></tr>
+<tr><td>Bonjour, je vous appelle au sujet de…</td><td>Hello, I'm calling about…</td></tr>
+<tr><td>Pourriez-vous me dire… ?</td><td>Could you tell me…?</td></tr>
+<tr><td>J'aimerais savoir si…</td><td>I would like to know if…</td></tr>
+<tr><td>Et en ce qui concerne le prix ?</td><td>And what about the price?</td></tr>
 </table>
 <div class="tip-box"><strong>💡 Conseil clé :</strong> Si vous ne connaissez pas un mot, reformulez ! C'est une compétence que les examinateurs apprécient. Ex : "Le véhicule à deux roues" si vous ne savez pas dire "bicyclette".</div>
 <div class="example-box">Structure pour défendre un point de vue :<br>1. Présenter votre position : "À mon avis…"<br>2. Donner un argument : "En effet, …"<br>3. Donner un exemple : "Par exemple, …"<br>4. Conclure : "C'est pourquoi je suis convaincu(e) que…"</div>`,
     content_en:`<h2>🗣️ Speaking — Passing the oral section</h2>
-<p>Speaking is marked by an examiner. It includes a monologue and a simulated dialogue.</p>
+<p>You are alone with an examiner for 12 minutes. The test has three tasks, always in the same order.</p>
 <h3>Test format</h3>
 <table class="vocab-table">
 <tr><td>TCF Canada Speaking</td><td>3 tasks — approximately 12 minutes</td></tr>
-<tr><td>Task 1</td><td>Monologue: describe a picture or react to a topic</td></tr>
-<tr><td>Task 2</td><td>Simulated dialogue: respond to a simulated interlocutor</td></tr>
-<tr><td>Task 3</td><td>Point of view: defend a position on a topic</td></tr>
+<tr><td>Task 1 (2 min)</td><td>Guided interview, no preparation: you talk about yourself and answer the examiner's questions</td></tr>
+<tr><td>Task 2 (5 min 30, including 2 min of preparation)</td><td>Interaction: you ask the examiner questions to get information in an everyday situation</td></tr>
+<tr><td>Task 3 (4 min 30)</td><td>Point of view, no preparation: you answer a question and defend your position</td></tr>
 </table>
 <h3>Marking criteria</h3>
 <table class="vocab-table">
@@ -4800,18 +4800,19 @@ const LESSONS = [
 <tr><td>En d'autres termes…</td><td>In other words…</td></tr>
 <tr><td>Pour ma part, je pense que…</td><td>For my part, I think that…</td></tr>
 </table>
-<h3>Describing a picture</h3>
+<h3>Asking questions (task 2)</h3>
 <table class="vocab-table">
-<tr><td>Sur cette image, on voit…</td><td>In this image, we can see…</td></tr>
-<tr><td>Au premier plan / À l'arrière-plan</td><td>In the foreground / In the background</td></tr>
-<tr><td>Il s'agit probablement de…</td><td>This is probably…</td></tr>
+<tr><td>Bonjour, je vous appelle au sujet de…</td><td>Hello, I'm calling about…</td></tr>
+<tr><td>Pourriez-vous me dire… ?</td><td>Could you tell me…?</td></tr>
+<tr><td>J'aimerais savoir si…</td><td>I would like to know if…</td></tr>
+<tr><td>Et en ce qui concerne le prix ?</td><td>And what about the price?</td></tr>
 </table>
 <div class="tip-box"><strong>💡 Key tip:</strong> If you don't know a word, paraphrase! Examiners appreciate this skill. E.g. "Le véhicule à deux roues" if you don't know "bicyclette".</div>
 <div class="example-box">Structure for defending a point of view:<br>1. State your position: "À mon avis…"<br>2. Give an argument: "En effet, …"<br>3. Give an example: "Par exemple, …"<br>4. Conclude: "C'est pourquoi je suis convaincu(e) que…"</div>`,
     quiz:[
       {q:'Combien de tâches y a-t-il à l\'expression orale du TCF Canada ?', q_en:'How many tasks are in the TCF Canada speaking section?', opts:['1','2','3','4'], ans:2, exp:'Trois tâches en 12 minutes : l\'entretien dirigé (2 min), l\'exercice en interaction (5 min 30, avec 2 minutes de préparation) et l\'expression d\'un point de vue (4 min 30).', exp_en:'Three tasks in 12 minutes: the guided interview (2 min), the interactive exercise (5 min 30, with 2 minutes of preparation) and expressing a point of view (4 min 30).', exp_zh:'12分钟内三项任务：引导式面谈（2分钟）、互动练习（5分30秒，含2分钟准备）、表达观点（4分30秒）。'},
       {q:'Quel critère N\'est PAS évalué à l\'expression orale ?', q_en:'Which criterion is NOT assessed in speaking?', opts:['Fluidité','Vocabulaire','Vitesse de frappe','Grammaire'], ans:2, exp:'La vitesse de frappe ne concerne aucune épreuve du TCF. À l\'oral, on évalue la fluidité, le vocabulaire, la grammaire et la prononciation.', exp_en:'Typing speed is not assessed anywhere in the TCF. In speaking you are assessed on fluency, vocabulary, grammar and pronunciation.', exp_zh:'打字速度不属于TCF任何一项考查内容。口语评估的是流利度、词汇、语法和发音。'},
-      {q:'Pour décrire une image, quelle phrase est utile ?', q_en:'Which phrase is useful for describing a picture?', opts:['"C\'est une bonne question"','"Sur cette image, on voit…"','"En d\'autres termes…"','"Si je comprends bien…"'], ans:1, exp:'« Sur cette image, on voit… » vous fait démarrer immédiatement. Enchaînez avec « au premier plan… », « à l\'arrière-plan… », « cette scène me fait penser à… ».', exp_en:'« Sur cette image, on voit… » gets you started immediately. Follow with « au premier plan… », « à l\'arrière-plan… », « cette scène me fait penser à… ».', exp_zh:'« Sur cette image, on voit… » 能让你立刻开口。接着用 « au premier plan… »、« à l\'arrière-plan… »、« cette scène me fait penser à… »。'},
+      {q:'Que faites-vous pendant la tâche 2 ?', q_en:'What do you do in task 2?', opts:['Décrire une image','Poser des questions pour obtenir des informations','Lire un texte à voix haute','Écrire un message'], ans:1, exp:'À la tâche 2, c\'est vous qui posez les questions : prix, horaires, conditions… Vous avez 2 minutes pour les préparer. Commencez par « J\'aimerais savoir si… » ou « Pourriez-vous me dire… ? ».', exp_en:'In task 2, you are the one asking the questions: price, times, conditions… You have 2 minutes to prepare them. Start with « J\'aimerais savoir si… » or « Pourriez-vous me dire… ? ».', exp_zh:'在任务2中，由你来提问：价格、时间、条件等。你有2分钟准备时间。可以用 « J\'aimerais savoir si… » 或 « Pourriez-vous me dire… ? » 开头。'},
       {q:'Si vous ne connaissez pas un mot, vous devriez…', q_en:'If you don\'t know a word, you should…', opts:['Rester silencieux','Parler en anglais','Reformuler avec d\'autres mots','Inventer un mot'], ans:2, exp:'Reformuler est une compétence évaluée, pas un aveu de faiblesse : « je ne trouve pas le mot exact, mais c\'est l\'endroit où l\'on va pour… ». Le silence, lui, est toujours pénalisant.', exp_en:'Rephrasing is an assessed skill, not an admission of weakness: « je ne trouve pas le mot exact, mais c\'est l\'endroit où l\'on va pour… ». Silence, by contrast, always costs you.', exp_zh:'换一种说法是考查项，而不是示弱：« je ne trouve pas le mot exact, mais c\'est l\'endroit où l\'on va pour… »。沉默才总是失分。'},
       {q:'La tâche 3 de l\'expression orale consiste à…', q_en:'Task 3 of the speaking section consists of…', opts:['Décrire une image','Répondre à un dialogue','Défendre un point de vue','Lire un texte à voix haute'], ans:2, exp:'La tâche 3 dure 4 min 30 sans préparation. Le plan ne change jamais : reformuler le sujet, annoncer sa position, deux arguments avec exemples, une concession, une conclusion.', exp_en:'Task 3 lasts 4 min 30 with no preparation. The plan never changes: reframe the topic, state your position, two arguments with examples, one concession, a conclusion.', exp_zh:'任务三时长4分30秒，无准备时间。结构永远相同：复述题目、表明立场、两个论据配例子、一个让步、一个结论。'},
     ]
