@@ -39,8 +39,7 @@ const PAGES_TXT = {
     bio: ['J’ai commencé en présentiel, en France, en enseignant le français à des personnes immigrées dans un programme de la ville.',
           'Je travaille aujourd’hui à mon compte, surtout en ligne. J’ai accompagné plus de 250 élèves, du grand débutant au niveau C1.',
           'Je crée moi-même mes supports de cours. FrenchGo vient de là : des leçons et des exercices pour continuer à pratiquer entre deux cours, et préparer le TCF ou le TEF.'],
-    write: 'M’écrire', rTitle: 'Ce que disent mes élèves', rEmpty: 'Les avis s’afficheront ici. Ce cadre est visible seulement sur la version d’essai.',
-    cardF: 'Programmes de formation', cardFs: 'Progresser avec un professeur', cardA: 'Qui est ton prof ?', cardAs: 'Mon parcours'
+    write: 'M’écrire', rTitle: 'Ce que disent mes élèves', rEmpty: 'Les avis s’afficheront ici. Ce cadre est visible seulement sur la version d’essai.'
   },
   en: {
     navF: 'Courses', navA: 'Your teacher',
@@ -51,8 +50,7 @@ const PAGES_TXT = {
     bio: ['I started out teaching French in person, in France, to immigrants in a city programme.',
           'I now work for myself, mostly online. I have taught more than 250 students, from complete beginners to C1.',
           'I create my own teaching materials. That is where FrenchGo comes from: lessons and exercises to keep practising between classes and prepare for the TCF or TEF.'],
-    write: 'Write to me', rTitle: 'What my students say', rEmpty: 'Reviews will appear here. This box is only visible on the test version.',
-    cardF: 'Training programmes', cardFs: 'Make progress with a teacher', cardA: 'Who is your teacher?', cardAs: 'My background'
+    write: 'Write to me', rTitle: 'What my students say', rEmpty: 'Reviews will appear here. This box is only visible on the test version.'
   },
   zh: {
     navF: '培训课程', navA: '你的老师',
@@ -63,8 +61,7 @@ const PAGES_TXT = {
     bio: ['我最初在法国线下教学，在一个市政项目中为移民教授法语。',
           '现在我独立工作，主要在线授课。我教过250多名学生，从零基础到C1。',
           '我自己编写教材。FrenchGo 由此而来：用课程和练习帮助你在课间继续练习，并准备 TCF 或 TEF 考试。'],
-    write: '写邮件给我', rTitle: '学生评价', rEmpty: '评价将显示在这里。此框仅在测试版中显示。',
-    cardF: '培训课程', cardFs: '跟老师一起进步', cardA: '你的老师是谁？', cardAs: '我的经历'
+    write: '写邮件给我', rTitle: '学生评价', rEmpty: '评价将显示在这里。此框仅在测试版中显示。'
   }
 };
 
@@ -112,16 +109,13 @@ function renderAbout() {
     + '<p class="pg-mail">' + x.mail + ' ' + CONTACT_EMAIL + '</p></div>' + avis;
 }
 
-/* Libellés du menu + cartes de l'accueil (téléphone) */
+/* Libellés du menu (ordinateur seulement : rien sur téléphone ni dans l'application) */
 function updatePagesNav() {
   const x = _ptx(), show = _showFormations();
   const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
   set('nav-lbl-formations', x.navF); set('nav-lbl-about', x.navA);
   const nf = document.getElementById('nav-formations');
   if (nf) nf.hidden = !show;
-  const links = document.getElementById('home-pages');
-  if (links) {
-    const c = (tab, a, b) => '<button type="button" class="card pg-link" onclick="showTab(\'' + tab + '\')"><strong>' + a + '</strong><span>' + b + '</span></button>';
-    links.innerHTML = (show ? c('formations', x.cardF, x.cardFs) : '') + c('about', x.cardA, x.cardAs);
-  }
+  const na = document.getElementById('nav-about');
+  if (na) na.hidden = isStandaloneApp();
 }
