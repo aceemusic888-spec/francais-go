@@ -30,10 +30,9 @@ function runGlobalSearch(q) {
     totalCount += lessonHits.length;
     htmlOut += '<div class="search-cat-title">📚 ' + (lang === 'en' ? 'Lessons' : lang === 'zh' ? '课程' : 'Leçons') + ' (' + lessonHits.length + ')</div>';
     lessonHits.slice(0, 6).forEach(function(l) {
-      var lbl = FREE_LESSONS.includes(l.id) || isUnlocked() ? '' : ' 🔒';
       var tMain = lang === 'en' ? (l.title_en || l.title) : (lang === 'zh' && TITLES_ZH[l.id] ? TITLES_ZH[l.id].title : l.title);
       htmlOut += '<div class="search-result-item" onclick="openLesson(' + l.id + ')">'
-        + '<div class="search-result-title">' + _esc(tMain) + lbl + '</div>'
+        + '<div class="search-result-title">' + _esc(tMain) + '</div>'
         + (l.title_en && lang !== 'en' ? '<div class="search-result-sub">' + _esc(l.title_en) + '</div>' : '')
         + '</div>';
     });

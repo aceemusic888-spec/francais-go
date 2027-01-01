@@ -17,14 +17,14 @@ function showTab(tab) {
       if (el) el.classList.remove('active');
     });
 
-    ['home', 'lessons', 'progress', 'flashcards', 'settings', 'vocab', 'dialogues', 'conjugaison', 'ecoute', 'comprehension', 'pratique'].forEach(function(id) {
+    ['home', 'lessons', 'progress', 'flashcards', 'settings', 'vocab', 'dialogues', 'conjugaison', 'ecoute', 'comprehension', 'pratique', 'formations', 'about'].forEach(function(id) {
       var sec = document.getElementById('tab-' + id);
       if (sec) sec.classList.toggle('active', id === tab);
     });
 
     var PRATIQUE_SUBS = ['flashcards', 'vocab', 'dialogues', 'conjugaison', 'ecoute', 'comprehension'];
     var navActive = PRATIQUE_SUBS.includes(tab) ? 'pratique' : tab;
-    ['home', 'lessons', 'pratique', 'progress', 'settings'].forEach(function(id) {
+    ['home', 'lessons', 'pratique', 'progress', 'settings', 'formations', 'about'].forEach(function(id) {
       var btn = document.getElementById('nav-' + id);
       if (btn) {
         btn.classList.toggle('active', id === navActive);
@@ -33,6 +33,8 @@ function showTab(tab) {
       }
     });
 
+    if (tab === 'formations')    renderFormations();
+    if (tab === 'about')         renderAbout();
     if (tab === 'home')          renderHome();
     if (tab === 'lessons')       renderLessonsList();
     if (tab === 'progress')      renderProgress();
@@ -53,6 +55,7 @@ function updateNav() {
     const el = document.getElementById('nav-lbl-' + id);
     if (el && navLabels[i]) el.textContent = navLabels[i].replace(/^\S+\s/, '');
   });
+  updatePagesNav();
   var set = (id, v) => { var e = document.getElementById(id); if (e) e.textContent = v; };
   set('nav-lbl-settings', lang === 'en' ? 'Settings' : lang === 'zh' ? '设置' : 'Réglages');
   set('nav-lbl-pratique', lang === 'en' ? 'Practice' : lang === 'zh' ? '练习' : 'Pratiquer');
@@ -226,7 +229,7 @@ function renderFrenchGoOverview() {
   }[lang] || {};
   var dxp = Math.max(0, getDailyXP() || 0), goal = Math.max(1, getDailyGoal() || 40);
   var progress = Math.min(100, Math.round(dxp / goal * 100));
-  var available = LESSONS.filter(l => !isPremium(l.id) || isUnlocked());
+  var available = LESSONS;
   var target = available.find(l => state[l.id] && state[l.id].score > 0 && !state[l.id].completed)
             || available.find(l => !(state[l.id] && state[l.id].completed));
   var action = target ? 'openLesson(' + target.id + ')' : "showTab('lessons')";
@@ -270,23 +273,6 @@ function renderHome() {
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
     set('home-continue-title', t('continueTitle'));
     set('home-start-title', t('startHere'));
-
-    const unlockedEl = document.getElementById('home-unlocked');
-    if (unlockedEl) {
-      if (isUnlocked()) {
-        unlockedEl.innerHTML = '<div class="card" style="background:var(--green);color:white;font-weight:700;text-align:center;padding:14px;margin-bottom:12px;">'
-          + (lang === 'en' ? ('All ' + LESSONS.length + ' lessons unlocked') : lang === 'zh' ? ('已解锁全部 ' + LESSONS.length + ' 节课程') : ('Les ' + LESSONS.length + ' leçons sont débloquées')) + '</div>';
-      } else {
-        const promoTitle = lang === 'en' ? 'Unlock 63 premium lessons' : lang === 'zh' ? '解锁63节高级课程' : 'Débloquer les 63 leçons premium';
-        const promoSub = lang === 'en' ? 'Grammar · Vocabulary · TCF/TEF · Advanced' : lang === 'zh' ? '语法 · 词汇 · TCF/TEF · 高级' : 'Grammaire · Vocabulaire · TCF/TEF · Avancé';
-        const isApp = isStandaloneApp();
-        const promoCta = isApp
-          ? (lang === 'en' ? 'Discover all content on our website →' : lang === 'zh' ? '访问网站了解更多 →' : 'Découvrir tout le contenu sur notre site →')
-          : (lang === 'en' ? 'Get full access — €9.99 (lifetime) →' : lang === 'zh' ? '立即解锁 — €9.99（终身）→' : 'Accès complet — 9,99 € à vie →');
-        var promoLink = isApp ? 'https://frenchgoprep.com' : GUMROAD_URL;
-        unlockedEl.innerHTML = `<div onclick="window.open('${promoLink}','_blank')" style="cursor:pointer;border-radius:16px;padding:16px 18px;margin-bottom:14px;"><div style="font-weight:800;font-size:15px;margin-bottom:4px;">${promoTitle}</div><div style="font-size:12px;opacity:0.85;margin-bottom:12px;">${promoSub}</div><div style="border-radius:10px;padding:9px 0;text-align:center;">${promoCta}</div></div>`;
-      }
-    }
 
     var goalEl = document.getElementById('home-goal-tip');
     if (goalEl) {
@@ -420,7 +406,6 @@ function fgArtFor(title, level, fallback) {
 
 function lessonCardHTML(l, pct) {
   const s = state[l.id] || {};
-  const isPrem = isPremium(l.id) && !isUnlocked();
   const cefrMap = { beginner: 'A1', intermediate: 'A2', advanced: 'B1', tcf: 'B2+' };
   const cefr = cefrMap[l.level] || '';
   let titleText = l.title, descText = l.desc;
@@ -432,13 +417,12 @@ function lessonCardHTML(l, pct) {
   const SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
   let statut;
   if (done) statut = '<span class="lc-check">' + SVG + '<path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>';
-  else if (isPrem) statut = '<span class="lc-lock">' + SVG + '<rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"></path></svg></span>';
   else if (enCours) statut = '<span class="lc-pct">' + pct + ' %</span>';
   else statut = '<span class="lc-chev">' + SVG + '<path d="M9 5l7 7-7 7"></path></svg></span>';
 
   const sousTitre = (cefr ? '<span class="lc-cefr">' + cefr + '</span> · ' : '') + _esc(descText);
   const barre = enCours ? '<span class="lc-bar"><span class="lc-bar-fill" style="width:' + pct + '%"></span></span>' : '';
-  return '<div class="card lesson-card lv-' + l.level + (done ? ' is-done' : '') + (isPrem ? ' locked' : '') + '" onclick="openLesson(' + l.id + ')">'
+  return '<div class="card lesson-card lv-' + l.level + (done ? ' is-done' : '') + '" onclick="openLesson(' + l.id + ')">'
        + '<div class="lc-row"><span class="lc-icon fg-art ' + fgArtFor(l.title, l.level) + '" aria-hidden="true"></span>'
        + '<span class="lc-main"><span class="lc-title">' + _esc(titleText) + '</span><span class="lc-desc">' + sousTitre + '</span>' + barre + '</span>'
        + '<span class="lc-status">' + statut + '</span></div></div>';
@@ -502,7 +486,6 @@ function scrollToCurrentNode() {
 
 function getNodeState(lesson) {
   if (state[lesson.id] && state[lesson.id].completed) return 'completed';
-  if (!FREE_LESSONS.includes(lesson.id) && !isUnlocked()) return 'locked';
   return 'available';
 }
 
@@ -642,7 +625,6 @@ function clearLessonSearch() {
 /* ── Détail Leçon ───────────────────────────────────────────── */
 function openLesson(id) {
   try {
-    if (isPremium(id) && !isUnlocked()) { openPaywall(); return; }
     currentLesson = LESSONS.find(l => l.id === id);
     if (!currentLesson) return;
     const rawContent = (lang === 'zh' && CONTENT_ZH[id]) ? CONTENT_ZH[id] :
@@ -1124,7 +1106,7 @@ function showResult() {
   if (nextLessonBtn && currentLesson) {
     var curIdx = LESSONS.findIndex(l => l.id === currentLesson.id);
     var nextL = LESSONS[curIdx + 1];
-    var canNext = nextL && (FREE_LESSONS.includes(nextL.id) || isUnlocked());
+    var canNext = !!nextL;
     if (canNext) {
       nextLessonBtn.style.display = 'block';
       nextLessonBtn.textContent = (lang === 'en' ? 'Next lesson: ' : lang === 'zh' ? '下一课：' : 'Leçon suivante : ') + nextL.title;

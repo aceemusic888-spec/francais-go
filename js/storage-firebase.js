@@ -368,7 +368,7 @@ function getBadgeConditions() {
     const l = typeof LESSONS !== 'undefined' && LESSONS.find(x => x.id === parseInt(id, 10));
     return l && s.score === l.quiz.length;
   }).length;
-  const freeDone = FREE_LESSONS.every(id => state[id] && state[id].completed);
+  const freeDone = ESSENTIAL_LESSONS.every(id => state[id] && state[id].completed);
   const tcfDone = typeof LESSONS !== 'undefined' && LESSONS.filter(l => l.level === 'tcf').some(l => state[l.id] && state[l.id].completed);
   const langChanged = !!localStorage.getItem('ff_lang_changed');
   return [

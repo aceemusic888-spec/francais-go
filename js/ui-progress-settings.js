@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    js/ui-progress-settings.js — Progrès, Graphiques, Classement,
    Trophées, Certificats, PDF, Notifications (FR/EN/ZH), Réglages,
-   Paywall & Onboarding
+   Onboarding
 ═══════════════════════════════════════════════════════════════ */
 
 /* ── File d'attente des surcouches ──────────────────────────── */
@@ -588,131 +588,6 @@ function showAppConfirm(msg, onConfirm) {
   document.body.appendChild(ov);
   document.getElementById('app-confirm-cancel').onclick = () => ov.remove();
   document.getElementById('app-confirm-ok').onclick = () => { ov.remove(); onConfirm(); };
-}
-
-/* ── Paywall (masquage strict Gumroad dans l'app installée) ──── */
-(function _guardStandalonePaywallUI() {
-  if (!isStandaloneApp()) return;
-  document.addEventListener('DOMContentLoaded', function() {
-    ['btn-gumroad', 'btn-website', 'modal-code-btn', 'code-area'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) el.style.display = 'none';
-    });
-    document.querySelectorAll('.btn-gumroad').forEach(el => { el.style.display = 'none'; });
-  });
-})();
-
-function openPaywall() {
-  if (isStandaloneApp()) return;
-  const modal = document.getElementById('paywall-modal');
-  if (!modal) return;
-  modal.classList.add('show');
-  const mm = document.getElementById('modal-mascot');
-  if (mm) mm.innerHTML = getMascotSVG('happy', 72);
-  const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-  const setH = (id, v) => { const e = document.getElementById(id); if (e) e.innerHTML = v; };
-
-  if (lang === 'en') {
-    set('modal-title', '🔓 Unlock Premium');
-    set('modal-sub', 'One-time payment — lifetime access. No subscription.');
-    set('mf1', '63 premium lessons (grammar, vocabulary, TCF/TEF 🍁, Advanced)');
-    set('mf2', '400+ interactive quiz exercises');
-    set('mf3', 'Free lifetime updates');
-    set('mf4', 'Trilingual interface FR / EN / 中文');
-    setH('btn-website', '🛒 Get full access — <strong>€9.99</strong>');
-    set('modal-validate-btn', '✓ Validate');
-    set('modal-close-btn', 'Later');
-    set('modal-code-btn', '🔑 I already have an access code');
-  } else if (lang === 'zh') {
-    set('modal-title', '🔓 解锁高级内容');
-    set('modal-sub', '一次性付款，终身使用。无需订阅。');
-    set('mf1', '63节高级课程（语法、词汇、TCF/TEF 🍁、高级）');
-    set('mf2', '400+互动测验');
-    set('mf3', '终身免费更新');
-    set('mf4', '三语界面 FR / EN / 中文');
-    setH('btn-website', '🛒 立即解锁 — <strong>€9.99</strong>');
-    set('modal-validate-btn', '✓ 验证');
-    set('modal-close-btn', '稍后');
-    set('modal-code-btn', '🔑 我已有访问码');
-  } else {
-    set('modal-title', '🔓 Accès Premium');
-    set('modal-sub', 'Paiement unique — accès à vie. Aucun abonnement.');
-    set('mf1', '63 leçons premium (grammaire, vocabulaire, TCF/TEF 🍁, Avancé)');
-    set('mf2', '400+ exercices de quiz interactifs');
-    set('mf3', 'Mises à jour gratuites à vie');
-    set('mf4', 'Interface trilingue FR / EN / 中文');
-    setH('btn-website', "🛒 Obtenir l'accès complet — <strong>9,99 €</strong>");
-    set('modal-validate-btn', '✓ Valider');
-    set('modal-close-btn', 'Plus tard');
-    set('modal-code-btn', "🔑 J'ai déjà un code d'accès");
-  }
-  const btn = document.getElementById('btn-website');
-  if (btn) btn.onclick = () => window.open(GUMROAD_URL, '_blank');
-  const ca = document.getElementById('code-area'), ce = document.getElementById('code-error');
-  if (ca) ca.style.display = 'none';
-  if (ce) ce.style.display = 'none';
-}
-
-function closePaywall() {
-  const modal = document.getElementById('paywall-modal');
-  if (modal) modal.classList.remove('show');
-  if (document.getElementById('code-input')) document.getElementById('code-input').value = '';
-  if (document.getElementById('code-area')) document.getElementById('code-area').style.display = 'none';
-}
-function closePaywallOnBg(e) { if (e.target.id === 'paywall-modal') closePaywall(); }
-function toggleCodeInput() {
-  const ca = document.getElementById('code-area');
-  if (ca) ca.style.display = ca.style.display === 'block' ? 'none' : 'block';
-}
-
-async function validateCode() {
-  const input = document.getElementById('code-input'), errEl = document.getElementById('code-error'), btn = document.getElementById('modal-validate-btn');
-  if (!input) return;
-  const code = input.value.trim().toUpperCase();
-  if (!code) return;
-  if (btn) { btn.textContent = '⏳'; btn.disabled = true; }
-  if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
-  input.style.borderColor = '';
-
-  let uid = '';
-  try {
-    if (window._fbAuth) {
-      if (!window._fbAuth.currentUser) await window._fbAuth.signInAnonymously();
-      if (window._fbAuth.currentUser) uid = window._fbAuth.currentUser.uid;
-    }
-  } catch (e) {}
-
-  try {
-    const res = await fetch('/api/verify-license', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ license_key: code, uid: uid || ('anon_' + Date.now()) })
-    });
-    const data = await res.json();
-    if (data.valid) {
-      localStorage.setItem('ff_unlocked', '1');
-      if (window._fbAuth && window._fbAuth.currentUser) saveToCloud();
-      closePaywall(); renderCurrentView();
-      showStreakToast('🔓 ' + (lang === 'en' ? 'Premium unlocked!' : lang === 'zh' ? '高级已解锁！' : 'Premium débloqué !'));
-    } else {
-      const ERRS = {
-        invalid_key: { fr: "Clé invalide. Vérifiez votre email d'achat.", en: 'Invalid key. Check your purchase email.', zh: '密钥无效，请检查购买邮件。' },
-        already_used: { fr: 'Cette clé est déjà liée à un autre compte.', en: 'This key is already linked to another account.', zh: '此密钥已绑定其他账号。' },
-        gumroad_unreachable: { fr: 'Vérification impossible. Réessayez dans quelques instants.', en: 'Verification failed. Please try again.', zh: '验证失败，请稍后重试。' }
-      };
-      const m = ERRS[data.error] || { fr: 'Erreur de validation. Réessayez.', en: 'Validation error. Try again.', zh: '验证错误，请重试。' };
-      if (errEl) { errEl.textContent = m[lang] || m.fr; errEl.style.display = 'block'; }
-      input.style.borderColor = 'var(--red)';
-    }
-  } catch (e) {
-    if (errEl) {
-      errEl.textContent = lang === 'en' ? 'Network error. Check your connection.'
-        : lang === 'zh' ? '网络错误，请检查连接。'
-        : 'Erreur réseau. Vérifiez votre connexion.';
-      errEl.style.display = 'block';
-    }
-  } finally {
-    if (btn) { btn.textContent = lang === 'en' ? '✓ Validate' : lang === 'zh' ? '✓ 验证' : '✓ Valider'; btn.disabled = false; }
-  }
 }
 
 /* ── Onboarding (FR / EN / ZH complets) & Confetti ──────────── */

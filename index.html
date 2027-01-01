@@ -57,7 +57,7 @@
   <link rel="stylesheet" media="print" onload="this.media='all';this.onload=null"
         href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/styles/frenchgo.css?v=2" />
+  <link rel="stylesheet" href="/styles/frenchgo.css?v=3" />
   <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -217,6 +217,8 @@ window._splashFailsafe = setTimeout(function() {
   <button id="nav-pratique" onclick="showTab('pratique')"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2"></circle></svg></span><span class="nav-label" id="nav-lbl-pratique">Pratiquer</span></button>
   <button id="nav-progress" onclick="showTab('progress')" aria-label="Progrès"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"></path><path d="M7 20.5v-5.5"></path><path d="M12 20.5V7.5"></path><path d="M17 20.5v-9"></path></svg></span><span class="nav-label" id="nav-lbl-progress">Progrès</span></button>
   <button id="nav-settings" onclick="showTab('settings')"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h8"></path><path d="M17.5 7.5H20"></path><path d="M4 16.5h3.5"></path><path d="M13 16.5h7"></path><circle cx="14.8" cy="7.5" r="2.4"></circle><circle cx="10.2" cy="16.5" r="2.4"></circle></svg></span><span class="nav-label" id="nav-lbl-settings">Réglages</span></button>
+  <button id="nav-formations" class="nav-wide" onclick="showTab('formations')"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5z"></path><path d="M7 11.7V16c0 1.3 2.4 2.5 5 2.5s5-1.2 5-2.5v-4.3"></path></svg></span><span class="nav-label" id="nav-lbl-formations">Formations</span></button>
+  <button id="nav-about" class="nav-wide" onclick="showTab('about')"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20.5a7 7 0 0 1 14 0"></path></svg></span><span class="nav-label" id="nav-lbl-about">Mon prof</span></button>
 </nav>
 
 <main>
@@ -255,7 +257,7 @@ window._splashFailsafe = setTimeout(function() {
       <div class="progress-bar"><div class="progress-fill" id="fill-home-0" style="width:0%"></div></div>
       <div class="progress-label" id="label-home-0"></div>
     </div>
-        <div id="home-unlocked"></div>
+        <div id="home-pages" class="pg-links"></div>
       </div>
       <div class="fg-home-secondary">
         <div class="goal-card" id="goal-card"></div>
@@ -265,6 +267,10 @@ window._splashFailsafe = setTimeout(function() {
       </div>
     </div>
   </div>
+
+  <!-- FORMATIONS / MON PROF (js/ui-pages.js) -->
+  <div id="tab-formations" class="section"><div id="formations-body" class="pg"></div></div>
+  <div id="tab-about" class="section"><div id="about-body" class="pg"></div></div>
 
   <!-- LESSONS -->
   <div id="tab-lessons" class="section">
@@ -1030,29 +1036,6 @@ window._splashFailsafe = setTimeout(function() {
   </div>
 </div>
 
-<!-- PAYWALL MODAL -->
-<div class="modal-overlay" id="paywall-modal" onclick="closePaywallOnBg(event)">
-  <div class="modal-box">
-    <div class="modal-handle"></div>
-    <div class="modal-mascot" id="modal-mascot"></div>
-    <div class="modal-title" id="modal-title">Contenu Premium 🔒</div>
-    <div class="modal-sub" id="modal-sub">Ce contenu est disponible sur notre site web. Créez un compte sur frenchgoprep.com pour accéder à toutes les leçons.</div>
-    <div class="modal-features">
-      <div class="modal-feature"><span class="modal-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6S10 4.6 4 4.6v13c6 0 8 2 8 2s2-2 8-2v-13c-6 0-8 2-8 2z"></path><path d="M12 6.6v15"></path></svg></span><span id="mf1">63 leçons premium (grammaire, vocabulaire, TCF/TEF 🍁, Avancé)</span></div>
-      <div class="modal-feature"><span class="modal-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="3.2"></circle></svg></span><span id="mf2">400+ exercices de quiz interactifs</span></div>
-      <div class="modal-feature"><span class="modal-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5"></path><path d="M4 4.5v4h4"></path><path d="M4 12.5A8 8 0 0 0 17.7 17.7L20 15.5"></path><path d="M20 19.5v-4h-4"></path></svg></span><span id="mf3">Mises à jour gratuites à vie</span></div>
-      <div class="modal-feature"><span class="modal-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z"></path></svg></span><span id="mf4">Interface trilingue FR / EN / 中文</span></div>
-    </div>
-    <button class="btn-gumroad" id="btn-website" onclick="window.open('https://frenchgoprep.com','_blank')">🌐 Visiter notre site web</button>
-    <button class="btn-unlock-code" onclick="toggleCodeInput()" id="modal-code-btn">🔑 J'ai déjà un code d'accès</button>
-    <div class="code-input-area" id="code-area">
-      <input class="code-input" id="code-input" type="text" placeholder="XXXXXXXXX" maxlength="20" oninput="this.value=this.value.toUpperCase()" />
-      <div class="code-error" id="code-error"></div>
-      <button class="btn-validate" onclick="validateCode()" id="modal-validate-btn">✓ Valider</button>
-    </div>
-    <button class="btn-close-modal" onclick="closePaywall()" id="modal-close-btn">Plus tard</button>
-  </div>
-</div>
 </main>
 
 <!-- AUTH MODAL -->
@@ -1114,16 +1097,17 @@ window._splashFailsafe = setTimeout(function() {
 
 <!-- ══ BANNIÈRE DE CONSENTEMENT ANALYTICS (RGPD) ══ -->
 <!-- Ordre de chargement important : config en premier, boot en dernier -->
-<script src="/js/config.js?v=1"></script>
+<script src="/js/config.js?v=2"></script>
 <script src="/js/audio-tts.js?v=2"></script>
-<script src="/js/storage-firebase.js?v=3"></script>
+<script src="/js/storage-firebase.js?v=4"></script>
 <script src="/js/data-lessons.js?v=3"></script>
 <script src="/js/data-vocab.js?v=1"></script>
 <script src="/js/data-practice.js?v=1"></script>
-<script src="/js/ui-home-lessons.js?v=3"></script>
-<script src="/js/ui-practice.js?v=3"></script>
-<script src="/js/ui-progress-settings.js?v=4"></script>
+<script src="/js/ui-home-lessons.js?v=4"></script>
+<script src="/js/ui-practice.js?v=4"></script>
+<script src="/js/ui-progress-settings.js?v=5"></script>
 <script src="/comprehension.js?v=3"></script>
+<script src="/js/ui-pages.js?v=1"></script>
 <script src="/js/boot.js?v=1"></script>
 </body>
 </html>
