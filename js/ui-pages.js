@@ -90,7 +90,7 @@ const PAGES_TXT = {
     aTitle: 'Bonjour, moi c’est Hicham', aSub: 'Entrepreneur spécialisé dans les langues, entre Paris et Genève',
     bio: ['J’ai commencé en présentiel, en France, en enseignant le français à des personnes immigrées dans un programme de la ville.',
           'Je suis aujourd’hui entrepreneur, spécialisé dans les langues. J’ai accompagné plus de 250 élèves, surtout en ligne, du grand débutant au niveau C2.',
-          'Je crée moi-même mes supports de cours. FrenchGo vient de là : des leçons et des exercices pour continuer à pratiquer entre deux cours, et préparer le TCF ou le TEF.'],
+          'Je crée moi-même mes supports de cours. FrenchGo vient de là : des leçons et des exercices pour continuer à pratiquer entre deux cours, et préparer le TCF, le TEF ou le DELF.'],
     write: 'M’écrire', rTitle: 'Ce que disent mes élèves', rEmpty: 'Les avis s’afficheront ici. Ce cadre est visible seulement sur la version d’essai.'
   },
   en: {
@@ -101,7 +101,7 @@ const PAGES_TXT = {
     aTitle: 'Bonjour, I’m Hicham', aSub: 'Language entrepreneur, based in Paris and Geneva',
     bio: ['I started out teaching French in person, in France, to immigrants in a city programme.',
           'Today I am an entrepreneur specialising in languages. I have taught more than 250 students, mostly online, from complete beginners to C2.',
-          'I create my own teaching materials. That is where FrenchGo comes from: lessons and exercises to keep practising between classes and prepare for the TCF or TEF.'],
+          'I create my own teaching materials. That is where FrenchGo comes from: lessons and exercises to keep practising between classes and prepare for the TCF, TEF or DELF.'],
     write: 'Write to me', rTitle: 'What my students say', rEmpty: 'Reviews will appear here. This box is only visible on the test version.'
   },
   zh: {
@@ -112,7 +112,7 @@ const PAGES_TXT = {
     aTitle: 'Bonjour，我是 Hicham', aSub: '语言领域创业者，常驻巴黎和日内瓦',
     bio: ['我最初在法国线下教学，在一个市政项目中为移民教授法语。',
           '如今我是一名专注于语言领域的创业者。我教过250多名学生，主要是在线授课，从零基础到C2。',
-          '我自己编写教材。FrenchGo 由此而来：用课程和练习帮助你在课间继续练习，并准备 TCF 或 TEF 考试。'],
+          '我自己编写教材。FrenchGo 由此而来：用课程和练习帮助你在课间继续练习，并准备 TCF、TEF 或 DELF 考试。'],
     write: '写邮件给我', rTitle: '学生评价', rEmpty: '评价将显示在这里。此框仅在测试版中显示。'
   }
 };

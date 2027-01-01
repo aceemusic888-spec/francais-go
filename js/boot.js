@@ -157,7 +157,12 @@ document.addEventListener('click', function(e) {
 
   try { initApp(); } catch (err) { console.warn('[FG] initApp error:', err); }
 
-  if (!localStorage.getItem('ff_onboarded')) {
+  // Lien direct : /?page=a-propos ou /?page=formations (sans passer par l'écran de bienvenue)
+  var page = { 'a-propos': 'about', about: 'about', formations: 'formations' }[new URLSearchParams(location.search).get('page')];
+  if (page === 'formations' && !_showFormations()) page = '';
+  if (page) showTab(page);
+
+  if (!page && !localStorage.getItem('ff_onboarded')) {
     const ob = document.getElementById('onboarding');
     if (ob) ob.classList.remove('hidden');
     if (typeof obUpdateLang === 'function') try { obUpdateLang(lang); } catch (e) {}

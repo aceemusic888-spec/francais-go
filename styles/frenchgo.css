@@ -1141,5 +1141,6 @@ body.dark .map-node.completed { background: #1F6E5C; }
 .pg-avis blockquote { margin: 0 0 10px; color: var(--text); line-height: 1.6; }
 .pg-avis figcaption { color: var(--muted); font-size: 13px; }
 nav button[hidden] { display: none !important; }
-@media (max-width: 1023px) { .nav-wide { display: none !important; } }
+/* Cachés sur téléphone et tablette ; visibles sur ordinateur, même dans une fenêtre étroite */
+@media (max-width: 699px), (max-width: 1023px) and (pointer: coarse) { .nav-wide { display: none !important; } }
 @media (min-width: 1024px) { 

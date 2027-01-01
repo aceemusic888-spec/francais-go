@@ -106,6 +106,8 @@ function renderCurrentView() {
   var ds = document.getElementById('delf-home-sub');
   if (ds) ds.textContent = lang === 'en' ? 'Tests · Strategies · Speaking · Writing →' : lang === 'zh' ? '模拟测试 · 应试策略 · 口语 · 写作 →' : 'Tests · Stratégies · Oral · Écrit →';
 
+  if (currentTab === 'formations')  renderFormations();
+  if (currentTab === 'about')       renderAbout();
   if (currentTab === 'home')        renderHome();
   if (currentTab === 'lessons')     renderLessonsList();
   if (currentTab === 'progress')    renderProgress();
