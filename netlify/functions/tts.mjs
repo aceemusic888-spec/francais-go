@@ -23,11 +23,14 @@ const ALLOWED_ORIGINS = [
   'https://www.frenchgo.app',
 ];
 
+// Adresses de test Netlify de ce site uniquement (deploy-preview-12--francaisgo.netlify.app)
+const PREVIEW_ORIGIN = /^https:\/\/deploy-preview-\d+--francaisgo\.netlify\.app(\/|$)/;
+
 // ── Helpers ─────────────────────────────────────────────────────────
 function isOriginAllowed(origin, referer) {
   if (!origin && !referer) return true; // TWA / direct — no Origin header
   const src = origin || referer || '';
-  return ALLOWED_ORIGINS.some(o => src.startsWith(o));
+  return PREVIEW_ORIGIN.test(src) || ALLOWED_ORIGINS.some(o => src.startsWith(o));
 }
 
 function jsonResponse(body, status, extra = {}) {
