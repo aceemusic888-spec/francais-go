@@ -5,7 +5,7 @@
 
 const FORMATIONS = [
   {
-    id: 'a2', draft: true, weeks: 10, price: 449,
+    id: 'a2', draft: false, weeks: 10, price: 449,
     from: 'A2', to: 'B1',
     choice: { fr: 'Je comprends, mais je bloque quand je dois parler', en: 'I understand, but I freeze when I have to speak', zh: '我听得懂，但一开口就卡住' },
     title: { fr: 'Ose parler', en: 'Find your voice', zh: '敢于开口' },
@@ -47,7 +47,7 @@ const FORMATIONS = [
     }
   },
   {
-    id: 'b2', draft: true, weeks: 6, price: 399,
+    id: 'b2', draft: false, weeks: 6, price: 399,
     from: 'B2', to: 'C1',
     choice: { fr: 'Je parle bien, mais je veux un meilleur score', en: 'I speak well, but I want a higher score', zh: '我说得不错，但想要更高的分数' },
     title: { fr: 'Gagne en précision', en: 'Sharpen your French', zh: '精准表达' },
