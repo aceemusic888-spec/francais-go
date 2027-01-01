@@ -1,82 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
    js/ui-pages.js — Onglets « Formations » et « À propos »
-   Pour modifier les programmes ou les avis : changer les listes ci-dessous.
+   Les offres sont dans js/formations.js ; les avis, dans la liste ci-dessous.
 ═══════════════════════════════════════════════════════════════ */
 
 const CONTACT_EMAIL = 'frenchgo@teachers.org';
-
-/* draft: true = visible seulement sur les versions d'essai, jamais sur frenchgoprep.com */
-const FORMATIONS = [
-  {
-    draft: true,
-    title: {
-      fr: "Du A2 au B1 : parler avec des phrases complètes",
-      en: "From A2 to B1: speak in full sentences",
-      zh: "从A2到B1：用完整的句子表达"
-    },
-    intro: {
-      fr: "Pour les élèves qui connaissent les bases, mais qui bloquent quand il faut parler.",
-      en: "For students who know the basics but get stuck when they have to speak.",
-      zh: "适合已掌握基础、但开口时容易卡住的学生。"
-    },
-    facts: {
-      fr: [["Niveau de départ", "A2"], ["Durée", "10 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "à définir"]],
-      en: [["Starting level", "A2"], ["Length", "10 weeks"], ["Group", "5 people maximum"], ["Price", "to be decided"]],
-      zh: [["入学级别", "A2"], ["时长", "10周"], ["人数", "最多5人"], ["价格", "待定"]]
-    },
-    points: {
-      fr: ["Raconter au passé, décrire, donner un avis simple", "Un cours en groupe et une correction individuelle chaque semaine", "Un bilan oral au début et à la fin"],
-      en: ["Talk about the past, describe, give a simple opinion", "One group class and one individual correction every week", "A speaking check at the start and at the end"],
-      zh: ["讲述过去、描述事物、表达简单的看法", "每周一次小组课和一次个人批改", "开课和结课时各进行一次口语评估"]
-    }
-  },
-  {
-    draft: false,
-    title: {
-      fr: "Du B1 au B2 : préparer l'oral du TCF Canada",
-      en: "From B1 to B2: prepare for the TCF Canada speaking test",
-      zh: "从B1到B2：备考 TCF Canada 口语"
-    },
-    intro: {
-      fr: "Pour les élèves qui se débrouillent à l'oral et qui visent le niveau B2 à l'examen.",
-      en: "For students who can hold a conversation and are aiming for B2 in the exam.",
-      zh: "适合能够进行日常交流、并以考试B2为目标的学生。"
-    },
-    facts: {
-      fr: [["Niveau de départ", "B1"], ["Durée", "8 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "399 $ CA"]],
-      en: [["Starting level", "B1"], ["Length", "8 weeks"], ["Group", "5 people maximum"], ["Price", "CA$399"]],
-      zh: [["入学级别", "B1"], ["时长", "8周"], ["人数", "最多5人"], ["价格", "399加元"]]
-    },
-    points: {
-      fr: ["Les trois tâches de l'oral, avec une méthode pour chacune", "Un cours en groupe et une correction individuelle chaque semaine", "Un examen blanc à la fin"],
-      en: ["The three speaking tasks, with a method for each one", "One group class and one individual correction every week", "A mock exam at the end"],
-      zh: ["口语考试的三项任务，每项都有对应的方法", "每周一次小组课和一次个人批改", "结课时进行模拟考试"]
-    }
-  },
-  {
-    draft: true,
-    title: {
-      fr: "B2 et plus : gagner en précision pour l'examen",
-      en: "B2 and above: get more precise for the exam",
-      zh: "B2及以上：为考试提升表达的准确性"
-    },
-    intro: {
-      fr: "Pour les élèves déjà à l'aise, qui veulent des réponses mieux construites à l'oral et à l'écrit.",
-      en: "For students who are already comfortable and want better structured answers in speaking and writing.",
-      zh: "适合已能自如表达、希望口语和写作更有条理的学生。"
-    },
-    facts: {
-      fr: [["Niveau de départ", "B2"], ["Durée", "6 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "à définir"]],
-      en: [["Starting level", "B2"], ["Length", "6 weeks"], ["Group", "5 people maximum"], ["Price", "to be decided"]],
-      zh: [["入学级别", "B2"], ["时长", "6周"], ["人数", "最多5人"], ["价格", "待定"]]
-    },
-    points: {
-      fr: ["Argumenter, nuancer, utiliser un registre formel", "Un cours en groupe et une correction individuelle chaque semaine", "Deux examens blancs"],
-      en: ["Build an argument, add nuance, use formal French", "One group class and one individual correction every week", "Two mock exams"],
-      zh: ["论证观点、表达细微差别、使用正式语体", "每周一次小组课和一次个人批改", "两次模拟考试"]
-    }
-  }
-];
 
 /* Un avis = { text: { fr, en, zh }, name: 'Prénom', info: { fr, en, zh } } — uniquement de vrais avis, avec l'accord de l'élève */
 const AVIS = [];
@@ -131,22 +58,6 @@ function _showFormations() { return !isStandaloneApp() && _formationsVisibles().
 
 function _mailBtn(label, subject) {
   return '<a class="pg-btn" href="mailto:' + CONTACT_EMAIL + (subject ? '?subject=' + encodeURIComponent(subject) : '') + '">' + _esc(label) + '</a>';
-}
-
-function renderFormations() {
-  const box = document.getElementById('formations-body');
-  if (!box) return;
-  const x = _ptx(), list = _showFormations() ? _formationsVisibles() : [];
-  box.innerHTML = '<h1 class="pg-title">' + x.fTitle + '</h1><p class="pg-sub">' + x.fSub + '</p>'
-    + (list.length ? list.map(f =>
-      '<article class="card pg-prog">'
-      + (f.draft ? '<p class="pg-draft">' + x.draft + '</p>' : '')
-      + '<h2>' + _esc(_pl(f.title)) + '</h2><p>' + _esc(_pl(f.intro)) + '</p>'
-      + '<dl class="pg-facts">' + _pl(f.facts).map(r => '<div><dt>' + _esc(r[0]) + '</dt><dd>' + _esc(r[1]) + '</dd></div>').join('') + '</dl>'
-      + '<ul>' + _pl(f.points).map(p => '<li>' + _esc(p) + '</li>').join('') + '</ul>'
-      + _mailBtn(x.ask, x.subject + f.title.fr)
-      + '<p class="pg-mail">' + x.mail + ' ' + CONTACT_EMAIL + '</p></article>').join('')
-      : '<div class="card"><p>' + x.soon + '</p></div>');
 }
 
 function renderAbout() {
