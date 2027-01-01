@@ -160,6 +160,7 @@ document.addEventListener('click', function(e) {
   // Lien direct : /?page=a-propos ou /?page=formations (sans passer par l'écran de bienvenue)
   var page = { 'a-propos': 'about', about: 'about', formations: 'formations' }[new URLSearchParams(location.search).get('page')];
   if (page === 'formations' && !_showFormations()) page = '';
+  if (page === 'about' && !_showAbout()) page = '';
   if (page) showTab(page);
 
   if (!page && !localStorage.getItem('ff_onboarded')) {

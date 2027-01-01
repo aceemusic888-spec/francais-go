@@ -31,7 +31,7 @@ const FORMATIONS = [
     }
   },
   {
-    draft: true,
+    draft: false,
     title: {
       fr: "Du B1 au B2 : préparer l'oral du TCF Canada",
       en: "From B1 to B2: prepare for the TCF Canada speaking test",
@@ -43,9 +43,9 @@ const FORMATIONS = [
       zh: "适合能够进行日常交流、并以考试B2为目标的学生。"
     },
     facts: {
-      fr: [["Niveau de départ", "B1"], ["Durée", "8 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "à définir"]],
-      en: [["Starting level", "B1"], ["Length", "8 weeks"], ["Group", "5 people maximum"], ["Price", "to be decided"]],
-      zh: [["入学级别", "B1"], ["时长", "8周"], ["人数", "最多5人"], ["价格", "待定"]]
+      fr: [["Niveau de départ", "B1"], ["Durée", "8 semaines"], ["Groupe", "5 personnes maximum"], ["Prix", "399 $ CA"]],
+      en: [["Starting level", "B1"], ["Length", "8 weeks"], ["Group", "5 people maximum"], ["Price", "CA$399"]],
+      zh: [["入学级别", "B1"], ["时长", "8周"], ["人数", "最多5人"], ["价格", "399加元"]]
     },
     points: {
       fr: ["Les trois tâches de l'oral, avec une méthode pour chacune", "Un cours en groupe et une correction individuelle chaque semaine", "Un examen blanc à la fin"],
@@ -122,6 +122,10 @@ function _pl(o) { return (o && (o[lang] || o.fr)) || ''; }
 function _isLiveSite() { return /(^|\.)frenchgoprep\.com$|^francaisgo\.netlify\.app$/.test(location.hostname); }
 function _formationsVisibles() { return FORMATIONS.filter(f => !f.draft || !_isLiveSite()); }
 
+/* Passer à true pour publier la page « À propos » sur frenchgoprep.com */
+const ABOUT_EN_LIGNE = false;
+function _showAbout() { return !isStandaloneApp() && (ABOUT_EN_LIGNE || !_isLiveSite()); }
+
 /* Rien à vendre dans l'application installée (règles du Play Store à vérifier d'abord) */
 function _showFormations() { return !isStandaloneApp() && _formationsVisibles().length > 0; }
 
@@ -169,5 +173,5 @@ function updatePagesNav() {
   const nf = document.getElementById('nav-formations');
   if (nf) nf.hidden = !show;
   const na = document.getElementById('nav-about');
-  if (na) na.hidden = isStandaloneApp();
+  if (na) na.hidden = !_showAbout();
 }
