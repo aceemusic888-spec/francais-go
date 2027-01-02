@@ -75,39 +75,37 @@ const OFFRES_TXT = {
     pick: 'Où en es-tu aujourd’hui ?', draft: 'Brouillon, visible seulement sur la version d’essai',
     same: 'La même question, avant et après', q: 'Question', before: 'Avant', after: 'Ce qu’on vise', gain: 'Ce qui change :', ex: 'Exemple pour illustrer le travail.',
     plan: 'Ton programme', gets: 'Ce qui est compris', weeks: n => n + ' semaines', per: p => 'soit ' + p + ' $ CA par semaine', price: p => p + ' $ CA', launch: 'Prix du premier groupe',
-    cta: 'Réserver mon appel gratuit', ctaNote: '15 minutes pour vérifier ton niveau et voir si ce groupe est fait pour toi. Aucun paiement à cette étape.',
-    stepsT: 'Comment ça se passe', steps: [['Tu m’écris', 'Le bouton prépare l’email : il te reste trois lignes à compléter.'], ['On se parle 15 minutes', 'Je t’écoute, je te dis ton niveau et je te conseille, même si ce n’est pas ce programme.'], ['Ton groupe démarre', 'Dès 3 inscrits. On choisit l’horaire ensemble.']],
+    cta: 'Réserver mon appel gratuit', ctaNote: 'Choisis ton créneau : 20 minutes en visio pour vérifier ton niveau et voir si ce groupe est fait pour toi. Aucun paiement à cette étape.',
+    stepsT: 'Comment ça se passe', steps: [['Tu choisis un créneau', 'Les heures s’affichent dans ton fuseau horaire. La page de réservation est en anglais.'], ['On se parle 20 minutes', 'Je t’écoute, je te dis ton niveau et je te conseille, même si ce n’est pas ce programme.'], ['Ton groupe démarre', 'Dès 3 inscrits. On choisit l’horaire ensemble.']],
     faqT: 'Questions fréquentes', faq: [['Est-ce que tu garantis mon score ?', 'Non. Personne ne peut le promettre honnêtement. Je te garantis une méthode, des corrections personnelles et un avis franc sur ton niveau.'], ['Et si je ne connais pas mon niveau ?', 'Choisis la phrase qui te ressemble le plus. On vérifie ensemble pendant l’appel.'], ['Et si ça ne me convient pas ?', 'Dis-le-moi dans les 48 heures après le premier cours et je te rembourse en entier.'], ['Je travaille, quels sont les horaires ?', 'Un seul cours en direct par semaine, fixé avec le groupe selon les fuseaux horaires.']],
-    mailS: 'Appel gratuit : ', mailB: t => 'Bonjour Hicham,\n\nJe suis intéressé(e) par « ' + t + ' ».\n\nMon niveau (ou ce que je pense) :\nMon objectif et ma date d’examen :\nMa ville et mes disponibilités pour un appel :\n\nMerci !', or: 'Ou écris directement à'
+    or: 'Ou écris directement à'
   },
   en: {
     h1: 'Speak French with someone who actually corrects you', sub: 'Live classes with Hicham, in groups of 5 maximum. Every week, you get a correction made just for you.',
     pick: 'Where are you today?', draft: 'Draft, only visible on the test version',
     same: 'The same question, before and after', q: 'Question', before: 'Before', after: 'What we aim for', gain: 'What changes:', ex: 'Example to illustrate the work.',
     plan: 'Your programme', gets: 'What’s included', weeks: n => n + ' weeks', per: p => 'that’s CA$' + p + ' a week', price: p => 'CA$' + p, launch: 'First group price',
-    cta: 'Book my free call', ctaNote: '15 minutes to check your level and see if this group is right for you. No payment at this stage.',
-    stepsT: 'How it works', steps: [['You write to me', 'The button prepares the email: you only have three lines to fill in.'], ['We talk for 15 minutes', 'I listen, tell you your level and give you advice, even if it isn’t this programme.'], ['Your group starts', 'As soon as 3 people have joined. We choose the time together.']],
+    cta: 'Book my free call', ctaNote: 'Pick a time: a 20-minute video call to check your level and see if this group is right for you. No payment at this stage.',
+    stepsT: 'How it works', steps: [['You pick a time', 'Times are shown in your own time zone. You get the video link by email.'], ['We talk for 20 minutes', 'I listen, tell you your level and give you advice, even if it isn’t this programme.'], ['Your group starts', 'As soon as 3 people have joined. We choose the time together.']],
     faqT: 'Common questions', faq: [['Do you guarantee my score?', 'No. Nobody can honestly promise that. I guarantee a method, personal corrections and a frank opinion on your level.'], ['What if I don’t know my level?', 'Choose the sentence that sounds most like you. We check together during the call.'], ['What if it isn’t right for me?', 'Tell me within 48 hours of the first class and I refund you in full.'], ['I work. What are the class times?', 'Just one live class a week, set with the group to fit everyone’s time zone.']],
-    mailS: 'Free call: ', mailB: t => 'Hi Hicham,\n\nI’m interested in "' + t + '".\n\nMy level (or my best guess):\nMy goal and my test date:\nMy city and when I’m free for a call:\n\nThank you!', or: 'Or write directly to'
+    or: 'Or write directly to'
   },
   zh: {
     h1: '说法语，有人真正为你纠错', sub: 'Hicham 直播授课，每班最多5人。每周你都会收到专属于你的点评。',
     pick: '你现在处于哪个阶段？', draft: '草稿，仅在测试版中显示',
     same: '同一个问题，前后对比', q: '问题', before: '之前', after: '我们的目标', gain: '变化：', ex: '示例仅用于说明训练内容。',
     plan: '课程安排', gets: '包含内容', weeks: n => n + '周', per: p => '每周约' + p + '加元', price: p => p + '加元', launch: '首期班价格',
-    cta: '预约免费通话', ctaNote: '用15分钟确认你的级别，看看这个班是否适合你。此阶段无需付款。',
-    stepsT: '报名流程', steps: [['给我写邮件', '按钮会自动准备好邮件，你只需填写三行。'], ['通话15分钟', '我会听你说，告诉你的级别并给出建议，即使不是这门课程。'], ['开班', '满3人即开班，上课时间一起商定。']],
+    cta: '预约免费通话', ctaNote: '选择时间：20分钟视频通话，确认你的级别，看看这个班是否适合你。此阶段无需付款。',
+    stepsT: '报名流程', steps: [['选择时间', '时间按你所在的时区显示。预约页面为英文。'], ['通话20分钟', '我会听你说，告诉你的级别并给出建议，即使不是这门课程。'], ['开班', '满3人即开班，上课时间一起商定。']],
     faqT: '常见问题', faq: [['你能保证我的分数吗？', '不能。没有人能诚实地做出这种承诺。我保证提供方法、个人点评和对你水平的坦率评价。'], ['不知道自己的级别怎么办？', '选择最符合你情况的一句话，我们会在通话中一起确认。'], ['如果不适合我怎么办？', '第一次课后48小时内告诉我，我会全额退款。'], ['我要上班，课程时间是什么？', '每周只有一次直播课，时间由全班根据时区商定。']],
-    mailS: 'Appel gratuit : ', mailB: t => 'Bonjour Hicham，\n\n我对“' + t + '”感兴趣。\n\n我的级别（或自我估计）：\n我的目标和考试日期：\n我的城市和方便通话的时间：\n\n谢谢！', or: '或直接发邮件至'
+    or: '或直接发邮件至'
   }
 };
 
-var _offre = '';
+/* Page de réservation (Systeme.io, reliée à l'agenda) : les heures s'affichent dans le fuseau du visiteur */
+const CALL_URL = 'https://frenchgo.systeme.io/free-call';
 
-function _ofMail(f, x) {
-  const name = _pl(f.title) + ' (' + f.from + ')';
-  return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(x.mailS + name) + '&body=' + encodeURIComponent(x.mailB(name));
-}
+var _offre = '';
 
 function pickOffre(id) {
   _offre = id;
@@ -152,7 +150,7 @@ function renderFormations() {
     + '<div class="of-cols"><section><h3>' + x.plan + '</h3><ol class="of-plan">' + _pl(f.plan).map(p => '<li><b>' + p[0] + '</b><span>' + p[1] + '</span></li>').join('') + '</ol></section>'
     + '<aside class="of-buy"><h3>' + x.gets + '</h3><ul>' + _pl(f.gets).map(g => '<li>' + g + '</li>').join('') + '</ul>'
     + '<p class="of-price">' + (f.launch ? '<em>' + x.launch + '</em>' : '') + '<strong>' + x.price(f.price) + '</strong><span>' + x.per(Math.round(f.price / f.weeks)) + '</span></p>'
-    + '<a class="of-cta" href="' + _ofMail(f, x) + '">' + x.cta + '</a><p class="of-note">' + x.ctaNote + '</p></aside></div></div>'
+    + '<a class="of-cta" href="' + CALL_URL + '" target="_blank" rel="noopener">' + x.cta + '</a><p class="of-note">' + x.ctaNote + '</p></aside></div></div>'
     + '<section class="of-steps"><h2>' + x.stepsT + '</h2><ol>' + x.steps.map(s => '<li><b>' + s[0] + '</b><span>' + s[1] + '</span></li>').join('') + '</ol></section>'
     + '<section class="of-faq"><h2>' + x.faqT + '</h2>' + x.faq.map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('')
     + '<p class="pg-mail">' + x.or + ' ' + CONTACT_EMAIL + '</p></section>';
