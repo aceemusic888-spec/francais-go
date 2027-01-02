@@ -1226,3 +1226,15 @@ body.dark .of-buy li::before { border-color: var(--text); }
   .of-talk, .of-cols, .of-steps ol { grid-template-columns: 1fr; }
   .of-steps ol { gap: 18px; }
 }
+
+/* ═══ Carte « Cours en direct » sur l'accueil : téléphone et tablette seulement ═══ */
+#home-cours { display: none; }
+@media (max-width: 699px), (max-width: 1023px) and (pointer: coarse) { #home-cours:not(:empty) { display: block; margin: 16px 0 22px; } }
+.hc { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px 16px; align-items: center; padding: 18px; border-radius: 20px; background: #1D444F; color: #fff; }
+.hc img { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; }
+.hc h2 { font-family: var(--font-serif); font-size: 21px; line-height: 1.2; color: #fff; margin: 0 0 4px; }
+.hc p { font-size: 15px; line-height: 1.45; color: #E3EEEA; margin: 0; }
+.hc button { grid-column: 1 / -1; font: inherit; cursor: pointer; border: 0; min-height: 44px; }
+.hc-go { padding: 13px 16px; border-radius: 13px; background: #fff; color: #1D444F; font-weight: 800 !important; font-size: 16px !important; }
+.hc-who { margin: -6px 0 -8px; background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; font-size: 15px !important; }
+.hc button:focus-visible { outline: 3px solid #E5B457; outline-offset: 2px; }
