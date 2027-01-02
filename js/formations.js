@@ -20,9 +20,9 @@ const FORMATIONS = [
       zh: [['第1至2周', '不看稿，介绍自己和日常生活'], ['第3至5周', '用过去时讲故事：做了什么、感觉如何'], ['第6至7周', '描述、比较和提问'], ['第8至9周', '表达并解释你的观点'], ['第10周', '总结：对比第一天和现在的录音']]
     },
     gets: {
-      fr: ['10 cours en direct, à 5 maximum', '10 corrections personnelles de ta voix', 'Un enregistrement au début et à la fin pour mesurer tes progrès', 'Les fiches et exercices de chaque semaine'],
-      en: ['10 live classes, 5 people maximum', '10 personal corrections of your speaking', 'A recording at the start and at the end to measure your progress', 'Worksheets and exercises every week'],
-      zh: ['10次直播课，每班最多5人', '10次个人口语点评', '开课和结课各录音一次，衡量你的进步', '每周讲义和练习']
+      fr: ['10 cours en visio avec Hicham, en direct, à 5 maximum', '10 corrections personnelles de ta voix', 'Un enregistrement au début et à la fin pour mesurer tes progrès', 'Les fiches et exercices de chaque semaine'],
+      en: ['10 live video classes with Hicham, 5 people maximum', '10 personal corrections of your speaking', 'A recording at the start and at the end to measure your progress', 'Worksheets and exercises every week'],
+      zh: ['10次 Hicham 真人视频直播课，每班最多5人', '10次个人口语点评', '开课和结课各录音一次，衡量你的进步', '每周讲义和练习']
     }
   },
   {
@@ -41,9 +41,9 @@ const FORMATIONS = [
       zh: [['第1周', '口语诊断和任务一：自然地自我介绍，不背稿'], ['第2至3周', '任务二：提出合适的问题并推动对话'], ['第4至6周', '任务三：用四步法构建观点，没有思路也能说'], ['第7周', '三项任务连续计时练习'], ['第8周', '完整模拟考试，以及考前学习计划']]
     },
     gets: {
-      fr: ['8 cours en direct, à 5 maximum', '8 corrections personnelles de ton oral', 'Un examen blanc en conditions réelles', 'La méthode en 4 temps pour la tâche 3', 'Les fiches et sujets d’entraînement'],
-      en: ['8 live classes, 5 people maximum', '8 personal corrections of your speaking', 'A mock exam in real conditions', 'The 4-step method for task 3', 'Worksheets and practice topics'],
-      zh: ['8次直播课，每班最多5人', '8次个人口语点评', '一次全真模拟考试', '任务三的四步法', '讲义和练习题目']
+      fr: ['8 cours en visio avec Hicham, en direct, à 5 maximum', '8 corrections personnelles de ton oral', 'Un examen blanc en conditions réelles', 'La méthode en 4 temps pour la tâche 3', 'Les fiches et sujets d’entraînement'],
+      en: ['8 live video classes with Hicham, 5 people maximum', '8 personal corrections of your speaking', 'A mock exam in real conditions', 'The 4-step method for task 3', 'Worksheets and practice topics'],
+      zh: ['8次 Hicham 真人视频直播课，每班最多5人', '8次个人口语点评', '一次全真模拟考试', '任务三的四步法', '讲义和练习题目']
     }
   },
   {
@@ -62,42 +62,42 @@ const FORMATIONS = [
       zh: [['第1周', '第一次模拟考试，列出你反复出现的错误'], ['第2至3周', '口语：细化观点、反驳和即兴表达'], ['第4至5周', '写作：结构、改写和正式语体'], ['第6周', '第二次模拟考试，并与第一次对比']]
     },
     gets: {
-      fr: ['6 cours en direct, à 5 maximum', '6 corrections personnelles, à l’oral ou à l’écrit', 'Deux examens blancs, au début et à la fin', 'Ta liste d’erreurs personnelle à corriger'],
-      en: ['6 live classes, 5 people maximum', '6 personal corrections, speaking or writing', 'Two mock exams, at the start and at the end', 'Your personal list of mistakes to fix'],
-      zh: ['6次直播课，每班最多5人', '6次个人批改，口语或写作', '开课和结课各一次模拟考试', '你的个人错误清单']
+      fr: ['6 cours en visio avec Hicham, en direct, à 5 maximum', '6 corrections personnelles, à l’oral ou à l’écrit', 'Deux examens blancs, au début et à la fin', 'Ta liste d’erreurs personnelle à corriger'],
+      en: ['6 live video classes with Hicham, 5 people maximum', '6 personal corrections, speaking or writing', 'Two mock exams, at the start and at the end', 'Your personal list of mistakes to fix'],
+      zh: ['6次 Hicham 真人视频直播课，每班最多5人', '6次个人批改，口语或写作', '开课和结课各一次模拟考试', '你的个人错误清单']
     }
   }
 ];
 
 const OFFRES_TXT = {
   fr: {
-    h1: 'Parle français avec quelqu’un qui te corrige vraiment', sub: 'Cours en direct avec Hicham, en groupe de 5 maximum. Chaque semaine, tu reçois une correction rien que pour toi.',
+    h1: 'Parle français en direct avec un vrai prof', sub: 'Hicham te fait cours en visio, en groupe de 5 maximum, et te corrige lui-même chaque semaine. Pas de prof virtuel, pas de vidéos enregistrées.',
     pick: 'Où en es-tu aujourd’hui ?', draft: 'Brouillon, visible seulement sur la version d’essai',
     same: 'La même question, avant et après', q: 'Question', before: 'Avant', after: 'Ce qu’on vise', gain: 'Ce qui change :', ex: 'Exemple pour illustrer le travail.',
     plan: 'Ton programme', gets: 'Ce qui est compris', weeks: n => n + ' semaines', per: p => 'soit ' + p + ' $ CA par semaine', price: p => p + ' $ CA', launch: 'Prix du premier groupe',
     cta: 'Réserver mon appel gratuit', ctaNote: 'Choisis ton créneau : 20 minutes en visio pour vérifier ton niveau et voir si ce groupe est fait pour toi. Aucun paiement à cette étape.',
     stepsT: 'Comment ça se passe', steps: [['Tu choisis un créneau', 'Les heures s’affichent dans ton fuseau horaire. La page de réservation est en anglais.'], ['On se parle 20 minutes', 'Je t’écoute, je te dis ton niveau et je te conseille, même si ce n’est pas ce programme.'], ['Ton groupe démarre', 'Dès 3 inscrits. On choisit l’horaire ensemble.']],
-    faqT: 'Questions fréquentes', faq: [['Est-ce que tu garantis mon score ?', 'Non. Personne ne peut le promettre honnêtement. Je te garantis une méthode, des corrections personnelles et un avis franc sur ton niveau.'], ['Et si je ne connais pas mon niveau ?', 'Choisis la phrase qui te ressemble le plus. On vérifie ensemble pendant l’appel.'], ['Et si ça ne me convient pas ?', 'Dis-le-moi dans les 48 heures après le premier cours et je te rembourse en entier.'], ['Je travaille, quels sont les horaires ?', 'Un seul cours en direct par semaine, fixé avec le groupe selon les fuseaux horaires.']],
+    faqT: 'Questions fréquentes', faq: [['C’est avec une vraie personne ?', 'Oui. Je suis Hicham, et c’est moi qui donne chaque cours, en visio et en direct. Tu me vois, tu me parles et je te réponds. Les corrections aussi, c’est moi qui les fais.'], ['Est-ce que tu garantis mon score ?', 'Non. Personne ne peut le promettre honnêtement. Je te garantis une méthode, des corrections personnelles et un avis franc sur ton niveau.'], ['Et si je ne connais pas mon niveau ?', 'Choisis la phrase qui te ressemble le plus. On vérifie ensemble pendant l’appel.'], ['Et si ça ne me convient pas ?', 'Dis-le-moi dans les 48 heures après le premier cours et je te rembourse en entier.'], ['Je travaille, quels sont les horaires ?', 'Un seul cours en direct par semaine, fixé avec le groupe selon les fuseaux horaires.']],
     or: 'Ou écris directement à'
   },
   en: {
-    h1: 'Speak French with someone who actually corrects you', sub: 'Live classes with Hicham, in groups of 5 maximum. Every week, you get a correction made just for you.',
+    h1: 'Speak French live with a real teacher', sub: 'Hicham teaches you by video call, in groups of 5 maximum, and corrects you himself every week. No virtual tutor, no pre-recorded videos.',
     pick: 'Where are you today?', draft: 'Draft, only visible on the test version',
     same: 'The same question, before and after', q: 'Question', before: 'Before', after: 'What we aim for', gain: 'What changes:', ex: 'Example to illustrate the work.',
     plan: 'Your programme', gets: 'What’s included', weeks: n => n + ' weeks', per: p => 'that’s CA$' + p + ' a week', price: p => 'CA$' + p, launch: 'First group price',
     cta: 'Book my free call', ctaNote: 'Pick a time: a 20-minute video call to check your level and see if this group is right for you. No payment at this stage.',
     stepsT: 'How it works', steps: [['You pick a time', 'Times are shown in your own time zone. You get the video link by email.'], ['We talk for 20 minutes', 'I listen, tell you your level and give you advice, even if it isn’t this programme.'], ['Your group starts', 'As soon as 3 people have joined. We choose the time together.']],
-    faqT: 'Common questions', faq: [['Do you guarantee my score?', 'No. Nobody can honestly promise that. I guarantee a method, personal corrections and a frank opinion on your level.'], ['What if I don’t know my level?', 'Choose the sentence that sounds most like you. We check together during the call.'], ['What if it isn’t right for me?', 'Tell me within 48 hours of the first class and I refund you in full.'], ['I work. What are the class times?', 'Just one live class a week, set with the group to fit everyone’s time zone.']],
+    faqT: 'Common questions', faq: [['Is it with a real person?', 'Yes. I’m Hicham, and I teach every class myself, live by video call. You see me, you talk to me and I answer you. I also do the corrections myself.'], ['Do you guarantee my score?', 'No. Nobody can honestly promise that. I guarantee a method, personal corrections and a frank opinion on your level.'], ['What if I don’t know my level?', 'Choose the sentence that sounds most like you. We check together during the call.'], ['What if it isn’t right for me?', 'Tell me within 48 hours of the first class and I refund you in full.'], ['I work. What are the class times?', 'Just one live class a week, set with the group to fit everyone’s time zone.']],
     or: 'Or write directly to'
   },
   zh: {
-    h1: '说法语，有人真正为你纠错', sub: 'Hicham 直播授课，每班最多5人。每周你都会收到专属于你的点评。',
+    h1: '跟真人老师实时说法语', sub: 'Hicham 通过视频通话亲自授课，每班最多5人，并每周亲自为你纠错。没有虚拟老师，也不是录播视频。',
     pick: '你现在处于哪个阶段？', draft: '草稿，仅在测试版中显示',
     same: '同一个问题，前后对比', q: '问题', before: '之前', after: '我们的目标', gain: '变化：', ex: '示例仅用于说明训练内容。',
     plan: '课程安排', gets: '包含内容', weeks: n => n + '周', per: p => '每周约' + p + '加元', price: p => p + '加元', launch: '首期班价格',
     cta: '预约免费通话', ctaNote: '选择时间：20分钟视频通话，确认你的级别，看看这个班是否适合你。此阶段无需付款。',
     stepsT: '报名流程', steps: [['选择时间', '时间按你所在的时区显示。预约页面为英文。'], ['通话20分钟', '我会听你说，告诉你的级别并给出建议，即使不是这门课程。'], ['开班', '满3人即开班，上课时间一起商定。']],
-    faqT: '常见问题', faq: [['你能保证我的分数吗？', '不能。没有人能诚实地做出这种承诺。我保证提供方法、个人点评和对你水平的坦率评价。'], ['不知道自己的级别怎么办？', '选择最符合你情况的一句话，我们会在通话中一起确认。'], ['如果不适合我怎么办？', '第一次课后48小时内告诉我，我会全额退款。'], ['我要上班，课程时间是什么？', '每周只有一次直播课，时间由全班根据时区商定。']],
+    faqT: '常见问题', faq: [['是真人授课吗？', '是的。我是 Hicham，每节课都由我本人通过视频通话实时授课。你能看到我、跟我交流，我会当场回答你。点评也由我亲自完成。'], ['你能保证我的分数吗？', '不能。没有人能诚实地做出这种承诺。我保证提供方法、个人点评和对你水平的坦率评价。'], ['不知道自己的级别怎么办？', '选择最符合你情况的一句话，我们会在通话中一起确认。'], ['如果不适合我怎么办？', '第一次课后48小时内告诉我，我会全额退款。'], ['我要上班，课程时间是什么？', '每周只有一次直播课，时间由全班根据时区商定。']],
     or: '或直接发邮件至'
   }
 };

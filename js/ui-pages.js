@@ -11,7 +11,7 @@ const AVIS = [];
 const PAGES_TXT = {
   fr: {
     navF: 'Formations', navA: 'À propos',
-    cT: 'Cours en direct avec Hicham', cP: 'Petits groupes A2, B1 et B2. Premier appel gratuit.', cB: 'Voir les formations', cA: 'Qui est Hicham ?',
+    cT: 'Cours en direct avec Hicham', cP: 'Un vrai prof, en visio, en petit groupe. Premier appel gratuit.', cB: 'Voir les formations', cA: 'Qui est Hicham ?',
     fTitle: 'Programmes de formation', fSub: 'Des programmes en direct avec moi, pour avancer vers un objectif précis.',
     ask: 'Demander des informations', mail: 'Écris-moi à', subject: 'Formation : ',
     soon: 'Les prochains programmes sont en préparation.', draft: 'Brouillon, visible seulement sur la version d’essai',
@@ -23,7 +23,7 @@ const PAGES_TXT = {
   },
   en: {
     navF: 'Courses', navA: 'About',
-    cT: 'Live classes with Hicham', cP: 'Small groups: A2, B1 and B2. The first call is free.', cB: 'See the courses', cA: 'Who is Hicham?',
+    cT: 'Live classes with Hicham', cP: 'A real teacher, by video call, in small groups. The first call is free.', cB: 'See the courses', cA: 'Who is Hicham?',
     fTitle: 'Training programmes', fSub: 'Live programmes with me, to work towards a specific goal.',
     ask: 'Ask for information', mail: 'Write to me at', subject: 'Course: ',
     soon: 'The next programmes are being prepared.', draft: 'Draft, only visible on the test version',
@@ -35,7 +35,7 @@ const PAGES_TXT = {
   },
   zh: {
     navF: '培训课程', navA: '关于我',
-    cT: 'Hicham 直播课', cP: 'A2、B1、B2 小班课。首次通话免费。', cB: '查看课程', cA: 'Hicham 是谁？',
+    cT: 'Hicham 直播课', cP: '真人老师，视频小班课。首次通话免费。', cB: '查看课程', cA: 'Hicham 是谁？',
     fTitle: '培训课程', fSub: '由我直播授课，帮助你实现明确的目标。',
     ask: '咨询详情', mail: '邮件联系：', subject: 'Formation : ',
     soon: '新课程正在准备中。', draft: '草稿，仅在测试版中显示',
